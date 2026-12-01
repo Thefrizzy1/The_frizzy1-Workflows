@@ -10,7 +10,7 @@
 | **System RAM** | 32 GB is the minimum: on the RTX 3060 PC (32 GB) the edits took the whole PC up to 31.9 GiB, ComfyUI alone up to 19.7 GiB. 16 GB not tested |
 | **Tested on** | All three v2.1.0 files: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0. The v2.0.0 files (now in `source/`): the same PC on ComfyUI 0.45.3. The v1.0.0 files (now in `source/`): RTX PRO 4000 Blackwell 24 GB · 64 GB RAM, with and without `--reserve-vram` budgets |
 | **CivitAI** | Not published |
-| **Hugging Face** | Not published |
+| **Hugging Face** | [The-frizzy1/The_frizzy1-Workflows](https://huggingface.co/The-frizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/h3-image-12gb) |
 | **YouTube explainer** | Not published |
 | **License** | Workflows: MIT · MiniMax H3 Image: [MiniMax-H3-Image Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE): **does not cover use in the EU, the UK, South Korea or the USA** (see Known issues) |
 
