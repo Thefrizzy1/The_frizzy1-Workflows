@@ -24,8 +24,11 @@
 
 <p align="center"><img src="samples/inputs.webp" width="70%" alt="The two source pictures"></p>
 
-<p align="center"><sub>Screenshot of v1.0.0 (before the one-node layout).</sub></p>
-<p align="center"><img src="samples/workflow.png" width="96%" alt="The workflow open in ComfyUI"></p>
+<p align="center"><img src="samples/workflow.png" width="96%" alt="Picture or text to video v2.1.0: start and end frame loaders, the Pika H3 Flex node, Result, the bypassed 2x node"></p>
+
+<p align="center"><img src="samples/workflow-r2v.png" width="96%" alt="References to video v2.1.0: Picture 1 and 2, the Pika H3 Flex (references to video) node, Result"></p>
+
+<sub>The two files in ComfyUI 0.47 (v2.1.0). The loaders show test pictures; the I2V file opens on `example.png`, the R2V file on the template's pilot and station.</sub>
 
 ## Overview
 Pika H3 Flex is Pika's post-trained adapter for MiniMax H3: a LoRA on the H3 FL2VA model that makes a video with synchronized stereo sound in six steps. This workflow is built from ComfyUI's built-in template `video_pika_h3_flex_fl2va` (same files, same 6-step sigma list, `lcm`, CFG 1), taken out of its subgraph into numbered groups with every input in group 1 for App mode (v1.0.0); v2.0.0 puts those groups back inside one node with every setting on it, like the H3 Image v2 workflows. It adds three things the template does not have: the video size follows your picture's shape at a megapixel setting (the template used the picture's full size), a **Turbo** switch for the community 4-step Pika Flex Turbo LoRA, and a bypassed **RelayVSR 2x** group for the "upscale it" requests.

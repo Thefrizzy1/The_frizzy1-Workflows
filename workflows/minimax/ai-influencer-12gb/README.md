@@ -58,6 +58,8 @@ If an outfit comes out wrong, describe it more exactly (fabric, cut, what it cov
 Small things drift between pictures (in mine: the shape of the sunglasses, tattoos on the hands).
 
 <p align="center"><img src="samples/ai-influencer-12gb-workflow-02.jpg" width="96%" alt="Workflow 2: picture 1, optional picture 2, prompt, size, seed, result"></p>
+
+<p align="center"><img src="samples/ai-influencer-12gb-workflow-03.jpg" width="96%" alt="Workflow 3: your clip, the keyframe, the Viggle Remake node with prompt, pins, seconds, short edge"></p>
 <p align="center"><img src="samples/ai-influencer-12gb-preview-01.jpg" width="96%" alt="The same character in four scenes"></p>
 
 ### 5 · A reference sheet (workflow 2)

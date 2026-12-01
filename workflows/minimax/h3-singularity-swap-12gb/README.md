@@ -41,6 +41,10 @@
 
 <sub>Made by this workflow on the RTX 3060: my desk clip, swapped from one photo at 1312×736 (3.5 s shown).</sub>
 
+<p align="center"><img src="samples/workflow.png" width="96%" alt="v2.0.0: video and photo loaders, the H3 Singularity Swap node with every setting, Result"></p>
+
+<sub>v2.0.0 in ComfyUI 0.47, one node (test clip and photo loaded).</sub>
+
 ## How it works
 SAM 3.1 tracks the person. Qwen3-VL 8B looks at four frames and writes one line about the framing and the action.
 The person is turned into a grey figure that keeps pose, hands and mouth but not the face or clothes.

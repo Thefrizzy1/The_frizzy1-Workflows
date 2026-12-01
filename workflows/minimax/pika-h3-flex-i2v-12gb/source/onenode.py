@@ -95,7 +95,13 @@ def wrap(w, hosts, top_layout, linear, wf_key):
         st["out_by_src"][src] = idx
         return idx
 
-    # plain inputs first (in link order), so they sit above the widgets
+    # plain inputs first, so they sit above the widgets; inputs named in `names` come in the order they are listed there
+    rank = {}
+    for h in hosts:
+        for i, src in enumerate(h.get("names", {})):
+            rank.setdefault(src, i)
+    L = sorted(L, key=lambda l: (0, rank[(l["origin_id"], l["origin_slot"])]) if (l["origin_id"], l["origin_slot"]) in rank
+               and l["origin_id"] not in where else (1, l["id"]))
     for l in L:
         o, t = l["origin_id"], l["target_id"]
         ho, ht = where.get(o), where.get(t)

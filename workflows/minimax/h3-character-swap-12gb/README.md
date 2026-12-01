@@ -34,9 +34,9 @@
 
 <sub>Left the original, right the local swap (0.4 MP, Turbo). RTX 3060.</sub>
 
-<p align="center"><img src="samples/workflow.png" width="70%" alt="The main node: every setting and every model file"></p>
+<p align="center"><img src="samples/workflow.png" width="96%" alt="The main node: every setting and every model file"></p>
 
-<sub>The main node (v1.1.0): your inputs, the settings, and all six model files.</sub>
+<sub>v1.2.0 in ComfyUI 0.47: your inputs, the settings, and all six model files (test clip and character loaded).</sub>
 
 ## v1.2.0 on the RTX 3060 (ComfyUI 0.47.0)
 v1.2.0 loads the newer LoRAs: **Character Swap v1.5** (the LoRA card's recommended file, replaces `pro4500_1000`) and the

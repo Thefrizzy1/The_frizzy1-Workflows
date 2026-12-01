@@ -27,6 +27,10 @@ seed 42). Right: Use the start frame on, with `h3_frame_ref_1.png` and the promp
 the camera and smiles, a light breeze moves their hair, the camera slowly pushes in." Both straight from the RTX 3060 run,
 re-encoded (CRF 26).</sub>
 
+<p align="center"><img src="samples/workflow.png" width="96%" alt="pi-H3 v1.0.0: start and end frame loaders, the pi-H3 (2 steps) node, Result, the bypassed RelayVSR 2x node"></p>
+
+<sub>The workflow in ComfyUI 0.47 with two test pictures loaded (it opens on `example.png` and text to video).</sub>
+
 ## Quick start
 1. Update ComfyUI to **0.47 or newer**.
 2. Install **ComfyUI-piFlow**: ComfyUI Manager → search "piFlow", or `git clone https://github.com/Lakonik/ComfyUI-piFlow` into
