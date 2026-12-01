@@ -1,6 +1,6 @@
-# The_frizzy1 - MiniMax H3 Image · 12 GB v2.0.0
+# The_frizzy1 - MiniMax H3 Image · 12 GB v2.1.0
 
-> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node now. New: edit and area edit v2.0.0 are one node too (picture in on the left, result out on the right), and all three ran on an RTX 3060 12 GB.
+> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on a 32 GB PC they are about 16 times slower, so the 12 GB files stay.
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | **Tasks** | T2I · edit (1 or 2 pictures) · area edit (box or painted mask) |
 | **Min VRAM** | 12 GB. All three ran on an RTX 3060 12 GB: text to image 11.2 to 11.5 GiB (whole card), edit and area edit 11.3 to 11.5 GiB, even at 16 MP |
 | **System RAM** | 32 GB is the minimum: on the RTX 3060 PC (32 GB) the edits took the whole PC up to 31.9 GiB, ComfyUI alone up to 19.7 GiB. 16 GB not tested |
-| **Tested on** | All three v2.0.0 files: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3. The v1.0.0 files (now in `source/`): RTX PRO 4000 Blackwell 24 GB · 64 GB RAM, with and without `--reserve-vram` budgets |
+| **Tested on** | All three v2.1.0 files: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0. The v2.0.0 files (now in `source/`): the same PC on ComfyUI 0.45.3. The v1.0.0 files (now in `source/`): RTX PRO 4000 Blackwell 24 GB · 64 GB RAM, with and without `--reserve-vram` budgets |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
 | **YouTube explainer** | Not published |
@@ -44,11 +44,39 @@ Three workflows on the same three files. Built from ComfyUI's templates *MiniMax
 Already using the [AI Influencer · 12 GB](../ai-influencer-12gb) pack? Its workflows 1 and 2 run the same three files for a character and its scenes; this folder is the general-purpose version.
 
 ## Capabilities
-- `The_frizzy1_h3-image-12gb-t2i_v2.0.0.json`: text to image in one node. Shape (8 ratios) + megapixels. Writes text that is in quotes in the prompt.
-- `The_frizzy1_h3-image-12gb-edit_v2.0.0.json`: edit Picture 1 from an instruction; optional Picture 2 as a reference (`<Picture 1>`, `<Picture 2>` in the prompt). The result has Picture 1's shape at the chosen megapixels. One node: Picture 1 and Picture 2 go in on the left, every setting is on the node, Result and Before / after on the right.
-- `The_frizzy1_h3-image-12gb-area-edit_v2.0.0.json`: change only a box (left, top, width, height in % of the picture) or a painted mask. The result keeps the input's own size; outside the area the pixels stay the original's. One node: your picture (and its painted mask) in on the left, Result, Before / after and Area that changes on the right.
-- The v1.0.0 edit files (numbered groups) are in `source/`; `source/make_v2_edits.py` builds v2.0.0 from them. The job ComfyUI sends is the same (checked node by node).
+- `The_frizzy1_h3-image-12gb-t2i_v2.1.0.json`: text to image in one node. Shape (8 ratios) + megapixels. Writes text that is in quotes in the prompt.
+- `The_frizzy1_h3-image-12gb-edit_v2.1.0.json`: edit Picture 1 from an instruction; optional Picture 2 as a reference (`<Picture 1>`, `<Picture 2>` in the prompt). The result has Picture 1's shape at the chosen megapixels. One node: Picture 1 and Picture 2 go in on the left, every setting is on the node, Result and Before / after on the right.
+- `The_frizzy1_h3-image-12gb-area-edit_v2.1.0.json`: change only a box (left, top, width, height in % of the picture) or a painted mask. The result keeps the input's own size; outside the area the pixels stay the original's. One node: your picture (and its painted mask) in on the left, Result, Before / after and Area that changes on the right.
+- All three have a **Sampler** setting next to the seed (euler or lcm, see below). `source/make_v2_1.py` builds v2.1.0 from the v2.0.0 files, which are in `source/`.
+- The v1.0.0 edit files (numbered groups) are in `source/` too; `source/make_v2_edits.py` builds v2.0.0 from them. The job ComfyUI sends is the same (checked node by node).
 - Edit and area edit: every input in group 1; App mode shows only those (labels checked in App mode in a headless browser).
+
+## v2.1.0: what a viewer suggested, tested on the RTX 3060
+A comment under the H3 Image video suggested LCM "with the curves", Comfy Kitchen attention and int8 files. All three were tested on the RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.0, text to image at 7.5 MP (3424x2304), seed 24112026. Time = ComfyUI's own run time for the job; "models unloaded" = `/free` first, ComfyUI kept running. Raw numbers: `source/bench_rtx3060_v2.1.jsonl` (written by `source/bench.py`).
+
+- **The curve:** MiniMax publish the 6-step sigma schedule the model was distilled on (`1.0, 0.9675, 0.8875, 0.75, 0.5328, 0.232, 0`). ComfyUI's MiniMax H3 model sampling maps `simple` at 6 steps onto exactly that schedule, so the workflows already ran it. Nothing to change.
+- **LCM:** MiniMax's own code steps with Euler, which is what the files did. LCM adds fresh noise at every step. It takes the same time (36.1 s against 36.2 s warm) and gives a different picture from the same seed. It is now a **Sampler** setting on the node; euler stays the default.
+- **Kitchen attention** (`--use-ck-attention`, new in ComfyUI 0.47) against Sage attention (`--use-sage-attention`), W4A8 files:
+
+| | Sage | Kitchen |
+|---|---|---|
+| Models unloaded first | 57.2 s | 54.1 s |
+| Models loaded, euler | 36.2 s | 37.4 s |
+| Models loaded, lcm | 36.1 s | 37.4 s |
+| Peak VRAM, whole card | 11603 MiB | 11592 MiB |
+| Peak RAM, ComfyUI | 15.27 GiB | 15.66 GiB |
+
+  The same within a second or so. Both work with these files; use whichever ComfyUI is started with.
+- **int8 files** (what ComfyUI 0.47's own H3 Image templates load), Kitchen attention:
+
+| Model + text encoder | Download | Models unloaded first | Models loaded | Peak VRAM | Peak RAM, ComfyUI |
+|---|---|---|---|---|---|
+| W4A8 + NVFP4 (the files here) | 29.4 GB | 54.1 s | 37.4 s | 11592 MiB | 15.66 GiB |
+| int8 + NVFP4 | 37.9 GB | 319.0 s | 312.2 s | 11606 to 11670 MiB | 19.08 to 19.54 GiB |
+| int8 + int8 (the templates) | 49.3 GB | 639.5 s | 612.9 s (lcm 585.0 s) | 11594 to 11842 MiB | 18.16 to 18.92 GiB |
+
+  With 32 GB of RAM the int8 files do not stay in memory between runs, so every run reads them from disk again ("models loaded" is barely faster than "unloaded"). The int8 files were on the D: drive; the first int8 run read them while a checksum of the same files was running, but the later runs were just as slow. The three file sets gave three different pictures from the same seed; all three drew the sign text correctly. One seed only, so no verdict on quality. **The 12 GB files stay the default**; on a PC with much more RAM the int8 files may behave differently (not tested).
+- **ComfyUI 0.47.0** itself: the same text to image job went from 66 s (0.45.3, v2.0.0 table below) to 54 to 57 s with the models unloaded first, and from 44 s to 36 to 37 s for a new seed.
 
 ## Text to image v2.0.0 on the RTX 3060, and why there is no Turbo mode
 RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.45.3, 7.5 MP (3424x2304), 6 steps. Time = sending the job to the saved picture, one run each.
@@ -101,14 +129,14 @@ None. Core nodes used: UNETLoader, CLIPLoader, VAELoader, MiniMaxH3ImageConditio
 None.
 
 ## Installation
-1. Update ComfyUI to 0.45 or newer (0.45.3 tested). Older versions do not have `MiniMaxH3ImageConditioning`.
+1. Update ComfyUI to 0.45 or newer (v2.1.0 tested on 0.47.0, v2.0.0 on 0.45.3). Older versions do not have `MiniMaxH3ImageConditioning`.
 2. Download the three files ([downloads.md](downloads.md), 29.4 GB) into the folders shown.
 3. Load one of the three `.json` files. Each opens with `example.png` (ships with ComfyUI) and a default written for it, so the first **Run** works.
 
 ## Recommended settings
 | Setting | Value | Notes |
 |---|---|---|
-| Steps / CFG / sampler | 6 / 1 / euler, simple | fixed by the distilled model; MiniMax's own server refuses other values. No negative prompt |
+| Steps / CFG / sampler | 6 / 1 / euler, simple | fixed by the distilled model; MiniMax's own server refuses other values. No negative prompt. **Sampler** on the node: euler (default) or lcm, same time, different picture |
 | Text to image | 7.5 MP (3424x2304 at 3:2) | RTX 3060: 66 s with the models unloaded first, 44 s for a new seed. Lab card: 30 to 31 s, 16 MP (5024x3360) 65 to 66 s; MiniMax say 4 to 20 MP, best near 16 |
 | Edit / area edit | 4 MP (8.3 MP = a 4K frame's pixels, 16 MP ran too) | lab card 42 to 44 s at 4 MP; RTX 3060 134 to 198 s at 8.3 MP and 218 s at 16 MP, model load included. The area edit's result keeps the input size anyway |
 | Edit instruction | short, name `<Picture 1>`, say what stays | a full scene description in the instruction was not tested |
