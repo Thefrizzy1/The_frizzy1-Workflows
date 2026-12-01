@@ -6,8 +6,8 @@
 |---|---|
 | **Model family** | Anima (CircleStone Labs + Comfy Org, 2B, built on NVIDIA Cosmos-Predict2) |
 | **Tasks** | Text → Image (anime / illustration, not photos) |
-| **Min VRAM** | 12 GB is the target. **Not verified on 12 GB** (see Hardware & VRAM) |
-| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
+| **Min VRAM** | 12 GB is plenty: 6.9 GiB on an RTX 3060 |
+| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
 | **YouTube explainer** | Not published |
@@ -43,7 +43,7 @@ All numbers are from one machine: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3. 
 | 1536x1536, Turbo off | 7.2 GiB |
 | 1536x1536, Turbo on | 9.1 GiB |
 
-- **Not verified on 12 GB.** Every peak is under 12 GiB, but the card had 24 GB and ComfyUI uses the room it finds, so this is not a 12 GB proof.
+- Every peak is under 12 GiB, but the card had 24 GB and ComfyUI uses the room it finds. **Since then it ran on a real RTX 3060 12 GB** (see Performance).
 - The diffusion model file is 4.2 GB, the text encoder 1.2 GB, the VAE 0.25 GB, the Turbo LoRA 0.15 GB.
 - No Comfy-Org repackaged, fp8 or int8 Anima Base files were found; the workflow loads the authors' files, as the template does.
 
@@ -104,7 +104,14 @@ On the machine above. Times are from sending the job to the finished file, measu
 
 VRAM is read once per second, which can miss the short peak at decode: in one Turbo-off run (`bseed1`, seed 1) the ComfyUI process alone was caught at 7100 MiB (about 7.4 GiB for the whole GPU) while the whole-GPU reading for that run stopped at 6.6 GiB. The 7.4 GiB in the first row is that run.
 
-RTX 3060 12 GB: Not verified.
+**RTX 3060 12 GB**, 32 GB RAM, ComfyUI 0.47.0, the file's defaults (Turbo off, 1024x1024, 30 steps, CFG 4):
+
+| Run | Time | Peak VRAM | ComfyUI RAM |
+|---|---|---|---|
+| First run (models read from a hard disk) | 182 s | 6.9 GiB | 6.7 GiB |
+| Second run, models loaded | 40.6 s | 6.9 GiB | 6.6 GiB |
+
+Turbo on was not run on the 3060. First run = the first job after the models were added; they were read from a 7200 rpm hard disk, so that time is mostly disk reading. Second run = posted right after it with another seed, models already loaded: the comparable number. Kitchen attention (`--use-ck-attention`), one run each. VRAM = whole card (nvidia-smi, once per second); RAM = ComfyUI's working set.
 
 ## Known issues
 - **White frame around the picture:** with the authors' negative prompt 3 of 8 Anima Base pictures had a white border (a full frame twice, white bars top and bottom once). The default negative prompt here adds `border, white border`; the same 3 pictures then had none. With Turbo on the negative prompt is not used (the same picture came out with two different negative prompts), so a frame can still appear → change the seed. The one `anima-turbo-v1.1` test picture had a frame.

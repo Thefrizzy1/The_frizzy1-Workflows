@@ -10,8 +10,8 @@
 |---|---|
 | **Model family** | Fibo 2.0 Edit Turbo + Fibo 2.0 Dev (int8) |
 | **Tasks** | Edit one image · Text to image |
-| **Needs** | Edit: 12 GB VRAM, measured on an RTX 3060 · Text to image: ran inside a 10.5 GiB VRAM budget, **not verified on a 12 GB card** |
-| **Tested on** | Edit: RTX 3060 12 GB, ComfyUI 0.43.1 (v1.0.0) · Text to image: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3 |
+| **Needs** | 12 GB VRAM: both files ran on an RTX 3060 12 GB (32 GB RAM) |
+| **Tested on** | RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (text to image v1.1.0, edit v1.0.1) · edit v1.0.0: RTX 3060, ComfyUI 0.43.1 · text to image v1.1.0: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3 |
 | **YouTube explainer** | (no video yet) |
 | **License** | Workflow: MIT · Fibo 2.0: **CC BY-NC 4.0, non-commercial only** · Qwen3-VL: Apache-2.0 |
 
@@ -91,7 +91,18 @@ Write what the result looks like, not what stays the same.
 | Turbo LoRA on, 8 steps, CFG 1 (first LoRA run / next one) | 1024x1024 / 1360x768 | 16 s / 12 s | 9.3 / 9.4 GiB |
 
 Without a budget the same instance filled 20.2 GiB (124 s first run, 80 s new seed). A budget on a 24 GB card is not a 12 GB
-card: **not verified on 12 GB**.
+card. On a real 12 GB card see the next table.
+
+**Both files on the RTX 3060 12 GB** · 32 GB RAM · ComfyUI 0.47.0 · Kitchen attention · the files' defaults (text to image:
+1024x1024, 50 steps, enhancer on; edit: 4 steps, enhancer on). The models were on a 7200 rpm hard disk, so the first run is
+mostly disk reading. The second run was posted right after, with another seed. VRAM = whole card, RAM = ComfyUI's working set.
+
+| Run | Time | Peak VRAM | ComfyUI RAM |
+|---|---|---|---|
+| Text to image v1.1.0, first run (all models from the hard disk) | 350 s | 11.3 GiB | 10.4 GiB |
+| Text to image v1.1.0, new seed, models loaded | 119 s | 11.1 GiB | 10.3 GiB |
+| Edit v1.0.1, first run (models from the hard disk) | 107 s | 11.4 GiB | 9.5 GiB |
+| Edit v1.0.1, new seed, same instruction (enhancer output reused) | 11.5 s | 10.7 GiB | 9.5 GiB |
 
 **Edit, v1.0.0** · RTX 3060 12 GB · ComfyUI 0.43.1 · sage attention. *Wall* = queue to finished. VRAM is the whole card as
 nvidia-smi reports it (about 0.7 GB is Windows).

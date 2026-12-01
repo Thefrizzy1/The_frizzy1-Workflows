@@ -11,7 +11,7 @@
 | **Model family** | FLUX 3 Image Klein (distilled, int8) |
 | **Tasks** | Text → Image · Edit · Multi-reference (up to 4 here) · Bounding boxes · Low-VRAM edit (one photo) |
 | **Needs** | 12 GB VRAM · 32 GB system RAM (ComfyUI peaked at 4.1 GB) · ComfyUI **0.41+** |
-| **Tested on** | Text to image v2.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3. v1.0.x files: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · sage attention. Low-VRAM edit file (v1.1.0): RTX PRO 4000 Blackwell 24 GB capped to 6, 8 and 12 GiB budgets · 64 GB RAM · ComfyUI 0.45.3 |
+| **Tested on** | Text to image v2.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3. v1.0.x files: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · sage attention. Low-VRAM edit file (v1.1.0): RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0, and RTX PRO 4000 Blackwell 24 GB capped to 6, 8 and 12 GiB budgets · 64 GB RAM · ComfyUI 0.45.3 |
 | **ComfyUI 0.45.3** | The text to image file (v2.0.0) and the low-VRAM edit file ran on 0.45.3. The edit file (v1.0.2: notes changed only since v1.0.1) was not run on 0.45.3. All nodes are core in 0.45.3. |
 | **YouTube explainer** | (no video yet) |
 | **License** | Workflow: MIT · FLUX 3 Image Klein: FLUX Kommunity License |
@@ -100,6 +100,10 @@ ComfyUI stays inside the budget it gets by keeping part of the model in system R
 it is not the smallest card the file needs. The time did not change with the budget on this card. A real 6 or 8 GB card is a slower GPU
 and may lose more time moving the model from RAM: not measured. RAM use was not measured. Same seed,
 same picture at every budget (checked by hash).
+
+**On a real RTX 3060 12 GB** (32 GB RAM, ComfyUI 0.47.0, Kitchen attention, files on an NVMe SSD), the file's defaults
+(the portrait, 1 MP, 16 steps): **31.7 s** for the first run after starting ComfyUI, whole card 11.0 GiB, ComfyUI RAM 3.0 GiB.
+An earlier run with other models still loaded: 30.7 s. The picture was clean.
 
 ## Measured on the RTX 3060 (v1.0.x files)
 

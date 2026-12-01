@@ -5,6 +5,7 @@
 - RTX 3060 12 GB, ComfyUI 0.45.3: 31 s with the models unloaded first, 27 s for a new prompt, 13 s for a new seed, 11.3 to 11.4 GiB peak VRAM.
 - No Turbo mode: 8 and 4 steps were tested and lose too much, the one turbo LoRA needs a custom node and the base model (see README).
 - Edit files unchanged.
+- 2026-12-01, docs only: Low-VRAM edit file v1.1.0 ran on an RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.0: 31.7 s for the first run after starting ComfyUI, 11.0 GiB whole card, 3.0 GiB ComfyUI RAM. Workflow file unchanged.
 
 ## v1.1.0 (2026-11-24)
 - New file `The_frizzy1_flux3-klein-edit-lowvram_v1.1.0.json`: edit one photo without the prompt upsampler, 3 files (11.0 GB instead of 17.7 GB). BFL's `flux3_klein_int8_i2i` template rebuilt flat in the house layout (numbered groups, inputs in group 1 for App mode, How to use + Downloads notes). Same sampling as the template: 16 steps, CFG 1, euler / simple, shift 2.77 (alpha 16); output keeps the photo's shape at 1 MP.

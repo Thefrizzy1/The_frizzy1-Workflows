@@ -6,8 +6,8 @@
 |---|---|
 | **Model family** | Mage-Flow (Microsoft, 4B NR-MMDiT with a Qwen3-VL 4B text encoder) |
 | **Tasks** | Text → Image |
-| **Min VRAM** | 12 GB is the target. **Not verified on 12 GB** (see Hardware & VRAM) |
-| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
+| **Min VRAM** | 12 GB. Ran on an RTX 3060 12 GB: 10.8 to 11.4 GiB (whole card) |
+| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
 | **YouTube explainer** | Not published |
@@ -45,7 +45,7 @@ All numbers are from one machine: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3. 
 
 - Both sample pictures came out pixel-identical in all three, so the picture does not depend on how much of the model sits in VRAM. In both budgets the runs took 11 s (first run, with the model load) and 9 s; without a limit, 8 to 9 s with the models loaded.
 - The whole-GPU column includes 0.45 to 0.86 GiB held by other programs on this card.
-- **Not verified on 12 GB.** A budget on a 24 GB card is not the same as a 12 GB card. ComfyUI fills whatever budget it is given.
+- A budget on a 24 GB card is not the same as a 12 GB card; ComfyUI fills whatever budget it is given. **Since then it ran on a real RTX 3060 12 GB** (see Performance).
 - The int8 model is 4.16 GB and the text encoder 8.88 GB; ComfyUI 0.45.3 loads them in parts as needed.
 
 ## Required models
@@ -95,7 +95,14 @@ On the machine above. Times are from sending the job to the finished file, measu
 | 30 steps (the template's), models loaded | 12 s | 3 |
 | 30 steps, very first run with the model load | 14 s | 1 |
 
-RTX 3060 12 GB: Not verified.
+**RTX 3060 12 GB**, 32 GB RAM, ComfyUI 0.47.0, the file's defaults (20 steps, 1024x1024):
+
+| Run | Time | Peak VRAM | ComfyUI RAM |
+|---|---|---|---|
+| First run (models read from a hard disk) | 165 to 183 s (2 runs) | 11.4 GiB | 16.7 to 18.0 GiB |
+| Second run, models loaded | 10.9 to 11.1 s (2 runs) | 10.8 to 11.1 GiB | 13.9 GiB |
+
+Sampling itself ran at about 2 steps per second (20 steps in 9 to 10 s, from ComfyUI's log); the rest of a first run is loading the text encoder (about 50 s) and the model from the hard disk. First run = the first job after the models were added; they were read from a 7200 rpm hard disk, so that time is mostly disk reading. Second run = posted right after it with another seed, models already loaded: the comparable number. Kitchen attention (`--use-ck-attention`), one run each. VRAM = whole card (nvidia-smi, once per second); RAM = ComfyUI's working set.
 
 ## Known issues
 - **Faces and hands:** people on Reddit report weaker faces and hands than Krea 2 or Flux 2 Klein. The two people-free prompts here do not test that.

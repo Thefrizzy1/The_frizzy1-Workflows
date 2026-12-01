@@ -28,9 +28,9 @@
 <p align="center"><img src="samples/sample-4.webp" width="96%" alt="Edit with two pictures"></p>
 <sub>Edit with Use Picture 2 on: Picture 1 the forest, Picture 2 the woman; "Put the woman from &lt;Picture 2&gt;… into &lt;Picture 1&gt;…". 68 s.</sub>
 
-<p align="center"><img src="samples/workflow.png" width="96%" alt="Text to image workflow in ComfyUI 0.45.3"></p>
-<p align="center"><img src="samples/workflow-edit.png" width="96%" alt="Edit workflow in ComfyUI 0.45.3"></p>
-<p align="center"><img src="samples/workflow-area-edit.png" width="96%" alt="Area edit workflow in ComfyUI 0.45.3"></p>
+<p align="center"><img src="samples/workflow.png" width="96%" alt="Text to image workflow in ComfyUI 0.47.0 (v2.1.0)"></p>
+<p align="center"><img src="samples/workflow-edit.png" width="96%" alt="Edit workflow in ComfyUI 0.47.0 (v2.1.0)"></p>
+<p align="center"><img src="samples/workflow-area-edit.png" width="96%" alt="Area edit workflow in ComfyUI 0.47.0 (v2.1.0)"></p>
 
 ## Overview
 Three workflows on the same three files. Built from ComfyUI's templates *MiniMax-H3-Image: Text to Image* and *MiniMax-H3-Image: Image Edit* (template pack 0.11.104+, fetched from Comfy-Org/workflow_templates; the lab's pack 0.11.101 does not have them), Text to image (v2.0.0) is one node with the inputs on the outside; edit and area edit (v1.0.0) are numbered groups with every input in group 1. App mode is set up in all three. The sampler is the template's (6 steps, CFG 1, euler / simple). Changes to the templates:

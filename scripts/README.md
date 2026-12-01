@@ -85,3 +85,17 @@ python scripts/check_repo.py --links    # + HEAD-request every download link
 Compares every workflow `.json` with its `models.json`, `downloads.md`, README, changelog and the root README, and the
 node packs the `.json` really uses. Exit code 1 on any problem; documented exceptions are in `check_allow.json`.
 Run it after adding or updating a workflow.
+
+# Workflow screenshots — `shot.py`
+
+Makes the `samples/workflow*.png` pictures: opens the workflow in your running ComfyUI with headless Chrome (or Edge),
+fits the whole graph in view and saves the canvas only, cropped to the nodes.
+
+```bash
+python scripts/shot.py workflows/minimax/h3-image-12gb/The_frizzy1_h3-image-12gb-t2i_v2.1.0.json \
+    workflows/minimax/h3-image-12gb/samples/workflow.png --size 3200x1800
+```
+
+Needs a running ComfyUI (default `http://127.0.0.1:8188`, `--url` to change), Chrome or Edge, and the Python packages
+`websocket-client` and `Pillow`. Model files that ComfyUI cannot find show as a red outline, so have the workflow's
+models in place first.

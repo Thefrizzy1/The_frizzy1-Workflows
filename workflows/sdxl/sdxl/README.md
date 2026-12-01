@@ -6,8 +6,8 @@
 |---|---|
 | **Model family** | SDXL (Stable Diffusion XL base 1.0, Stability AI) |
 | **Tasks** | Text → Image |
-| **Min VRAM** | 12 GB is the target. **Not verified on 12 GB** (see Hardware & VRAM) |
-| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
+| **Min VRAM** | 12 GB is plenty: 8.1 GiB on an RTX 3060 with the model loaded |
+| **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
 | **YouTube explainer** | Not published |
@@ -43,7 +43,7 @@ All numbers are from one machine: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3, 
 | 1024x1024, batch_size 2 | 12.5 GiB |
 | Megapixels 2 (1472x1472) | 12.9 GiB |
 
-- **Not verified on 12 GB.** The card had 24 GB and ComfyUI uses the room it finds, so these numbers do not show what a 12 GB card needs.
+- The card had 24 GB and ComfyUI uses the room it finds, so these numbers do not show what a 12 GB card needs. **Since then it ran on a real RTX 3060 12 GB** (see Performance).
 - The checkpoint file is 6.94 GB.
 - No Comfy-Org repackaged, fp8 or int8 SDXL file was found (see [downloads.md](downloads.md)); the workflow loads the authors' file, as the template does.
 
@@ -95,7 +95,14 @@ On the machine above. Times are from sending the job to the finished file, measu
 
 The same settings peaked at 7.7 GiB in some runs and 10.0 GiB in others. VRAM is read once per second, so a short peak can be missed.
 
-RTX 3060 12 GB: Not verified.
+**RTX 3060 12 GB**, 32 GB RAM, ComfyUI 0.47.0, the file's defaults (1024x1024, 25 steps, CFG 7):
+
+| Run | Time | Peak VRAM | ComfyUI RAM |
+|---|---|---|---|
+| First run (model read from a hard disk) | 206 s | 11.3 GiB | 8.3 GiB |
+| Second run, model loaded | 16.9 s | 8.1 GiB | 8.3 GiB |
+
+The first run's VRAM figure includes models another job had left loaded. First run = the first job after the models were added; they were read from a 7200 rpm hard disk, so that time is mostly disk reading. Second run = posted right after it with another seed, models already loaded: the comparable number. Kitchen attention (`--use-ck-attention`), one run each. VRAM = whole card (nvidia-smi, once per second); RAM = ComfyUI's working set.
 
 ## Known issues
 - **Small errors in the picture:** in the default picture the fox's tail lies apart from its body. The other eight 1-megapixel pictures were looked at only as small thumbnails, where nothing stood out → change the seed.
