@@ -1,6 +1,6 @@
 # The_frizzy1 - MiniMax H3 Image · 12 GB v2.1.0
 
-> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on a 32 GB PC they are about 16 times slower, so the 12 GB files stay.
+> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on this 32 GB PC, read from a hard disk, they took 312 to 640 s, so the 12 GB files stay the default.
 
 | | |
 |---|---|
@@ -75,7 +75,7 @@ A comment under the H3 Image video suggested LCM "with the curves", Comfy Kitche
 | int8 + NVFP4 | 37.9 GB | 319.0 s | 312.2 s | 11606 to 11670 MiB | 19.08 to 19.54 GiB |
 | int8 + int8 (the templates) | 49.3 GB | 639.5 s | 612.9 s (lcm 585.0 s) | 11594 to 11842 MiB | 18.16 to 18.92 GiB |
 
-  With 32 GB of RAM the int8 files do not stay in memory between runs, so every run reads them from disk again ("models loaded" is barely faster than "unloaded"). The int8 files were on the D: drive; the first int8 run read them while a checksum of the same files was running, but the later runs were just as slow. The three file sets gave three different pictures from the same seed; all three drew the sign text correctly. One seed only, so no verdict on quality. **The 12 GB files stay the default**; on a PC with much more RAM the int8 files may behave differently (not tested).
+  With 32 GB of RAM the int8 files do not stay in memory between runs, so every run reads them from disk again ("models loaded" is barely faster than "unloaded"). **On this PC the int8 files were on a 7200 rpm hard disk** (the W4A8 files on the NVMe SSD), so most of that time is reading the disk; from an SSD the int8 files would load much faster, but that was not tested (not enough free space on the SSD). The first int8 run also overlapped with a checksum of the same files; the later runs were just as slow. The three file sets gave three different pictures from the same seed; all three drew the sign text correctly. One seed only, so no verdict on quality. **The 12 GB files stay the default**: they are smaller to download, fit in 32 GB of RAM and were fast here. With int8 files on a fast SSD, or much more RAM, the result may differ (not tested).
 - **ComfyUI 0.47.0** itself: the same text to image job went from 66 s (0.45.3, v2.0.0 table below) to 54 to 57 s with the models unloaded first, and from 44 s to 36 to 37 s for a new seed.
 
 ## Text to image v2.0.0 on the RTX 3060, and why there is no Turbo mode

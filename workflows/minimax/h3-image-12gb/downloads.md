@@ -16,9 +16,9 @@ Custom nodes: none (core ComfyUI 0.45+).
 
 | File | Size | Why not |
 |---|---|---|
-| `minimax_h3_image_pruned_int8_convrot.safetensors` | 21.0 GB | the templates' model. Tested on the RTX 3060 with 32 GB RAM: 312 to 319 s per picture with the NVFP4 text encoder, against 37 to 54 s with the W4A8 file (see README) |
+| `minimax_h3_image_pruned_int8_convrot.safetensors` | 21.0 GB | the templates' model. Tested on the RTX 3060 with 32 GB RAM, read from a hard disk: 312 to 319 s per picture with the NVFP4 text encoder, against 37 to 54 s with the W4A8 file (see README) |
 | `minimax_h3_image_pruned_bf16.safetensors` | 40.2 GB | full precision |
-| `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | 27.1 GB | the templates' text encoder. Tested with the int8 model on the RTX 3060 with 32 GB RAM: 585 to 640 s per picture (see README) |
+| `qwen3vl_32b_minimax_h3_int8_convrot.safetensors` | 27.1 GB | the templates' text encoder. Tested with the int8 model on the RTX 3060 with 32 GB RAM, read from a hard disk: 585 to 640 s per picture (see README) |
 | `qwen3.5_9b_w4a8_gptq.safetensors` | 7.3 GB | the templates' prompt expander; these workflows have none |
 | `qwen3.8_27b_minimax_h3_image_pe_w4a8_gptq.safetensors` | 17.3 GB | MiniMax's own prompt expander (W4A8 copy); not used |
 

@@ -4,7 +4,7 @@
 - Tested on ComfyUI 0.47.0, RTX 3060 12 GB, 32 GB RAM. Text to image 7.5 MP: 54 to 57 s with the models unloaded first (66 s on 0.45.3), 36 to 37 s for a new seed (44 s). Edit and area edit ran with lcm selected.
 - Checked against MiniMax's own setup: the 6-step sigma curve they publish is what ComfyUI's `simple` already gives this model, so no change there.
 - Kitchen attention (`--use-ck-attention`) against Sage attention: the same speed within about a second.
-- The int8 files of the ComfyUI templates tested on the 3060: 5 to 17 times slower than the 12 GB files on a 32 GB PC (312 to 640 s), so the 12 GB files stay the default. Numbers in `source/bench_rtx3060_v2.1.jsonl`.
+- The int8 files of the ComfyUI templates tested on the 3060: 312 to 640 s per picture on a 32 GB PC with the int8 files on a hard disk (they do not stay in RAM, so every run reads them again); not tested from an SSD. The 12 GB files stay the default. Numbers in `source/bench_rtx3060_v2.1.jsonl`.
 
 ## Edit v2.0.0 and area edit v2.0.0 (2026-11-26)
 - Same one-node layout as text to image v2.0.0: picture loader(s) on the left, one big node with every setting (instruction, switches, box, megapixels, seed, the three model files), Result, Before / after and (area edit) Area that changes on the right. Built by `source/make_v2_edits.py` from the v1.0.0 files; the job the frontend sends is the same as v1.0.0 (checked: same nodes, values and links).
