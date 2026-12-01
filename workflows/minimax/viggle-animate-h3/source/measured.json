@@ -1,0 +1,5 @@
+{
+ "rtx3060_comfyui_0.47.0_ck_attention": [
+  {"label": "v2.1.0 defaults, drive_doll_street_dance + ref_doll_realistic, Fast 3 steps, 5 s, megapixels 0", "run_s": 220.8, "peak_gpu_mib": 11606, "peak_comfy_ram_gib": 16.6, "output": "480x864, 124 frames"}
+ ]
+}

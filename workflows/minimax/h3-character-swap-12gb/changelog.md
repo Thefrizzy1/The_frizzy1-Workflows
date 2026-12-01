@@ -1,4 +1,9 @@
 # Changelog - MiniMax H3 Character Swap · 12 GB
+## v1.2.0 (2026-12-01)
+- Newer LoRAs: Character Swap **v1.5** (akatz-ai, the card's recommended file) instead of pro4500_1000, and the LightX2V **ref2v turbo 4-step v1.0** (lightx2v/Minimax-h3-Turbo) instead of the Comfy-Org v0.1.
+- App mode: video, character, who, seconds, megapixels, turbo, keep sound, seed. Clearer labels for the seconds and megapixel maths.
+- Tested on the RTX 3060 (ComfyUI 0.47.0, `--use-ck-attention`): dance → raccoon, 5 s, 0.4 MP, 480x832, 120 frames: 271.3 s with the new LoRAs against 271.8 s with the old ones, nearly identical frames. Peak VRAM 11,647 MiB, ComfyUI RAM 18.7 GB. The saved file was checked to queue the same graph as that run.
+- v1.1.1 kept in `source/`.
 ## v1.1.1 (2026-11-14)
 - Notes only, the graph is the same as v1.1.0 (ComfyUI makes the identical run graph from both). "How to use" note rewritten: inputs, every setting with its default, tips, the attention launch flags, and a Tested on line (RTX 3060 / ComfyUI 0.39.2, also ComfyUI 0.45.3 on a 24 GB card). Downloads note moved down so the two notes do not overlap.
 - Checked on ComfyUI 0.45.3: converts and validates. Full HD (from H3 Relight) not added: see README.

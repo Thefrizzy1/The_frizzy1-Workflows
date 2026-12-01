@@ -1,4 +1,4 @@
-# The_frizzy1 — AI Influencer · 12 GB v1.0.0
+# The_frizzy1 — AI Influencer · 12 GB v2.0.0
 
 ☕ If this saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -18,10 +18,10 @@
 
 | # | Workflow | What it does | Where |
 |---|---|---|---|
-| 1 | **AI Influencer 1 · Create the character** | text prompt → the first picture of an invented person | `The_frizzy1_ai-influencer-1-character-12gb_v1.0.0.json` (this folder) |
-| 2 | **AI Influencer 2 · Same face, new scene** | their picture + a prompt → the same person somewhere else; with a second picture it puts them into a frame of your own video | `The_frizzy1_ai-influencer-2-scenes-12gb_v1.0.0.json` (this folder) |
-| 3 | **AI Influencer 3 · Viggle Remake swap** | a clip + one painted keyframe → the same clip with your character, the clip's sound kept. The graph I ran, built on [Viggle Remake](https://huggingface.co/Viggle/Viggle-Remake) (needs Viggle's node pack) | `The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v1.0.0.json` (this folder) |
-| 4 | **MiniMax H3 Ultimate · 12 GB** | a still → a 10 s clip with sound; the last frame of a clip as the first frame of the next for longer ones | `The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v1.0.0.json` (this folder: a copy of MiniMax H3 Ultimate v2.3.0, filed under this pack's version; its own page with every mode: [h3-ultimate-12gb](../h3-ultimate-12gb)) |
+| 1 | **AI Influencer 1 · Create the character** | text prompt → the first picture of an invented person | `The_frizzy1_ai-influencer-1-character-12gb_v2.0.0.json` (this folder) |
+| 2 | **AI Influencer 2 · Same face, new scene** | their picture + a prompt → the same person somewhere else; with a second picture it puts them into a frame of your own video | `The_frizzy1_ai-influencer-2-scenes-12gb_v2.0.0.json` (this folder) |
+| 3 | **AI Influencer 3 · Viggle Remake swap** | a clip + one painted keyframe → the same clip with your character, the clip's sound kept. The graph I ran, built on [Viggle Remake](https://huggingface.co/Viggle/Viggle-Remake) (needs Viggle's node pack) | `The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v2.0.0.json` (this folder) |
+| 4 | **MiniMax H3 Ultimate · 12 GB** | a still → a 10 s clip with sound; the last frame of a clip as the first frame of the next for longer ones | `The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v2.0.0.json` (this folder: a copy of MiniMax H3 Ultimate v2.5.0, filed under this pack's version; its own page with every mode: [h3-ultimate-12gb](../h3-ultimate-12gb)) |
 
 Workflows 1 and 2 are enough for an account that posts pictures. 3 and 4 are optional: only for video.
 
@@ -30,7 +30,7 @@ Workflows 1 and 2 are enough for an account that posts pictures. 3 and 4 are opt
 ### 1 · Install
 1. Update ComfyUI to **0.45 or newer** (older versions do not have the MiniMax H3 Image node).
 2. Download the three files in [downloads.md](downloads.md) (29.4 GB) into the folders shown.
-3. Restart ComfyUI and drag a workflow file into the window. Both open in App mode: you only see the inputs.
+3. Restart ComfyUI and drag a workflow file into the window. Since v2.0.0 every workflow is **one node** with every setting on it (pictures and clips on the left, the result on the right); App mode shows only the inputs.
 
 If your model files sit in a subfolder (e.g. `diffusion_models/MiniMax-H3/`), click each red loader once and re-pick the file.
 
@@ -67,7 +67,7 @@ Prompt: [`prompts/4-reference-sheet.txt`](prompts/4-reference-sheet.txt). A wide
 <p align="center"><img src="samples/ai-influencer-12gb-preview-02.jpg" width="96%" alt="Reference sheet: front, side, back, close-up"></p>
 
 ### 6 · Video from a still (workflow 4, optional)
-Open workflow 4 (`The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v1.0.0.json`), mode image to video, and load one of the scene pictures as the first frame.
+Open workflow 4 (`The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v2.0.0.json`), mode image to video, and load one of the scene pictures as the first frame.
 What I ran: 576x736 (0.4 MP, 3:4), 10 s, turbo LoRA. For a longer clip, save the last frame of the clip and use it as the first
 frame of the next one. Over three clips (30 s) the face drifted in my test, so check the last frames.
 
@@ -80,7 +80,7 @@ repository) and their swap model, see [downloads.md](downloads.md).
 3. **Paint the keyframe in workflow 2**: Picture 1 = that frame, Picture 2 = the character's close-up (un-bypass it with Ctrl+B),
    size 16:9. The prompt replaces the person and keeps everything else:
    [`prompts/5-keyframe-two-pictures.txt`](prompts/5-keyframe-two-pictures.txt). Say what must go (hat, glasses, beard, hoodie).
-4. **Open workflow 3** (`The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v1.0.0.json`) and run it with the clip as source, the keyframe as reference 1 pinned to the frame you took it from, and the
+4. **Open workflow 3** (`The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v2.0.0.json`) and run it with the clip as source, the keyframe as reference 1 pinned to the frame you took it from, and the
    six-section prompt: [`prompts/6-viggle-remake-video-prompt.txt`](prompts/6-viggle-remake-video-prompt.txt). The duration in the
    prompt has to match the frame count. The clip's own sound is kept, so the mouth follows the voice in the clip.
    The exact API graph I ran is in [`source/viggle_remake_swap_api_12gb.json`](source/viggle_remake_swap_api_12gb.json).
@@ -104,6 +104,19 @@ That is somebody else's clip: fine for a joke, say that it is AI, and don't buil
 | MiniMax H3 image to video | 576x736, 10 s | 7:55 to 9:05 | |
 | Three 10 s clips in a row (30 s) | 576x736 | 24:19 | |
 
+**v2.0.0 (one node each) on the same RTX 3060, ComfyUI 0.47.0, `--use-ck-attention`**, the shipped defaults (prompts, 3:4,
+7.5 MP, seed 7); workflow 3 with my jinx clip and keyframe, Seconds 0 (= the whole 90-frame clip), short edge 608. One run each,
+after other H3 jobs (the text encoder was already in RAM):
+
+| Step | Size | Time | Peak VRAM · RAM |
+|---|---|---|---|
+| Workflow 1, text to image | 2432x3232 (7.5 MP) | 55.1 s | 11,615 MiB · 16.3 GB |
+| Workflow 2, one picture | 2432x3232 (7.5 MP) | 106.2 s | 11,903 MiB · 19.2 GB |
+| Workflow 3, Viggle Remake swap | 1056x608, 90 frames | 386.2 s | 11,619 MiB · 19.7 GB |
+
+Workflows 1 and 2 send exactly the v1.0.0 graph (checked node by node); workflow 3 only adds the Seconds maths.
+Workflow 4 is MiniMax H3 Ultimate v2.5.0; its 3060 numbers are on [its page](../h3-ultimate-12gb).
+
 At 16 MP something went wrong in the generation on my setup (same prompt and seed as the 7.5 MP picture), so I stayed at 7.5 MP.
 Out of memory: lower the size, or for video make the clip shorter.
 
@@ -121,9 +134,9 @@ The character in the samples is invented; no real person's photo was used as a r
 - **Viggle Remake nodes missing:** install Viggle's node pack from their repository. Workflows 1 and 2 do not need it.
 
 ## Files in this folder
-- `The_frizzy1_ai-influencer-1-character-12gb_v1.0.0.json`, `The_frizzy1_ai-influencer-2-scenes-12gb_v1.0.0.json`: the two new workflows
-- `The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v1.0.0.json`: workflow 3, the Viggle Remake swap
-- `The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v1.0.0.json`: workflow 4, MiniMax H3 Ultimate
+- `The_frizzy1_ai-influencer-1-character-12gb_v2.0.0.json`, `The_frizzy1_ai-influencer-2-scenes-12gb_v2.0.0.json`: the two new workflows
+- `The_frizzy1_ai-influencer-3-viggle-remake-swap-12gb_v2.0.0.json`: workflow 3, the Viggle Remake swap
+- `The_frizzy1_ai-influencer-4-minimax-h3-ultimate-12gb_v2.0.0.json`: workflow 4, MiniMax H3 Ultimate
 - [`downloads.md`](downloads.md), `models.json`: every model file with its folder and link
 - [`prompts/`](prompts): every prompt from the video
 - `samples/`: screenshots and results

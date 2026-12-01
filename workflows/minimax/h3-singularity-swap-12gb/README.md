@@ -1,4 +1,4 @@
-# The_frizzy1 · H3 Singularity Swap · 12 GB v1.0.1
+# The_frizzy1 · H3 Singularity Swap · 12 GB v2.0.0
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -11,13 +11,13 @@
 | **Model family** | MiniMax H3 Singularity V2 pruned int8 + SAM 3.1 + Qwen3-VL 8B |
 | **Tasks** | Person-to-person swap (V2V) · up to 15 s in one pass · lip-sync on or off · original sound |
 | **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.43.1+** (0.43.1 tested; 0.45.3 converts and validates) · 2 custom node packs |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · Windows 11 |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · Windows 11; v2.0.0 on ComfyUI 0.47.0 |
 | **License** | Workflow: MIT · Models: see Credits |
 
 ## Quick start
 1. Update ComfyUI (tested on **0.43.1**).
 2. Install the 2 custom node packs and download the 7 files in [downloads.md](downloads.md) (53.2 GB). Already running H3? You only need the first file.
-3. Load `The_frizzy1_h3-singularity-swap-12gb_v1.0.1.json`. It opens in **App mode**.
+3. Load `The_frizzy1_h3-singularity-swap-12gb_v2.0.0.json`. It opens in **App mode**; in the graph view it is **one node** with every setting on it (video and photo on the left, the result on the right).
 4. Fill in the inputs and press **Run**:
    - **Your video**: 24 fps, no mirrors, up to 15 s
    - **Person photo**: one sharp photo with a big face, plain background
@@ -62,6 +62,18 @@ Cold start, seed 42. VRAM is the whole GPU, RAM is the ComfyUI process.
 | 9.4 s dance clip, full body, whole clip | 480×864 | 13:01 | 11,622 MiB | 23.3 GB |
 | 5.2 s desk clip, close-up, lip-sync on | 1312×736 | 12:13 | 11,731 MiB | 23.1 GB |
 | 3 s kitchen clip, medium shot | 768×736 | 5:18 | 11,598 MiB | 22.6 GB |
+
+### v2.0.0 (one node), ComfyUI 0.47.0
+The one-node file sends ComfyUI exactly the v1.0.1 graph (87 nodes, checked node by node). One run on the RTX 3060,
+`--use-ck-attention` launch flag (the graph's own Comfy Kitchen node sets the H3 attention anyway), the same dance clip as above
+with another photo and an empty description:
+
+| Run | Size | Wall | Peak VRAM | Peak RAM |
+|---|---|---|---|---|
+| 9.4 s dance clip, full body, whole clip | 480×864, 226 frames | 12:48 (768.0 s) | 11,807 MiB | 21.0 GB |
+
+The head ran large again in this full-body clip (the description line with trousers and shoes was left empty), as the
+section above says.
 
 ## Known limits
 - One person per run. Mirrors and reflections are not handled.

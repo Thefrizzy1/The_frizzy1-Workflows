@@ -8,6 +8,28 @@ outputs are in the videos.
 - **Desktop:** RTX 3060 **12 GB** · Ryzen 5 5600X · 32 GB RAM
 - **Server (round 4 only):** RTX PRO 4000 Blackwell **24 GB** · 64 GB RAM
 
+## Round 5 (2026-12-01): MiniMax H3 video workflows on the RTX 3060, ComfyUI 0.47.0
+Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention`. One run each, shared GPU
+(jobs queued one at a time). Time = ComfyUI execution start to finish; VRAM = whole GPU, highest `nvidia-smi` reading per second
+while the job ran; RAM = the ComfyUI process. Models were mostly already in RAM from the job before (Relight: first run after a restart).
+
+| Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|---|
+| minimax/h3-ultimate-12gb v2.5.0 | T2V, 0.4 MP, 5 s | 864x480, 124 frames | 2:32 | 11612 MiB | 17.88 GB |
+| minimax/h3-ultimate-12gb v2.5.0 | R2V, 2 references | 864x480, 124 frames | 2:33 | 11697 MiB | 17.9 GB |
+| minimax/h3-ultimate-12gb v2.5.0 | T2V + Full HD gentle refine | 1952x1088, 124 frames | 11:59 | 11648 MiB | 18.66 GB |
+| minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V, 6 steps, example.png | 640x640, 124 frames | 2:03 | 11622 MiB | 17.96 GB |
+| minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V, Turbo 4 steps | 640x640, 124 frames | 1:49 | 11592 MiB | 17.95 GB |
+| minimax/pika-h3-flex-i2v-12gb v2.0.0 | T2V, 16:9 | 864x480, 124 frames | 2:02 | 11696 MiB | 17.6 GB |
+| minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V + 2x RelayVSR | 640x640 + 1280x1280 | 2:52 | 11623 MiB | 19.42 GB |
+| minimax/viggle-animate-h3 v2.1.0 | defaults, doll clip | 480x864, 124 frames | 3:41 | 11606 MiB | 16.6 GB |
+| minimax/h3-character-swap-12gb v1.2.0 | dance → raccoon, 5 s | 480x832, 120 frames | 4:31 | 11647 MiB | 18.68 GB |
+| minimax/h3-singularity-swap-12gb v2.0.0 | 9.4 s dance clip, whole | 480x864, 226 frames | 12:48 | 11807 MiB | 20.96 GB |
+| minimax/h3-relight-12gb v1.1.0 | defaults, 480, first run after restart | 832x480, 124 frames | 6:57 | 11815 MiB | 19.12 GB |
+| minimax/ai-influencer-12gb v2.0.0 | workflow 1, 7.5 MP | 2432x3232 | 0:55 | 11615 MiB | 16.26 GB |
+| minimax/ai-influencer-12gb v2.0.0 | workflow 2, one picture, 7.5 MP | 2432x3232 | 1:46 | 11903 MiB | 19.2 GB |
+| minimax/ai-influencer-12gb v2.0.0 | workflow 3, Viggle Remake swap | 1056x608, 90 frames | 6:26 | 11619 MiB | 19.72 GB |
+
 ## Round 4 (2026-11-13/14): a 24 GB server card, ComfyUI 0.45.3
 Server: NVIDIA RTX PRO 4000 Blackwell SFF **24 GB**, 64 GB RAM, Linux, ComfyUI 0.45.3 (side install), frontend 1.58.5,
 torch 2.14.1+cu130, Sage attention. An extra column for people with a bigger card, not a replacement for the 3060 numbers.

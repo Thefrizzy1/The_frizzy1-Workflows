@@ -1,0 +1,7 @@
+{
+ "rtx3060_comfyui_0.47.0_ck_attention": [
+  {"label": "v2.0.0 workflow 1 defaults 3:4 7.5MP seed 7", "run_s": 55.1, "peak_gpu_mib": 11615, "peak_comfy_ram_gib": 16.26, "output": "2432x3232"},
+  {"label": "v2.0.0 workflow 2 defaults her_reference.png 7.5MP", "run_s": 106.2, "peak_gpu_mib": 11903, "peak_comfy_ram_gib": 19.2, "output": "2432x3232"},
+  {"label": "v2.0.0 workflow 3 today_jinx_talk.mp4 + today_jinx_talk_key.png, seconds 0, pins 12, short edge 608", "run_s": 386.2, "peak_gpu_mib": 11619, "peak_comfy_ram_gib": 19.72, "output": "1056x608, 90 frames"}
+ ]
+}

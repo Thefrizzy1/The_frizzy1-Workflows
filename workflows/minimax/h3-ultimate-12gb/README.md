@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.4.0
+# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.5.0
 
 <a href="https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/KJNksY9Ur3w/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -11,7 +11,7 @@
 | **Model family** | MiniMax H3 |
 | **Tasks** | T2V · I2V · Last frame · First+last · R2V · Multiframe · ControlNet pose · Extend a clip (all with audio) · optional Full HD (1088p) |
 | **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.44+** · ~45 GB disk for T2V/I2V, ~72 GB for every mode (incl. Full HD) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.37.4 (Sage attention); v2.3.0 on ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention, v2.3.0 ([numbers](../../../docs/BENCHMARKS.md)) · v2.4.0 (Full HD off and on) run on ComfyUI 0.45.3 / 24 GB |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.37.4 (Sage attention); v2.3.0 on ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention, v2.3.0 ([numbers](../../../docs/BENCHMARKS.md)) · v2.4.0 (Full HD off and on) run on ComfyUI 0.45.3 / 24 GB · **v2.5.0 on the RTX 3060 with ComfyUI 0.47.0** (T2V, R2V, Full HD) |
 | **YouTube explainer** | [MiniMax H3 Ultimate workflow explained](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License |
 
@@ -21,7 +21,7 @@
    Only text/image to video (incl. last frame, first + last, extend)? Then you need 7 files, ~45 GB: the FL2VA model, the
    FL2V turbo LoRA, the text encoder, both VAEs, the H3 latent upscaler and the Regenerate-2K LoRA (the last two only
    run with Full HD on, but ComfyUI checks their loaders in every mode).
-3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.4.0.json`. It opens ready for **T2V**: write your prompt, **Run**.
+3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.5.0.json`. It opens ready for **T2V**: write your prompt, **Run**.
 4. Other modes: pick the **Mode** on the node, un-bypass (select + **Ctrl+B**) only the inputs that mode uses (table
    below) and load your files. **Keep every input you are not using bypassed** (purple).
 
@@ -66,6 +66,27 @@ Core `Add Guide for MiniMax H3` takes audio as well as frames. With **Extend: ke
 
 **Why not a "context loop"?** The long-video loop workflows going around use custom node packs (e.g. ComfyUI-MiniMaxH3-Context-Loop). Core ComfyUI has no loop node yet, so here a long video = Extend, again and again.
 
+## v2.5.0 on the RTX 3060 (ComfyUI 0.47.0)
+v2.5.0 loads the newer LightX2V turbo LoRAs (lightx2v/Minimax-h3-Turbo): **fl2v turbo 8-step v1.2** (its card: closer to the
+29-step base than v1.1) for T2V / I2V / first-last / extend, and **ref2v turbo 4-step v1.0** for R2V / multiframe / ControlNet.
+Same step counts as before. RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, `--use-ck-attention`, models already in RAM from
+earlier jobs, one run each. VRAM: whole GPU, highest `nvidia-smi` reading per second while the job ran; RAM: the ComfyUI process.
+
+| Run (0.4 MP, 5 s, Turbo on) | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|
+| T2V, fl2v turbo v1.0 (v2.4.0's LoRA, same prompt and seed) | 864x480, 124 frames | 161.3 s | | |
+| T2V, fl2v turbo v1.2 (v2.4.0 graph with the new LoRA) | 864x480, 124 frames | 158.6 s | 11,843 MiB | 18.4 GB |
+| T2V, v2.5.0 | 864x480, 124 frames | 152.0 s | 11,612 MiB | 17.9 GB |
+| R2V, two references, v2.5.0 (ref2v turbo v1.0) | 864x480, 124 frames | 152.6 s | 11,697 MiB | 17.9 GB |
+| T2V + **Full HD** (gentle H3 refine), v2.5.0 | 1952x1088, 124 frames | 718.5 s (12 min) | 11,648 MiB | 18.7 GB |
+
+- The first row's VRAM and RAM are blank: that run was queued behind another job and the sampler counted that job too.
+- v1.0 and v1.2 gave the same scene from the same seed (a different take, not a fix); one prompt was compared.
+- Full HD keeps the face and adds finer hair and skin detail over the draft; it is the first time it ran on a 12 GB card.
+- Also run on the 3060: the template `video_fastvideo_fasth3_t2v` (FastVideo FastH3 8-step V2, 22.1 GB) with the same prompt:
+  295.1 s on its first run (model loaded from disk), a similar picture. FastH3 covers T2V and first/last frame only (no
+  references), so it is not in this workflow.
+
 ## Full HD (new in v2.4.0)
 A **Full HD (1088p)** dropdown on the node, **Off** by default (then the output is the same as v2.3.0). The same recipe and
 settings as my [H3 Relight](../h3-relight-12gb) workflow:
@@ -82,7 +103,7 @@ settings as my [H3 Relight](../h3-relight-12gb) workflow:
 - No times yet for this workflow: it renders a 1088p clip, so expect it to take much longer than the draft.
 
 
-Tested on ComfyUI 0.45.3 (RTX PRO 4000 24 GB, 64 GB RAM, sage attention), default T2V, 864x480, 5.2 s: Full HD Off 1 min 42 s, peak RAM 8.0 GB; Gentle H3 refine 5 min 55 s, peak RAM 18.2 GB, output 1952x1088. The refine keeps the shot and adds real detail (hair, earring, skin); the face and expression shift a little. Not run on the RTX 3060.
+Tested on ComfyUI 0.45.3 (RTX PRO 4000 24 GB, 64 GB RAM, sage attention), default T2V, 864x480, 5.2 s: Full HD Off 1 min 42 s, peak RAM 8.0 GB; Gentle H3 refine 5 min 55 s, peak RAM 18.2 GB, output 1952x1088. The refine keeps the shot and adds real detail (hair, earring, skin); the face and expression shift a little. v2.5.0 on the RTX 3060: see the table below.
 
 ## Character swap (the 9th H3 mode) → its own workflow
 

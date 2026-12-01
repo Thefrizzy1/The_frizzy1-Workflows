@@ -6,98 +6,112 @@
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_w4a8.safetensors",
       "dest": "diffusion_models",
       "required": true,
-      "note": "12.5 GB \u00b7 workflows 1 + 2"
+      "note": "12.5 GB · workflows 1 + 2"
     },
     {
       "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
       "dest": "text_encoders",
       "required": true,
-      "note": "15.7 GB \u00b7 workflows 1 + 2"
+      "note": "15.7 GB · workflows 1 + 2"
     },
     {
       "name": "minimax_h3_image_vae_fp16.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors",
       "dest": "vae",
       "required": true,
-      "note": "1.2 GB \u00b7 workflows 1 + 2"
+      "note": "1.2 GB · workflows 1 + 2"
     },
     {
       "name": "viggle_remake_swap_pruned_int8_convrot.safetensors",
       "url": "https://huggingface.co/Viggle/Viggle-Remake/resolve/main/int8/viggle_remake_swap_pruned_int8_convrot.safetensors",
       "dest": "diffusion_models",
       "required": false,
-      "note": "21.0 GB \u00b7 video: Viggle Remake swap"
+      "note": "21.0 GB · video: Viggle Remake swap"
     },
     {
       "name": "minimax_h3_video_vae_fp16.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors",
       "dest": "vae",
       "required": false,
-      "note": "5.2 GB \u00b7 video: Viggle Remake swap"
+      "note": "5.2 GB · video: Viggle Remake swap"
     },
     {
       "name": "minimax_h3_audio_vae_fp32.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
       "dest": "vae",
       "required": false,
-      "note": "0.6 GB \u00b7 video: both"
+      "note": "0.6 GB · video: both"
     },
     {
       "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
       "dest": "diffusion_models",
       "required": false,
-      "note": "21.0 GB \u00b7 video: MiniMax H3 image to video"
+      "note": "21.0 GB · video: MiniMax H3 image to video"
     },
     {
       "name": "minimax_h3_video_vae_int8_convrot.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
       "dest": "vae",
       "required": false,
-      "note": "2.8 GB \u00b7 video: MiniMax H3 image to video"
+      "note": "2.8 GB · video: MiniMax H3 image to video"
     },
     {
-      "name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": false,
-      "note": "2.0 GB \u00b7 video: MiniMax H3 image to video"
+      "note": "2.1 GB · video: MiniMax H3 image to video (LightX2V fl2v turbo 8-step v1.2)"
     },
     {
       "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
       "dest": "diffusion_models",
       "required": false,
-      "note": "21.0 GB \u00b7 workflow 4, other modes"
+      "note": "21.0 GB · workflow 4, other modes"
     },
     {
-      "name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": false,
-      "note": "2.0 GB \u00b7 workflow 4, other modes"
+      "note": "2.0 GB · workflow 4, other modes (LightX2V ref2v turbo 4-step v1.0)"
     },
     {
       "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
       "dest": "model_patches",
       "required": false,
-      "note": "2.3 GB \u00b7 workflow 4, other modes"
+      "note": "2.3 GB · workflow 4, other modes"
     },
     {
       "name": "sdpose_wholebody_fp16.safetensors",
       "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors",
       "dest": "checkpoints",
       "required": false,
-      "note": "1.9 GB \u00b7 workflow 4, other modes"
+      "note": "1.9 GB · workflow 4, other modes"
     },
     {
       "name": "rt_detr_v4-x-hgnet_fp16.safetensors",
       "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
       "dest": "diffusion_models",
       "required": false,
-      "note": "0.1 GB \u00b7 workflow 4, other modes"
+      "note": "0.1 GB · workflow 4, other modes"
+    },
+    {
+      "name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+      "dest": "latent_upscale_models",
+      "required": false,
+      "note": "0.7 GB · workflow 4, Full HD (its loader is checked in every mode)"
+    },
+    {
+      "name": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
+      "url": "https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "2.0 GB · workflow 4, Full HD (its loader is checked in every mode)"
     }
   ]
 }

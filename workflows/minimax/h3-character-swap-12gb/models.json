@@ -9,11 +9,11 @@
       "note": "all. 21.0 GB"
     },
     {
-      "name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": true,
-      "note": "Turbo (4 steps). 2.0 GB"
+      "note": "Turbo (4 steps), LightX2V v1.0. 2.0 GB"
     },
     {
       "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
@@ -37,11 +37,11 @@
       "note": "all. 0.6 GB"
     },
     {
-      "name": "h3_character_swap_pro4500_1000.safetensors",
-      "url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/main/h3_character_swap_pro4500_1000.safetensors",
+      "name": "h3_character_swap_v1.5.safetensors",
+      "url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA/resolve/main/h3_character_swap_v1.5.safetensors",
       "dest": "loras",
       "required": true,
-      "note": "the swap. 0.2 GB"
+      "note": "the swap, v1.5 (the LoRA card's recommended file). 0.16 GB"
     }
   ]
 }

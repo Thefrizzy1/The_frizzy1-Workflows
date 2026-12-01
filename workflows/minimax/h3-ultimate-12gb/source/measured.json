@@ -1,0 +1,10 @@
+{
+ "rtx3060_comfyui_0.47.0_ck_attention": [
+  {"label": "v2.4.0 T2V rain prompt 0.4MP 5s, fl2v turbo v1.0", "run_s": 161.3, "output": "864x480, 124 frames", "note": "VRAM/RAM not valid: sampled while another job ran"},
+  {"label": "v2.4.0 T2V same prompt/seed, fl2v turbo v1.2", "run_s": 158.6, "peak_gpu_mib": 11843, "peak_comfy_ram_gib": 18.38, "output": "864x480, 124 frames"},
+  {"label": "v2.5.0 T2V rain prompt", "run_s": 152.0, "peak_gpu_mib": 11612, "peak_comfy_ram_gib": 17.88, "output": "864x480, 124 frames"},
+  {"label": "v2.5.0 R2V 2 refs (red_superboy_on_city_roof, mecha_dragon_lightning)", "run_s": 152.6, "peak_gpu_mib": 11697, "peak_comfy_ram_gib": 17.9, "output": "864x480, 124 frames"},
+  {"label": "v2.5.0 T2V + Full HD gentle refine", "run_s": 718.5, "peak_gpu_mib": 11648, "peak_comfy_ram_gib": 18.66, "output": "1952x1088, 124 frames"},
+  {"label": "template video_fastvideo_fasth3_t2v, same prompt, 16:9 0.4MP 5s, first run", "run_s": 295.1, "output": "864x480, 124 frames", "note": "VRAM/RAM sampled before the harness fix; not used"}
+ ]
+}

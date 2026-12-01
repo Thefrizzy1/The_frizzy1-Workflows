@@ -1,0 +1,1521 @@
+{
+  "id": "692e59ff-ceaf-5984-b32f-9c044ad29858",
+  "revision": 0,
+  "last_node_id": 27,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [
+        -700,
+        0
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null,
+          "label": "Picture 1: her face (big and sharp)"
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Picture 1: her face (big and sharp)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "her_reference.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "her_reference.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [
+        -700,
+        620
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 4,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null,
+          "label": "Picture 2 (optional): a frame or scene to put her in"
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Picture 2 (optional): a frame or scene to put her in",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "your_frame.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "your_frame.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 24,
+      "type": "SaveImage",
+      "pos": [
+        680,
+        0
+      ],
+      "size": [
+        620,
+        800
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "Result",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "AI influencer/scene"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "AI influencer/scene"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 25,
+      "type": "MarkdownNote",
+      "pos": [
+        -1500,
+        0
+      ],
+      "size": [
+        700,
+        700
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use · v2.0.0",
+      "properties": {},
+      "widgets_values": [
+        "# The_frizzy1 · AI Influencer 2 · Same face, new scene · 12 GB · v2.0.0\n\nPuts **the same person** into a **new scene, outfit or pose**. This is workflow 2 of 2: *Picture 1* is the image from workflow 1.\n\n\n**One node.** Every setting is on the big node in the middle; double-click its title bar to see the inside.\n\n## How to use (App mode)\n1. **Picture 1**: her reference, a sharp close-up of the face.\n2. **Picture 2 (optional)**: a frame of your own video or a place. **Not needed? Bypass that node** (select it, Ctrl+B).\n3. **Prompt**: start with *The woman from <Picture 1>, the same person with the same face...* and then describe the new scene and outfit.\n   With Picture 2: *Replace the man in <Picture 1>...* style prompts work too, name each picture by its number.\n4. **Size**: match the shape of the result you want. For a video frame pick 16:9.\n5. **Seed**: change it for another take.\n6. Press **Run**. The result lands in `output/AI influencer/`.\n\n## For video\nSwap her into one frame of your clip with Picture 2, then give that frame to a video model as the keyframe\n(I used Viggle Remake, 124 frames at 832x480).\n\n## Speed\nOn my RTX 3060 12 GB, from a cold start: one picture at 7.5 MP in about 1:47, two pictures at 4.7 MP in 2:13 to 2:16. VRAM peak about 11.6 GB, RAM 21 to 22 GB.\n\n## Credits\nMiniMax H3 Image by MiniMax. Workflow by **The_frizzy1**: [YouTube](https://www.youtube.com/@the_frizzy1) · [workflows](https://github.com/Thefrizzy1/The_frizzy1-Workflows).\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 26,
+      "type": "MarkdownNote",
+      "pos": [
+        -1500,
+        760
+      ],
+      "size": [
+        700,
+        700
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Downloads + requirements",
+      "properties": {},
+      "widgets_values": [
+        "# Downloads · put each file in the folder shown\n\nInside `ComfyUI/models/`. Click a file name to download it.\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [minimax_h3_image_pruned_w4a8.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/diffusion_models/minimax_h3_image_pruned_w4a8.safetensors) | 12.5 GB |\n| `text_encoders/` | [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB |\n| `vae/` | [minimax_h3_image_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3-Image/resolve/main/vae/minimax_h3_image_vae_fp16.safetensors) | 1.2 GB |\n\nTotal: 29.4 GB. Both AI Influencer workflows use the same three files. If you already run MiniMax H3 video, you have the text encoder.\n\n**Custom nodes: none.** Core nodes only.\n\n## Requirements\n- **GPU:** 12 GB VRAM tested (peak about 11.6 GB).\n- **RAM:** 32 GB tested (peak about 17 GB for text to image, about 21 to 22 GB with pictures).\n- **ComfyUI:** 0.45.0 tested. Older versions do not have the MiniMax H3 Image node.\n\n_Tested on: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.45.0 · Windows 11._\n\nMiniMax H3 Image is released under the MiniMax-H3-Image Community License Agreement.\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 27,
+      "type": "4448e4d6-de8c-5173-9308-3cf81c62242a",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        600,
+        640
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Picture 1: her face",
+          "localized_name": "picture_1",
+          "name": "picture_1",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "label": "Picture 2 (optional; bypassed loader = not used)",
+          "localized_name": "picture_2",
+          "name": "picture_2",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "label": "Prompt (describe her and the scene)",
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "label": "Aspect ratio",
+          "localized_name": "aspect",
+          "name": "aspect",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "aspect"
+          }
+        },
+        {
+          "label": "Megapixels (4 fast, 7.5 better face, 16 max; sides x32)",
+          "localized_name": "megapixels",
+          "name": "megapixels",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "megapixels"
+          }
+        },
+        {
+          "label": "Seed (change it for another take)",
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "label": "H3 Image model",
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model"
+          }
+        },
+        {
+          "label": "H3 text encoder",
+          "localized_name": "text_encoder",
+          "name": "text_encoder",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "text_encoder"
+          }
+        },
+        {
+          "label": "H3 Image VAE",
+          "localized_name": "vae",
+          "name": "vae",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "vae"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Picture",
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "AI Influencer 2 · Same face, new scene",
+      "properties": {},
+      "widgets_values": [
+        "The woman from <Picture 1>, the same person with the same face, the same hair, the same sunglasses, piercings and tattoos, now sits at a small table by the window of a cosy coffee shop in daylight. She wears an oversized cream knit sweater and holds a plain white takeaway coffee cup with both hands. Warm morning light from the window, plants and a brick wall softly out of focus behind her, a cheeky smile, looking into the camera. Candid social media photo, 35mm lens, natural skin texture.",
+        "3:4 (Portrait Standard)",
+        7.5,
+        7,
+        "minimax_h3_image_pruned_w4a8.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_h3_image_vae_fp16.safetensors"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      1,
+      27,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      4,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      5,
+      0,
+      27,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "4448e4d6-de8c-5173-9308-3cf81c62242a",
+        "version": 1,
+        "state": {
+          "lastGroupId": 3,
+          "lastNodeId": 23,
+          "lastLinkId": 23,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "AI Influencer 2 · Same face, new scene",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            1986,
+            90,
+            160,
+            294
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            5039,
+            90,
+            160,
+            86
+          ]
+        },
+        "inputs": [
+          {
+            "id": "12e2c1fc-1e22-5e0e-abd9-8f548f3d92f3",
+            "name": "picture_1",
+            "type": "IMAGE",
+            "linkIds": [
+              15
+            ],
+            "label": "Picture 1: her face",
+            "localized_name": "picture_1",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "5f6b4391-c5bf-5905-a4e8-e8e7700696a0",
+            "name": "picture_2",
+            "type": "IMAGE",
+            "linkIds": [
+              16
+            ],
+            "label": "Picture 2 (optional; bypassed loader = not used)",
+            "localized_name": "picture_2",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "d1c47307-0e53-5cca-bd98-cfad28423fb6",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              17
+            ],
+            "label": "Prompt (describe her and the scene)",
+            "localized_name": "prompt",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "0ae9c40d-2e38-58bb-aa3c-b048e61f9946",
+            "name": "aspect",
+            "type": "COMBO",
+            "linkIds": [
+              18
+            ],
+            "label": "Aspect ratio",
+            "localized_name": "aspect",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "0df8490e-f604-5fff-9edb-75a14204cc5f",
+            "name": "megapixels",
+            "type": "FLOAT",
+            "linkIds": [
+              19
+            ],
+            "label": "Megapixels (4 fast, 7.5 better face, 16 max; sides x32)",
+            "localized_name": "megapixels",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "36059137-afcc-5ffd-8d01-81ee80bc7fe1",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              20
+            ],
+            "label": "Seed (change it for another take)",
+            "localized_name": "seed",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "dd25c6cb-e3f5-50e1-ae9a-2a280b35af4e",
+            "name": "model",
+            "type": "COMBO",
+            "linkIds": [
+              21
+            ],
+            "label": "H3 Image model",
+            "localized_name": "model",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "37183b63-e2c3-5f74-9627-19e67c0092e4",
+            "name": "text_encoder",
+            "type": "COMBO",
+            "linkIds": [
+              22
+            ],
+            "label": "H3 text encoder",
+            "localized_name": "text_encoder",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c6d6a4d1-b188-56ab-8d62-48e9521deb8e",
+            "name": "vae",
+            "type": "COMBO",
+            "linkIds": [
+              23
+            ],
+            "label": "H3 Image VAE",
+            "localized_name": "vae",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "01e35ea5-bd12-5beb-8c6f-a8a4cd191b61",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              14
+            ],
+            "label": "Picture",
+            "localized_name": "image",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "PrimitiveStringMultiline",
+            "pos": [
+              2406,
+              90
+            ],
+            "size": [
+              520,
+              420
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 17
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Prompt (describe her and the scene)",
+            "properties": {
+              "Node name for S&R": "PrimitiveStringMultiline"
+            },
+            "widgets_values": [
+              "The woman from <Picture 1>, the same person with the same face, the same hair, the same sunglasses, piercings and tattoos, now sits at a small table by the window of a cosy coffee shop in daylight. She wears an oversized cream knit sweater and holds a plain white takeaway coffee cup with both hands. Warm morning light from the window, plants and a brick wall softly out of focus behind her, a cheeky smile, looking into the camera. Candid social media photo, 35mm lens, natural skin texture."
+            ],
+            "widgets_values_named": {
+              "value": "The woman from <Picture 1>, the same person with the same face, the same hair, the same sunglasses, piercings and tattoos, now sits at a small table by the window of a cosy coffee shop in daylight. She wears an oversized cream knit sweater and holds a plain white takeaway coffee cup with both hands. Warm morning light from the window, plants and a brick wall softly out of focus behind her, a cheeky smile, looking into the camera. Candid social media photo, 35mm lens, natural skin texture."
+            },
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 2,
+            "type": "ResolutionSelector",
+            "pos": [
+              3006,
+              90
+            ],
+            "size": [
+              353,
+              150
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "aspect_ratio",
+                "name": "aspect_ratio",
+                "type": "COMBO",
+                "widget": {
+                  "name": "aspect_ratio"
+                },
+                "link": 18
+              },
+              {
+                "localized_name": "megapixels",
+                "name": "megapixels",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "megapixels"
+                },
+                "link": 19
+              },
+              {
+                "localized_name": "multiple",
+                "name": "multiple",
+                "type": "INT",
+                "widget": {
+                  "name": "multiple"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "preview",
+                "name": "preview",
+                "shape": 7,
+                "type": "RESOLUTION_PREVIEW",
+                "widget": {
+                  "name": "preview"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  4
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "title": "Size (4 MP fast, 7.5 MP better face, 16 MP max)",
+            "properties": {
+              "Node name for S&R": "ResolutionSelector"
+            },
+            "widgets_values": [
+              "3:4 (Portrait Standard)",
+              7.5,
+              32
+            ],
+            "widgets_values_named": {
+              "aspect_ratio": "3:4 (Portrait Standard)",
+              "megapixels": 7.5,
+              "multiple": 32
+            },
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 3,
+            "type": "PrimitiveInt",
+            "pos": [
+              3006,
+              340
+            ],
+            "size": [
+              291,
+              82
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "INT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "title": "Seed (change it for another take)",
+            "properties": {
+              "Node name for S&R": "PrimitiveInt"
+            },
+            "widgets_values": [
+              7,
+              "fixed"
+            ],
+            "widgets_values_named": {
+              "value": 7,
+              "control_after_generate": "fixed"
+            },
+            "color": "#232",
+            "bgcolor": "#353"
+          },
+          {
+            "id": 10,
+            "type": "UNETLoader",
+            "pos": [
+              3559,
+              90
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "unet_name",
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 21
+              },
+              {
+                "localized_name": "weight_dtype",
+                "name": "weight_dtype",
+                "type": "COMBO",
+                "widget": {
+                  "name": "weight_dtype"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "title": "H3 Image model",
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "minimax_h3_image_pruned_w4a8.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "minimax_h3_image_pruned_w4a8.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 11,
+            "type": "CLIPLoader",
+            "pos": [
+              3559,
+              272
+            ],
+            "size": [
+              270,
+              106
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip_name",
+                "name": "clip_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "clip_name"
+                },
+                "link": 22
+              },
+              {
+                "localized_name": "type",
+                "name": "type",
+                "type": "COMBO",
+                "widget": {
+                  "name": "type"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "device",
+                "name": "device",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "device"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "H3 text encoder",
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 12,
+            "type": "VAELoader",
+            "pos": [
+              3559,
+              478
+            ],
+            "size": [
+              270,
+              58
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 23
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  2,
+                  13
+                ]
+              }
+            ],
+            "title": "H3 Image VAE",
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "minimax_h3_image_vae_fp16.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "minimax_h3_image_vae_fp16.safetensors"
+            }
+          },
+          {
+            "id": 20,
+            "type": "MiniMaxH3ImageConditioning",
+            "pos": [
+              4029,
+              90
+            ],
+            "size": [
+              320,
+              256
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 1
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "shape": 7,
+                "type": "VAE",
+                "link": 2
+              },
+              {
+                "localized_name": "image_1",
+                "name": "images.image_1",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 15
+              },
+              {
+                "localized_name": "image_2",
+                "name": "images.image_2",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": 16
+              },
+              {
+                "localized_name": "image_3",
+                "name": "images.image_3",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 3
+              },
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 4
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 5
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  6,
+                  8
+                ]
+              },
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "title": "Prompt + pictures",
+            "properties": {
+              "Node name for S&R": "MiniMaxH3ImageConditioning"
+            },
+            "widgets_values": [
+              "",
+              0,
+              0
+            ],
+            "widgets_values_named": {
+              "prompt": "",
+              "width": 0,
+              "height": 0
+            }
+          },
+          {
+            "id": 21,
+            "type": "ConditioningZeroOut",
+            "pos": [
+              4029,
+              446
+            ],
+            "size": [
+              205,
+              26
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 6
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CONDITIONING",
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  9
+                ]
+              }
+            ],
+            "title": "Empty negative",
+            "properties": {
+              "Node name for S&R": "ConditioningZeroOut"
+            }
+          },
+          {
+            "id": 22,
+            "type": "KSampler",
+            "pos": [
+              4429,
+              90
+            ],
+            "size": [
+              270,
+              262
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 7
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 8
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 9
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 10
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 11
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "title": "Sampler (6 steps)",
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              0,
+              "randomize",
+              6,
+              1,
+              "euler",
+              "simple",
+              1
+            ],
+            "widgets_values_named": {
+              "seed": 0,
+              "control_after_generate": "randomize",
+              "steps": 6,
+              "cfg": 1,
+              "sampler_name": "euler",
+              "scheduler": "simple",
+              "denoise": 1
+            }
+          },
+          {
+            "id": 23,
+            "type": "VAEDecode",
+            "pos": [
+              4779,
+              90
+            ],
+            "size": [
+              140,
+              46
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 12
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 13
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "title": "Decode",
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            }
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "title": "1 · Settings (shown on the node outside)",
+            "color": "#8A8",
+            "font_size": 28,
+            "flags": {},
+            "bounding": [
+              1500,
+              0,
+              1909,
+              650
+            ]
+          },
+          {
+            "id": 2,
+            "title": "2 · Models (loaded once)",
+            "color": "#b58b2a",
+            "font_size": 28,
+            "flags": {},
+            "bounding": [
+              3519,
+              0,
+              360,
+              676
+            ]
+          },
+          {
+            "id": 3,
+            "title": "3 · Make the image",
+            "color": "#b06634",
+            "font_size": 28,
+            "flags": {},
+            "bounding": [
+              3989,
+              0,
+              1480,
+              750
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 2,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 3,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 5,
+            "type": "STRING"
+          },
+          {
+            "id": 4,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 6,
+            "type": "INT"
+          },
+          {
+            "id": 5,
+            "origin_id": 2,
+            "origin_slot": 1,
+            "target_id": 20,
+            "target_slot": 7,
+            "type": "INT"
+          },
+          {
+            "id": 6,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 7,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 8,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 9,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10,
+            "origin_id": 20,
+            "origin_slot": 1,
+            "target_id": 22,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 11,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 12,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 13,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 14,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 15,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 16,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 20,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 17,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 18,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 19,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 20,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 21,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 22,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 23,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "COMBO"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        900,
+        160
+      ]
+    },
+    "linearData": {
+      "inputs": [
+        [
+          4,
+          "image"
+        ],
+        [
+          5,
+          "image"
+        ],
+        [
+          27,
+          "prompt"
+        ],
+        [
+          27,
+          "aspect"
+        ],
+        [
+          27,
+          "megapixels"
+        ],
+        [
+          27,
+          "seed"
+        ]
+      ],
+      "outputs": [
+        24
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.1.1
+# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.2.0
 
 <a href="https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/zkhLZUGIIfE/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -10,17 +10,17 @@
 
 | | |
 |---|---|
-| **Model family** | MiniMax H3 (Ref2VA) + the Character Swap LoRA |
+| **Model family** | MiniMax H3 (Ref2VA) + the Character Swap LoRA v1.5 + the LightX2V ref2v turbo LoRA v1.0 |
 | **Task** | Character swap, video → video, with the original sound |
 | **Needs** | 12 GB VRAM (peaked at 11892 MiB) · 32 GB system RAM (peaked at 23.1 GB) · ComfyUI **0.39+** |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.39.2; v1.2.0 on ComfyUI 0.47.0 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [▶ I Replaced Higgsfield Genjutsu With My RTX 3060 (Free, Local)](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3 + the LoRA: MiniMax H3 Community License (read it before commercial use) |
 
 ## Quick start
 1. Update ComfyUI to **0.39 or newer** (MiniMax H3 + the Start Loop / End Loop nodes; no custom nodes).
 2. Download the files in [downloads.md](downloads.md).
-3. Load `The_frizzy1_h3-character-swap-12gb_v1.1.1.json`, load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
+3. Load `The_frizzy1_h3-character-swap-12gb_v1.2.0.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
 4. **Who to replace**: one sentence, e.g. `big man in the black and gold patterned outfit`.
 5. **Model files**: all six loaders are on the main node. If your files sit in a subfolder (like `MiniMax-H3/`), pick them there once. **Run**.
 
@@ -37,6 +37,19 @@
 <p align="center"><img src="samples/workflow.png" width="70%" alt="The main node: every setting and every model file"></p>
 
 <sub>The main node (v1.1.0): your inputs, the settings, and all six model files.</sub>
+
+## v1.2.0 on the RTX 3060 (ComfyUI 0.47.0)
+v1.2.0 loads the newer LoRAs: **Character Swap v1.5** (the LoRA card's recommended file, replaces `pro4500_1000`) and the
+**LightX2V ref2v turbo v1.0** (replaces the Comfy-Org v0.1). Both pairs ran on the same clip, same seed, one after the other:
+
+| LoRAs | Clip | Output | Time | Peak VRAM (whole GPU) | Peak RAM (ComfyUI process) |
+|---|---|---|---|---|---|
+| v1.1.1: pro4500_1000 + turbo v0.1 | dance → raccoon, Seconds 5 (1 pass) | 480x832, 120 frames | 4 min 32 s (271.8 s) | 11,591 MiB | 18.4 GB |
+| **v1.2.0: v1.5 + turbo v1.0** | same | 480x832, 120 frames | 4 min 31 s (271.3 s) | 11,647 MiB | 18.7 GB |
+
+The two clips are nearly the same frame for frame (same raccoon, outfit and pose); this one clip is the whole comparison.
+VRAM: highest `nvidia-smi` reading once per second while the job ran; RAM: the ComfyUI process working set. Models were
+already in RAM from earlier jobs (not a cold start). Sage was not used (ComfyUI ran with `--use-ck-attention`).
 
 ## Settings
 

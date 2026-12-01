@@ -1,4 +1,4 @@
-# The_frizzy1 - H3 Relight · 12 GB v1.0.1
+# The_frizzy1 - H3 Relight · 12 GB v1.1.0
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -8,7 +8,7 @@
 
 | | |
 |---|---|
-| **Model family** | MiniMax H3 Ref2VA int8 + ref2v turbo LoRA · Qwen3-VL 8B (describer) |
+| **Model family** | MiniMax H3 Ref2VA int8 + LightX2V ref2v turbo LoRA v1.0 · Qwen3-VL 8B (describer) |
 | **Tasks** | Relight a video (V2V) · original sound · optional Full HD (1088p) · optional long clip (up to 60 s in 5.2 s passes) |
 | **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.44+** · no custom nodes |
 | **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.44.0 (renders) · ComfyUI 0.45.0 + frontend 1.58.5 (the saved file) · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
@@ -18,7 +18,7 @@
 ## Quick start
 1. Update ComfyUI to **0.44 or newer**.
 2. Download the files in [downloads.md](downloads.md) (51.5 GB for Full HD off).
-3. Load `The_frizzy1_h3-relight-12gb_v1.0.1.json`. You see five nodes: your three inputs on the left, the **H3 Relight** node with every setting, the **Result** on the right.
+3. Load `The_frizzy1_h3-relight-12gb_v1.1.0.json`. You see four nodes: your video and sphere on the left, the **H3 Relight** node with every setting (the light text too, since v1.1.0), the **Result** on the right. App mode shows the inputs and the main settings.
 4. Fill in the inputs:
    - **Your video**: 24 fps, up to 15 s in one pass
    - **Light sphere**: a preset's sphere image (`spheres/` in Sirio's repo) or your own
@@ -38,7 +38,7 @@ If your model files sit in a subfolder (e.g. `MiniMax-H3/`), pick them once on t
 
 | Setting | Default | What it does |
 |---|---|---|
-| Light text (master prompt) | socket | the light, from the text node on the left |
+| Light text (master prompt) | Blue Amber Bed preset | the light; a text box on the node since v1.1.0 |
 | Extra direction | empty | one more line for the prompt writer, e.g. *keep the monitor glow* |
 | Seconds | 0 | 0 = the whole clip, up to 15 s (362 frames) in one pass. Long clip: the length to relight, up to 60 |
 | Short side | 480 | 480 or 736. Size is the clip's shape at that short side, multiples of 32 |
@@ -68,6 +68,18 @@ Switch **Long clip** on and set **Seconds** to the clip's length (up to 60; 0 = 
 - each pass decodes only its own 5.2 s of the clip and is stored as a small H.264 clip with its own slice of the original sound; the passes are joined in order at the end
 
 Seconds must not be longer than the clip. A 60 s clip is 14 passes, so about 14× the time of one 480 run (one 480 pass took 6:40 – 6:49 below).
+
+## v1.1.0 on the RTX 3060 (ComfyUI 0.47.0)
+v1.1.0 loads the LightX2V **ref2v turbo 4-step v1.0** (lightx2v/Minimax-h3-Turbo) instead of the Comfy-Org v0.1, and the
+light text moved onto the main node. Default run (desk clip, Blue Amber Bed sphere and text, short side 480, 6 steps,
+seed 42), `--use-ck-attention`, first run after a ComfyUI restart (models loaded from disk):
+
+| Run | Output | Time | Peak VRAM (whole GPU) | Peak RAM (ComfyUI process) |
+|---|---|---|---|---|
+| 480, Full HD off | 832x480, 124 frames | 6 min 57 s (416.9 s) | 11,815 MiB | 19.1 GB |
+
+The light lands as the preset says (navy room, amber band across the eyes). v0.1 and v1.0 were not compared on this clip;
+on the Character Swap clip they gave nearly the same frames.
 
 ## Measured on the RTX 3060
 5.2 s desk clip (1920×1088), 6 steps, Blue Amber Bed preset, cold start. VRAM is the whole GPU, RAM the ComfyUI process.

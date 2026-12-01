@@ -1,0 +1,24 @@
+{
+ "rtx3060_v1.2.0": [
+  {
+   "label": "charswap v1.1.1 LoRAs (pro4500 + ref2v turbo v0.1) dance->raccoon 5s 0.4MP",
+   "status": "success",
+   "run_s": 271.8,
+   "comfyui": "0.47.0",
+   "argv": "--use-ck-attention",
+   "peak_gpu_mib": 11591,
+   "peak_comfy_ram_gib": 18.43,
+   "output": "480x832, 120 frames"
+  },
+  {
+   "label": "charswap v1.2.0 LoRAs (v1.5 + ref2v turbo v1.0) dance->raccoon 5s 0.4MP",
+   "status": "success",
+   "run_s": 271.3,
+   "peak_gpu_mib": 11647,
+   "peak_comfy_ram_gib": 18.68,
+   "output": "480x832, 120 frames",
+   "comfyui": "0.47.0",
+   "argv": "--use-ck-attention"
+  }
+ ]
+}

@@ -1,0 +1,2113 @@
+{
+  "id": "c41865db-dff1-5c45-a50a-57457ac1a5f4",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 7,
+      "type": "LoadVideo",
+      "pos": [
+        -700,
+        0
+      ],
+      "size": [
+        520,
+        600
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "file",
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "VIDEO",
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Your clip (24 fps, 90 to 345 frames on the 17n+5 grid)",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "widgets_values": [
+        "your_clip.mp4",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "your_clip.mp4",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 9,
+      "type": "LoadImage",
+      "pos": [
+        -700,
+        660
+      ],
+      "size": [
+        520,
+        560
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "choose file to upload",
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Keyframe (painted in workflow 2)",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "your_keyframe.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "your_keyframe.png",
+        "upload": "image"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 20,
+      "type": "SaveVideo",
+      "pos": [
+        720,
+        0
+      ],
+      "size": [
+        700,
+        640
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "link": 3
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "format",
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "format.codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "codec",
+          "name": "codec",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "encoding",
+          "name": "codec.encoding",
+          "shape": 7,
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "codec.encoding"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "AI influencer/remake",
+        "mp4",
+        "auto",
+        "h264",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "aiinf/today_remake_jinx_talk_608",
+        "format": "mp4",
+        "format.codec": "auto",
+        "codec": "h264",
+        "codec.encoding": "auto"
+      },
+      "title": "Result",
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 21,
+      "type": "MarkdownNote",
+      "pos": [
+        -1500,
+        0
+      ],
+      "size": [
+        700,
+        1000
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use · v2.0.0",
+      "properties": {},
+      "widgets_values": [
+        "# The_frizzy1 · AI Influencer 3 · Viggle Remake swap · 12 GB · v2.0.0\n\nPuts your character into a clip: the clip gives the motion and the sound, one painted keyframe gives the look.\nThis is the graph I ran on an RTX 3060 12 GB, built on **Viggle Remake** by Viggle (their nodes and their swap model).\n\n## Before you start\n- Install Viggle's node pack: the folder `comfyui/ComfyUI-Viggle-Remake` from huggingface.co/Viggle/Viggle-Remake goes into `ComfyUI/custom_nodes/`.\n- Download the swap model `int8/viggle_remake_swap_pruned_int8_convrot.safetensors` (21.0 GB) into `models/diffusion_models/`, plus the MiniMax H3 text encoder, video VAE and audio VAE (see downloads.md in the repo folder).\n\n## How to use\n1. **Your clip**: 24 fps, at least 90 frames (3.75 s). The node uses its frames rounded down to Remake's 17n+5 grid (90, 107, 124, ... 345).\n2. **Keyframe**: one frame of that clip with your character painted in (AI Influencer 2 with two pictures).\n\n**One node.** Every setting is on the big node in the middle; double-click its title bar to see the inside.\n3. On the **Viggle Remake** node:\n   - **prompt**: the six-section prompt. Describe your clip and your character; the seconds in it must match the frame count. Example: prompts/6-viggle-remake-video-prompt.txt in the repo folder.\n   - **pins**: the frame number the keyframe was taken from (12 = half a second in).\n   - **Seconds**: 0 = the whole clip (up to 345 frames = 14.4 s). A number = only the start; 3.75 s = 90 frames, 5.2 s = 124.\n   - **short_edge**: 480 is the benchmark size. **Go bigger for quality**: 608 looked clearly better on the same card.\n4. **Run**. The clip's own sound is kept.\n\n## Speed (RTX 3060 12 GB, cold start)\n832x480, 124 frames: 6:37 · 1056x608, 90 frames: 8:34 (peak VRAM 11.5 GB, RAM 21.6 GB).\n\n## Credits\nViggle Remake by Viggle, built on MiniMax H3 (MiniMax H3 Community License). Graph by **The_frizzy1**:\n[YouTube](https://www.youtube.com/@the_frizzy1) · [workflows](https://github.com/Thefrizzy1/The_frizzy1-Workflows).\n"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 25,
+      "type": "e9185580-8f4b-5142-84eb-237f73afb17f",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        640,
+        760
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Your clip (24 fps)",
+          "localized_name": "clip",
+          "name": "clip",
+          "type": "VIDEO",
+          "link": 1
+        },
+        {
+          "label": "Keyframe (painted in workflow 2)",
+          "localized_name": "keyframe",
+          "name": "keyframe",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "label": "Prompt (six sections; the seconds in it must match the clip)",
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "prompt"
+          }
+        },
+        {
+          "label": "Pins (keyframe's frame number, e.g. 12)",
+          "localized_name": "pins",
+          "name": "pins",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "pins"
+          }
+        },
+        {
+          "label": "Seconds (0 = whole clip; 24 fps, rounded down to 17n + 5, 90 to 345 frames)",
+          "localized_name": "seconds",
+          "name": "seconds",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "seconds"
+          }
+        },
+        {
+          "label": "Short edge (480 benchmark, 608 looked better, 736 max)",
+          "localized_name": "short_edge",
+          "name": "short_edge",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "short_edge"
+          }
+        },
+        {
+          "label": "Seed",
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "label": "Keyframe until (sigma)",
+          "localized_name": "keyframe_until",
+          "name": "keyframe_until",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "keyframe_until"
+          }
+        },
+        {
+          "label": "Viggle Remake swap model",
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model"
+          }
+        },
+        {
+          "label": "Text encoder",
+          "localized_name": "text_encoder",
+          "name": "text_encoder",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "text_encoder"
+          }
+        },
+        {
+          "label": "Video VAE",
+          "localized_name": "video_vae",
+          "name": "video_vae",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "video_vae"
+          }
+        },
+        {
+          "label": "Audio VAE",
+          "localized_name": "audio_vae",
+          "name": "audio_vae",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "audio_vae"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Video with the clip's sound",
+          "localized_name": "video",
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "AI Influencer 3 · Viggle Remake swap",
+      "properties": {},
+      "widgets_values": [
+        "subject_definitions:\n<Video 1> is the source video for the editing task: one continuous 3.8 s locked-off take in a bright studio loft in which a man in a cream beanie, clear glasses and a black hoodie sits in a cream armchair behind a black microphone and talks to the camera with small head movements.\n<Picture 1> is a frame of the target video, from [Shot 1].\n<Subject 1> is Cyber Jinx in <Picture 1>: a slim woman in her late twenties with soft pastel pink hair slicked into a high ponytail with two long loose strands framing her face, pink shield sunglasses pushed down her nose so her eyes show above the frame, winged black eyeliner, silver hoop earrings, a small silver nose ring, a wide black webbing choker with a silver ring, an opaque black cropped tank top with buckle straps and small fine-line tattoos on her arms. She replaces the man in the cream beanie and black hoodie in <Video 1>.\n\nsummary:\n[video editing + character replacement] The target video is an edited version of <Video 1> in which the man becomes <Subject 1>, Cyber Jinx, looking exactly as she does in <Picture 1>, sitting in the same cream armchair behind the same black microphone and talking to the camera. The studio loft, the white sofa, the shelves, the desk with two monitors, the windows, the plant and the reflector are unchanged. The single continuous shot, the camera, the motion, the timing and the actions of <Video 1> are kept.\n\nretention_analysis:\n<Video 1> (source video editing): fully_preserved - the single continuous shot with no cut, the locked-off wide-angle framing, the room, the daylight, and the motion and timing of every head movement and mouth movement are copied frame for frame.\n<Picture 1> (appears in [Shot 1]): reference - a frame of the target video. Cyber Jinx's face, hair and whole outfit, the microphone in front of her and the whole room are taken from <Picture 1>.\n<Subject 1> (appears in [Shot 1]): fully_preserved - the pink ponytail with two loose strands, the pink shield sunglasses, the eyeliner, the hoop earrings, the nose ring, the choker with the silver ring, the black cropped tank top and the small arm tattoos stay identical in every frame.\n\ndetailed_description:\nThe target video is a realistic bright indoor scene in a studio loft with soft daylight and natural colours.\n[Shot 1] At 00:00.000 <Subject 1>, Cyber Jinx, sits in the cream armchair facing the camera behind the black microphone, shoulders and upper body in view. At 00:00.500 she looks into the lens exactly as in <Picture 1>. She talks to the camera for the whole shot, her mouth moving with the speech, with small nods and slight turns of the head, glancing down briefly and back up at the lens. The camera does not move.\nIn every frame, from the first to the last, the person in the armchair is this same woman exactly as in <Picture 1>: no cream beanie, no clear glasses, no black hoodie, no beard, no printed text on clothing at any moment. Only this one figure changes, and everything else stays as in <Video 1>.\n\noverall_soundscape:\nThe source soundtrack continues throughout, with the voice talking to the camera and quiet room tone.\n\nnon_diegetic_music:\nN/A\n",
+        "12",
+        0.0,
+        608,
+        0,
+        0.9,
+        "viggle_remake_swap_pruned_int8_convrot.safetensors",
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax_h3_video_vae_fp16.safetensors",
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      1,
+      7,
+      0,
+      25,
+      0,
+      "VIDEO"
+    ],
+    [
+      2,
+      9,
+      0,
+      25,
+      1,
+      "IMAGE"
+    ],
+    [
+      3,
+      25,
+      0,
+      20,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "e9185580-8f4b-5142-84eb-237f73afb17f",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 24,
+          "lastLinkId": 37,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "AI Influencer 3 · Viggle Remake swap",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            480,
+            0,
+            160,
+            372
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            3900,
+            0,
+            160,
+            86
+          ]
+        },
+        "inputs": [
+          {
+            "id": "81c2753d-7981-5016-8c06-9cb4689ed104",
+            "name": "clip",
+            "type": "VIDEO",
+            "linkIds": [
+              2
+            ],
+            "label": "Your clip (24 fps)",
+            "localized_name": "clip",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "6bd85f1e-fd51-5095-b6a1-e49ec0869710",
+            "name": "keyframe",
+            "type": "IMAGE",
+            "linkIds": [
+              8
+            ],
+            "label": "Keyframe (painted in workflow 2)",
+            "localized_name": "keyframe",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c691a81b-58c1-582f-8b70-7c4626719311",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              28
+            ],
+            "label": "Prompt (six sections; the seconds in it must match the clip)",
+            "localized_name": "prompt",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "2d4d1d4e-e58b-536a-a129-571b3e545f7e",
+            "name": "pins",
+            "type": "STRING",
+            "linkIds": [
+              29
+            ],
+            "label": "Pins (keyframe's frame number, e.g. 12)",
+            "localized_name": "pins",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "57217f49-3211-597f-9e27-377135fc9f41",
+            "name": "seconds",
+            "type": "FLOAT",
+            "linkIds": [
+              30
+            ],
+            "label": "Seconds (0 = whole clip; 24 fps, rounded down to 17n + 5, 90 to 345 frames)",
+            "localized_name": "seconds",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "afef3c41-523d-59c5-9386-8d381261ae45",
+            "name": "short_edge",
+            "type": "INT",
+            "linkIds": [
+              31
+            ],
+            "label": "Short edge (480 benchmark, 608 looked better, 736 max)",
+            "localized_name": "short_edge",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "83b19e0c-6a98-5ce7-8291-19601de67937",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              32
+            ],
+            "label": "Seed",
+            "localized_name": "seed",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "73ebb007-2ffe-5668-9345-b1793fc66c29",
+            "name": "keyframe_until",
+            "type": "FLOAT",
+            "linkIds": [
+              33
+            ],
+            "label": "Keyframe until (sigma)",
+            "localized_name": "keyframe_until",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "0dc7c106-e8aa-580c-b545-2bb777eba559",
+            "name": "model",
+            "type": "COMBO",
+            "linkIds": [
+              34
+            ],
+            "label": "Viggle Remake swap model",
+            "localized_name": "model",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "e864ccbd-74cd-5c25-8375-d049d6055f1a",
+            "name": "text_encoder",
+            "type": "COMBO",
+            "linkIds": [
+              35
+            ],
+            "label": "Text encoder",
+            "localized_name": "text_encoder",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "75cfcf05-a2e2-54a0-89c0-b6fecb026836",
+            "name": "video_vae",
+            "type": "COMBO",
+            "linkIds": [
+              36
+            ],
+            "label": "Video VAE",
+            "localized_name": "video_vae",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c37e14aa-b06e-5f67-80f9-6216d0c9a4d9",
+            "name": "audio_vae",
+            "type": "COMBO",
+            "linkIds": [
+              37
+            ],
+            "label": "Audio VAE",
+            "localized_name": "audio_vae",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "7f670658-c3d4-5002-acdc-57b6a721db7f",
+            "name": "video",
+            "type": "VIDEO",
+            "linkIds": [
+              23
+            ],
+            "label": "Video with the clip's sound",
+            "localized_name": "video",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "UNETLoader",
+            "pos": [
+              1160,
+              0
+            ],
+            "size": [
+              420,
+              90
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "unet_name",
+                "name": "unet_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "unet_name"
+                },
+                "link": 34
+              },
+              {
+                "localized_name": "weight_dtype",
+                "name": "weight_dtype",
+                "type": "COMBO",
+                "widget": {
+                  "name": "weight_dtype"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "title": "Viggle Remake swap model",
+            "properties": {
+              "Node name for S&R": "UNETLoader"
+            },
+            "widgets_values": [
+              "viggle_remake_swap_pruned_int8_convrot.safetensors",
+              "default"
+            ],
+            "widgets_values_named": {
+              "unet_name": "viggle_remake_swap_pruned_int8_convrot.safetensors",
+              "weight_dtype": "default"
+            }
+          },
+          {
+            "id": 3,
+            "type": "RemakeKeyframeUntil",
+            "pos": [
+              1660,
+              210
+            ],
+            "size": [
+              320,
+              60
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 1
+              },
+              {
+                "localized_name": "keyframe_until",
+                "name": "keyframe_until",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "keyframe_until"
+                },
+                "link": 33
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  10
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemakeKeyframeUntil"
+            },
+            "widgets_values": [
+              0.9
+            ],
+            "widgets_values_named": {
+              "keyframe_until": 0.9
+            },
+            "title": "Keyframe until"
+          },
+          {
+            "id": 4,
+            "type": "CLIPLoader",
+            "pos": [
+              1160,
+              190
+            ],
+            "size": [
+              420,
+              110
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip_name",
+                "name": "clip_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "clip_name"
+                },
+                "link": 35
+              },
+              {
+                "localized_name": "type",
+                "name": "type",
+                "type": "COMBO",
+                "widget": {
+                  "name": "type"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "device",
+                "name": "device",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "device"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP",
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "title": "Text encoder",
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "minimax",
+              "default"
+            ],
+            "widgets_values_named": {
+              "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+              "type": "minimax",
+              "device": "default"
+            }
+          },
+          {
+            "id": 5,
+            "type": "VAELoader",
+            "pos": [
+              1160,
+              400
+            ],
+            "size": [
+              420,
+              60
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 36
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  4,
+                  18
+                ]
+              }
+            ],
+            "title": "Video VAE",
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "minimax_h3_video_vae_fp16.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+            }
+          },
+          {
+            "id": 6,
+            "type": "VAELoader",
+            "pos": [
+              1160,
+              560
+            ],
+            "size": [
+              420,
+              60
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "vae_name",
+                "name": "vae_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "vae_name"
+                },
+                "link": 37
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  5,
+                  20
+                ]
+              }
+            ],
+            "title": "Audio VAE",
+            "properties": {
+              "Node name for S&R": "VAELoader"
+            },
+            "widgets_values": [
+              "minimax_h3_audio_vae_fp32.safetensors"
+            ],
+            "widgets_values_named": {
+              "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+            }
+          },
+          {
+            "id": 8,
+            "type": "GetVideoComponents",
+            "pos": [
+              1660,
+              0
+            ],
+            "size": [
+              260,
+              110
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "video",
+                "name": "video",
+                "type": "VIDEO",
+                "link": 2
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  6,
+                  24
+                ]
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "type": "AUDIO",
+                "links": [
+                  7
+                ]
+              },
+              {
+                "localized_name": "fps",
+                "name": "fps",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "bit_depth",
+                "name": "bit_depth",
+                "type": "COMBO",
+                "links": []
+              },
+              {
+                "localized_name": "color_space",
+                "name": "color_space",
+                "type": "COMBO",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetVideoComponents"
+            }
+          },
+          {
+            "id": 11,
+            "type": "RemakeConditioning",
+            "pos": [
+              2060,
+              0
+            ],
+            "size": [
+              560,
+              640
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip",
+                "name": "clip",
+                "type": "CLIP",
+                "link": 3
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 4
+              },
+              {
+                "localized_name": "audio_vae",
+                "name": "audio_vae",
+                "type": "VAE",
+                "link": 5
+              },
+              {
+                "localized_name": "source",
+                "name": "source",
+                "type": "IMAGE",
+                "link": 6
+              },
+              {
+                "localized_name": "ref_1",
+                "name": "ref_1",
+                "type": "IMAGE",
+                "link": 8
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": 7
+              },
+              {
+                "localized_name": "ref_2",
+                "name": "ref_2",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "ref_3",
+                "name": "ref_3",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "ref_4",
+                "name": "ref_4",
+                "shape": 7,
+                "type": "IMAGE",
+                "link": null
+              },
+              {
+                "localized_name": "prompt",
+                "name": "prompt",
+                "type": "STRING",
+                "widget": {
+                  "name": "prompt"
+                },
+                "link": 28
+              },
+              {
+                "localized_name": "pins",
+                "name": "pins",
+                "type": "STRING",
+                "widget": {
+                  "name": "pins"
+                },
+                "link": 29
+              },
+              {
+                "localized_name": "frames",
+                "name": "frames",
+                "type": "INT",
+                "widget": {
+                  "name": "frames"
+                },
+                "link": 27
+              },
+              {
+                "localized_name": "short_edge",
+                "name": "short_edge",
+                "type": "INT",
+                "widget": {
+                  "name": "short_edge"
+                },
+                "link": 31
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  9,
+                  11
+                ]
+              },
+              {
+                "localized_name": "latent",
+                "name": "latent",
+                "type": "LATENT",
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemakeConditioning"
+            },
+            "widgets_values": [
+              "subject_definitions:\n<Video 1> is the source video for the editing task: one continuous 3.8 s locked-off take in a bright studio loft in which a man in a cream beanie, clear glasses and a black hoodie sits in a cream armchair behind a black microphone and talks to the camera with small head movements.\n<Picture 1> is a frame of the target video, from [Shot 1].\n<Subject 1> is Cyber Jinx in <Picture 1>: a slim woman in her late twenties with soft pastel pink hair slicked into a high ponytail with two long loose strands framing her face, pink shield sunglasses pushed down her nose so her eyes show above the frame, winged black eyeliner, silver hoop earrings, a small silver nose ring, a wide black webbing choker with a silver ring, an opaque black cropped tank top with buckle straps and small fine-line tattoos on her arms. She replaces the man in the cream beanie and black hoodie in <Video 1>.\n\nsummary:\n[video editing + character replacement] The target video is an edited version of <Video 1> in which the man becomes <Subject 1>, Cyber Jinx, looking exactly as she does in <Picture 1>, sitting in the same cream armchair behind the same black microphone and talking to the camera. The studio loft, the white sofa, the shelves, the desk with two monitors, the windows, the plant and the reflector are unchanged. The single continuous shot, the camera, the motion, the timing and the actions of <Video 1> are kept.\n\nretention_analysis:\n<Video 1> (source video editing): fully_preserved - the single continuous shot with no cut, the locked-off wide-angle framing, the room, the daylight, and the motion and timing of every head movement and mouth movement are copied frame for frame.\n<Picture 1> (appears in [Shot 1]): reference - a frame of the target video. Cyber Jinx's face, hair and whole outfit, the microphone in front of her and the whole room are taken from <Picture 1>.\n<Subject 1> (appears in [Shot 1]): fully_preserved - the pink ponytail with two loose strands, the pink shield sunglasses, the eyeliner, the hoop earrings, the nose ring, the choker with the silver ring, the black cropped tank top and the small arm tattoos stay identical in every frame.\n\ndetailed_description:\nThe target video is a realistic bright indoor scene in a studio loft with soft daylight and natural colours.\n[Shot 1] At 00:00.000 <Subject 1>, Cyber Jinx, sits in the cream armchair facing the camera behind the black microphone, shoulders and upper body in view. At 00:00.500 she looks into the lens exactly as in <Picture 1>. She talks to the camera for the whole shot, her mouth moving with the speech, with small nods and slight turns of the head, glancing down briefly and back up at the lens. The camera does not move.\nIn every frame, from the first to the last, the person in the armchair is this same woman exactly as in <Picture 1>: no cream beanie, no clear glasses, no black hoodie, no beard, no printed text on clothing at any moment. Only this one figure changes, and everything else stays as in <Video 1>.\n\noverall_soundscape:\nThe source soundtrack continues throughout, with the voice talking to the camera and quiet room tone.\n\nnon_diegetic_music:\nN/A\n",
+              "12",
+              124,
+              608
+            ],
+            "widgets_values_named": {
+              "prompt": "subject_definitions:\n<Video 1> is the source video for the editing task: one continuous 3.8 s locked-off take in a bright studio loft in which a man in a cream beanie, clear glasses and a black hoodie sits in a cream armchair behind a black microphone and talks to the camera with small head movements.\n<Picture 1> is a frame of the target video, from [Shot 1].\n<Subject 1> is Cyber Jinx in <Picture 1>: a slim woman in her late twenties with soft pastel pink hair slicked into a high ponytail with two long loose strands framing her face, pink shield sunglasses pushed down her nose so her eyes show above the frame, winged black eyeliner, silver hoop earrings, a small silver nose ring, a wide black webbing choker with a silver ring, an opaque black cropped tank top with buckle straps and small fine-line tattoos on her arms. She replaces the man in the cream beanie and black hoodie in <Video 1>.\n\nsummary:\n[video editing + character replacement] The target video is an edited version of <Video 1> in which the man becomes <Subject 1>, Cyber Jinx, looking exactly as she does in <Picture 1>, sitting in the same cream armchair behind the same black microphone and talking to the camera. The studio loft, the white sofa, the shelves, the desk with two monitors, the windows, the plant and the reflector are unchanged. The single continuous shot, the camera, the motion, the timing and the actions of <Video 1> are kept.\n\nretention_analysis:\n<Video 1> (source video editing): fully_preserved - the single continuous shot with no cut, the locked-off wide-angle framing, the room, the daylight, and the motion and timing of every head movement and mouth movement are copied frame for frame.\n<Picture 1> (appears in [Shot 1]): reference - a frame of the target video. Cyber Jinx's face, hair and whole outfit, the microphone in front of her and the whole room are taken from <Picture 1>.\n<Subject 1> (appears in [Shot 1]): fully_preserved - the pink ponytail with two loose strands, the pink shield sunglasses, the eyeliner, the hoop earrings, the nose ring, the choker with the silver ring, the black cropped tank top and the small arm tattoos stay identical in every frame.\n\ndetailed_description:\nThe target video is a realistic bright indoor scene in a studio loft with soft daylight and natural colours.\n[Shot 1] At 00:00.000 <Subject 1>, Cyber Jinx, sits in the cream armchair facing the camera behind the black microphone, shoulders and upper body in view. At 00:00.500 she looks into the lens exactly as in <Picture 1>. She talks to the camera for the whole shot, her mouth moving with the speech, with small nods and slight turns of the head, glancing down briefly and back up at the lens. The camera does not move.\nIn every frame, from the first to the last, the person in the armchair is this same woman exactly as in <Picture 1>: no cream beanie, no clear glasses, no black hoodie, no beard, no printed text on clothing at any moment. Only this one figure changes, and everything else stays as in <Video 1>.\n\noverall_soundscape:\nThe source soundtrack continues throughout, with the voice talking to the camera and quiet room tone.\n\nnon_diegetic_music:\nN/A\n",
+              "pins": "12",
+              "frames": 90,
+              "short_edge": 608
+            },
+            "title": "Viggle Remake: prompt, pins, frames, short edge"
+          },
+          {
+            "id": 12,
+            "type": "RemakeNoise",
+            "pos": [
+              2700,
+              0
+            ],
+            "size": [
+              300,
+              90
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 9
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 32
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "NOISE",
+                "name": "NOISE",
+                "type": "NOISE",
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemakeNoise"
+            },
+            "widgets_values": [
+              0,
+              "randomize"
+            ],
+            "widgets_values_named": {
+              "seed": 0,
+              "control_after_generate": "randomize"
+            }
+          },
+          {
+            "id": 13,
+            "type": "BasicGuider",
+            "pos": [
+              2700,
+              190
+            ],
+            "size": [
+              300,
+              50
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 10
+              },
+              {
+                "localized_name": "conditioning",
+                "name": "conditioning",
+                "type": "CONDITIONING",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "GUIDER",
+                "name": "GUIDER",
+                "type": "GUIDER",
+                "links": [
+                  13
+                ]
+              }
+            ],
+            "title": "BasicGuider",
+            "properties": {
+              "Node name for S&R": "BasicGuider"
+            }
+          },
+          {
+            "id": 14,
+            "type": "KSamplerSelect",
+            "pos": [
+              1160,
+              720
+            ],
+            "size": [
+              420,
+              60
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "SAMPLER",
+                "name": "SAMPLER",
+                "type": "SAMPLER",
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSamplerSelect"
+            },
+            "widgets_values": [
+              "euler"
+            ],
+            "widgets_values_named": {
+              "sampler_name": "euler"
+            },
+            "title": "Sampler"
+          },
+          {
+            "id": 15,
+            "type": "ManualSigmas",
+            "pos": [
+              1160,
+              880
+            ],
+            "size": [
+              420,
+              60
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "sigmas",
+                "name": "sigmas",
+                "type": "STRING",
+                "widget": {
+                  "name": "sigmas"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "SIGMAS",
+                "name": "SIGMAS",
+                "type": "SIGMAS",
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "title": "Sigmas (6 steps)",
+            "properties": {
+              "Node name for S&R": "ManualSigmas"
+            },
+            "widgets_values": [
+              "1.0, 0.990476, 0.965243, 0.923077, 0.8, 0.631579, 0.0"
+            ],
+            "widgets_values_named": {
+              "sigmas": "1.0, 0.990476, 0.965243, 0.923077, 0.8, 0.631579, 0.0"
+            }
+          },
+          {
+            "id": 16,
+            "type": "SamplerCustomAdvanced",
+            "pos": [
+              3080,
+              0
+            ],
+            "size": [
+              300,
+              110
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "noise",
+                "name": "noise",
+                "type": "NOISE",
+                "link": 12
+              },
+              {
+                "localized_name": "guider",
+                "name": "guider",
+                "type": "GUIDER",
+                "link": 13
+              },
+              {
+                "localized_name": "sampler",
+                "name": "sampler",
+                "type": "SAMPLER",
+                "link": 14
+              },
+              {
+                "localized_name": "sigmas",
+                "name": "sigmas",
+                "type": "SIGMAS",
+                "link": 15
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 16
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "LATENT",
+                "links": [
+                  17,
+                  19
+                ]
+              },
+              {
+                "localized_name": "denoised_output",
+                "name": "denoised_output",
+                "type": "LATENT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "SamplerCustomAdvanced"
+            },
+            "title": "Sample"
+          },
+          {
+            "id": 17,
+            "type": "VAEDecode",
+            "pos": [
+              3080,
+              210
+            ],
+            "size": [
+              300,
+              50
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 17
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 18
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  21
+                ]
+              }
+            ],
+            "title": "Decode video",
+            "properties": {
+              "Node name for S&R": "VAEDecode"
+            }
+          },
+          {
+            "id": 18,
+            "type": "VAEDecodeAudio",
+            "pos": [
+              3080,
+              360
+            ],
+            "size": [
+              300,
+              50
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 19
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "AUDIO",
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "links": [
+                  22
+                ]
+              }
+            ],
+            "title": "Decode audio",
+            "properties": {
+              "Node name for S&R": "VAEDecodeAudio"
+            }
+          },
+          {
+            "id": 19,
+            "type": "CreateVideo",
+            "pos": [
+              3460,
+              0
+            ],
+            "size": [
+              320,
+              180
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 21
+              },
+              {
+                "localized_name": "audio",
+                "name": "audio",
+                "shape": 7,
+                "type": "AUDIO",
+                "link": 22
+              },
+              {
+                "localized_name": "fps",
+                "name": "fps",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "fps"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "bit_depth",
+                "name": "bit_depth",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "bit_depth"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "color_space",
+                "name": "color_space",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "color_space"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "chroma_subsampling",
+                "name": "chroma_subsampling",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "chroma_subsampling"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "codec",
+                "name": "codec",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "codec"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VIDEO",
+                "name": "VIDEO",
+                "type": "VIDEO",
+                "links": [
+                  23
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CreateVideo"
+            },
+            "widgets_values": [
+              24,
+              "auto",
+              "sRGB",
+              "auto",
+              "none"
+            ],
+            "widgets_values_named": {
+              "fps": 24,
+              "bit_depth": "auto",
+              "color_space": "sRGB",
+              "chroma_subsampling": "auto",
+              "codec": "none"
+            }
+          },
+          {
+            "id": 22,
+            "type": "PrimitiveFloat",
+            "pos": [
+              900,
+              900
+            ],
+            "size": [
+              300,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "title": "Seconds (0 = whole clip)",
+            "properties": {
+              "Node name for S&R": "PrimitiveFloat"
+            },
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 30
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": [
+                  26
+                ]
+              }
+            ],
+            "widgets_values": [
+              0.0
+            ]
+          },
+          {
+            "id": 23,
+            "type": "GetImageSize",
+            "pos": [
+              900,
+              1000
+            ],
+            "size": [
+              200,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "title": "Clip frames",
+            "properties": {
+              "Node name for S&R": "GetImageSize"
+            },
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 24
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "links": [
+                  25
+                ]
+              }
+            ]
+          },
+          {
+            "id": 24,
+            "type": "ComfyMathExpression",
+            "pos": [
+              900,
+              1120
+            ],
+            "size": [
+              420,
+              140
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "title": "Frames (24 fps, rounded down to 17n + 5, 90 to 345)",
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 25
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 26
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "d",
+                "name": "values.d",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  27
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "widgets_values": [
+              "max(90, (min(345, a if b <= 0 else min(a, round(b * 24))) - 5) // 17 * 17 + 5)"
+            ]
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 2,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "VIDEO"
+          },
+          {
+            "id": 3,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 4,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 5,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 2,
+            "type": "VAE"
+          },
+          {
+            "id": 6,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 11,
+            "target_slot": 3,
+            "type": "IMAGE"
+          },
+          {
+            "id": 7,
+            "origin_id": 8,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 5,
+            "type": "AUDIO"
+          },
+          {
+            "id": 8,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 4,
+            "type": "IMAGE"
+          },
+          {
+            "id": 9,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 10,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 11,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 12,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "NOISE"
+          },
+          {
+            "id": 13,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 1,
+            "type": "GUIDER"
+          },
+          {
+            "id": 14,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 2,
+            "type": "SAMPLER"
+          },
+          {
+            "id": 15,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 3,
+            "type": "SIGMAS"
+          },
+          {
+            "id": 16,
+            "origin_id": 11,
+            "origin_slot": 1,
+            "target_id": 16,
+            "target_slot": 4,
+            "type": "LATENT"
+          },
+          {
+            "id": 17,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 18,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 19,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 20,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 21,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 22,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "AUDIO"
+          },
+          {
+            "id": 23,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "VIDEO"
+          },
+          {
+            "id": 24,
+            "origin_id": 8,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 25,
+            "origin_id": 23,
+            "origin_slot": 2,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 26,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 27,
+            "origin_id": 24,
+            "origin_slot": 1,
+            "target_id": 11,
+            "target_slot": 11,
+            "type": "INT"
+          },
+          {
+            "id": 28,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 11,
+            "target_slot": 9,
+            "type": "STRING"
+          },
+          {
+            "id": 29,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 11,
+            "target_slot": 10,
+            "type": "STRING"
+          },
+          {
+            "id": 30,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "FLOAT"
+          },
+          {
+            "id": 31,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 11,
+            "target_slot": 12,
+            "type": "INT"
+          },
+          {
+            "id": 32,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 12,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 33,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 3,
+            "target_slot": 1,
+            "type": "FLOAT"
+          },
+          {
+            "id": 34,
+            "origin_id": -10,
+            "origin_slot": 8,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 35,
+            "origin_id": -10,
+            "origin_slot": 9,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 36,
+            "origin_id": -10,
+            "origin_slot": 10,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 37,
+            "origin_id": -10,
+            "origin_slot": 11,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "COMBO"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        900,
+        160
+      ]
+    },
+    "linearData": {
+      "inputs": [
+        [
+          7,
+          "file"
+        ],
+        [
+          9,
+          "image"
+        ],
+        [
+          25,
+          "prompt"
+        ],
+        [
+          25,
+          "pins"
+        ],
+        [
+          25,
+          "seconds"
+        ],
+        [
+          25,
+          "short_edge"
+        ],
+        [
+          25,
+          "seed"
+        ],
+        [
+          25,
+          "keyframe_until"
+        ]
+      ],
+      "outputs": [
+        20
+      ]
+    }
+  },
+  "version": 0.4
+}

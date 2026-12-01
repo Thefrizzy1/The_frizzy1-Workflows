@@ -1,0 +1,8 @@
+{
+ "rtx3060_comfyui_0.47.0_ck_attention": [
+  {"label": "v2.0.0 I2V defaults (example.png, 6 steps, 0.4MP, 5 s, seed 24112026)", "run_s": 123.2, "peak_gpu_mib": 11622, "peak_comfy_ram_gib": 17.96, "output": "640x640, 124 frames"},
+  {"label": "v2.0.0 I2V Turbo 4 steps", "run_s": 108.8, "peak_gpu_mib": 11592, "peak_comfy_ram_gib": 17.95, "output": "640x640, 124 frames"},
+  {"label": "v2.0.0 T2V (use start frame off), 16:9, 0.4MP, 5 s", "run_s": 121.6, "peak_gpu_mib": 11696, "peak_comfy_ram_gib": 17.6, "output": "864x480, 124 frames"},
+  {"label": "v2.0.0 I2V defaults + 2x RelayVSR node", "run_s": 171.6, "peak_gpu_mib": 11623, "peak_comfy_ram_gib": 19.42, "output": "640x640 + 1280x1280, 124 frames"}
+ ]
+}

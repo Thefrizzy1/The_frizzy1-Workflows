@@ -1,4 +1,9 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v2.5.0 (2026-12-01)
+- Newer turbo LoRAs from lightx2v/Minimax-h3-Turbo: **fl2v turbo 8-step v1.2** (was Comfy-Org v1.0) and **ref2v turbo 4-step v1.0** (was Comfy-Org v0.1). Same steps (8 / 4). The two "Your LoRA" slots point at the new fl2v file by default (strength 0 = not loaded).
+- App mode: First frame, Last frame, Mode, Prompt, Length, Aspect ratio, Megapixels, Turbo, Seed, Full HD. Labels say the maths: 24 fps rounded up to 17k + 5 frames; megapixels to sides on a 32 px grid.
+- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, 0.4 MP, 5 s): T2V 152.0 s, R2V (two references) 152.6 s, T2V + Full HD 718.5 s (1952x1088, the first Full HD run on a 12 GB card), peak VRAM 11.6 to 11.7 GiB, ComfyUI RAM 17.9 to 18.7 GB. Same prompt and seed with fl2v v1.0: 161.3 s; with v1.2: 158.6 s.
+- v2.4.0 kept in `source/`.
 ## v2.4.0 (2026-11-14)
 - **Full HD (1088p)** dropdown on the node, **Off** by default, so the default output is the same as v2.3.0. **Gentle H3 refine (sigma 0.55)** = the H3 Relight recipe: H3 latent upscaler to short side 1088, then 3 Regenerate-2K steps on H3 FL2VA (sigmas 0.55, 0.4, 0.2, 0.0), CFG 1, euler, Comfy Kitchen attention on the refine model. The draft's sound is kept. Core nodes only; the refine reuses the FL2VA loader instead of loading the file twice.
 - New on the node: Full HD, Gentle refine sigmas, Latent upscaler and Regenerate-2K LoRA file pickers.

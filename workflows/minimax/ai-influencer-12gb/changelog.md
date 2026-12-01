@@ -1,4 +1,11 @@
 # Changelog — AI Influencer · 12 GB
+## v2.0.0 (2026-12-01)
+- Every workflow is **one node** with every setting on it (pictures / clip on the left, the result on the right), like MiniMax H3 Image v2. App mode as before.
+- Workflows 1 and 2: inside unchanged; ComfyUI gets exactly the v1.0.0 graph.
+- Workflow 3 (Viggle Remake swap): **Seconds** (0 = the whole clip) instead of a frame count: the clip's frames, rounded down to Remake's 17n + 5 grid, 90 to 345. Save folder `output/AI influencer/remake`.
+- Workflow 4 is now a copy of MiniMax H3 Ultimate **v2.5.0** (newer LightX2V turbo LoRAs, Full HD option). models.json / downloads.md list its two Full HD files and the new turbo LoRAs.
+- Tested on the RTX 3060 (ComfyUI 0.47.0, `--use-ck-attention`): workflow 1 at 7.5 MP 55.1 s, workflow 2 106.2 s, workflow 3 (1056x608, 90 frames) 386.2 s; peak VRAM 11.6 to 11.9 GiB, RAM 16.3 to 19.7 GB.
+- v1.0.0 files kept in `source/`.
 ## v1.0.0
 - AI Influencer 1 · Create the character: text prompt to the first picture of an invented person (MiniMax H3 Image W4A8, 6 steps, cfg 1, euler / simple). App mode: prompt, size, seed.
 - AI Influencer 2 · Same face, new scene: the character's close-up as Picture 1 plus a prompt; an optional Picture 2 (ships bypassed) puts them into a frame of your own video, which is the keyframe for a video swap.

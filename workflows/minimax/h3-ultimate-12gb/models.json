@@ -16,18 +16,18 @@
       "note": "21.0 GB"
     },
     {
-      "name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+      "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": true,
-      "note": "2.0 GB"
+      "note": "2.1 GB, LightX2V fl2v turbo 8-step v1.2 (lightx2v/Minimax-h3-Turbo)"
     },
     {
-      "name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": true,
-      "note": "2.0 GB"
+      "note": "2.0 GB, LightX2V ref2v turbo 4-step v1.0 (lightx2v/Minimax-h3-Turbo)"
     },
     {
       "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
