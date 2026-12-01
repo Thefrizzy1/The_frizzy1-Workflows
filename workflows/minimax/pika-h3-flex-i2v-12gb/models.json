@@ -56,6 +56,27 @@
       "dest": "vae",
       "required": false,
       "note": "Group 7 (bypassed) only: RelayVSR x2 Flash decoder. 0.13 GB."
+    },
+    {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "R2V file only: MiniMax H3 Ref2VA, pruned int8 convrot. 21.0 GB"
+    },
+    {
+      "name": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "R2V file only: Pika Flex Ref2VA LoRA (official, 6 steps). 2.0 GB"
+    },
+    {
+      "name": "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "R2V file only: Pika Flex Turbo ref2va lite LoRA (4 steps). 0.31 GB. Needed even with Turbo off (loader is checked)."
     }
   ],
   "nodes": []

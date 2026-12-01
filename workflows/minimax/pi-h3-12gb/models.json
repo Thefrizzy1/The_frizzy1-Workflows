@@ -1,0 +1,14 @@
+{
+  "workflow": "minimax/pi-h3-12gb",
+  "files": [
+    {"name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors", "dest": "diffusion_models", "required": true, "note": "MiniMax H3 FL2VA, pruned int8 convrot. 21.0 GB"},
+    {"name": "pi_h3_2step_dwd_adapter_int8_convrot.safetensors", "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter_int8_convrot.safetensors", "dest": "loras", "required": true, "note": "pi-H3 2-step DWD adapter, int8 convrot. 2.2 GB"},
+    {"name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors", "dest": "text_encoders", "required": true, "note": "Qwen3-VL 32B text encoder for H3, NVFP4 AWQ. 15.7 GB"},
+    {"name": "minimax_h3_video_vae_int8_convrot.safetensors", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors", "dest": "vae", "required": true, "note": "H3 video VAE (encodes the start / end frame). 2.8 GB"},
+    {"name": "minimax_h3_audio_vae_fp32.safetensors", "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors", "dest": "vae", "required": true, "note": "H3 audio VAE. 0.6 GB"},
+    {"name": "pi_h3_4step_dwd_adapter_int8_convrot.safetensors", "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter_int8_convrot.safetensors", "dest": "loras", "required": false, "note": "Optional: the 4-step adapter (Steps 4). 2.2 GB"},
+    {"name": "relayvsr_x2_lightx2v_int8_convrot.safetensors", "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors", "dest": "diffusion_models", "required": false, "note": "2x node (bypassed) only: RelayVSR x2. 5.2 GB"},
+    {"name": "relayvsr_flash_vae_x2_fp32.safetensors", "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors", "dest": "vae", "required": false, "note": "2x node (bypassed) only: RelayVSR x2 Flash decoder. 0.13 GB"}
+  ],
+  "nodes": [{"name": "ComfyUI-piFlow", "git": "https://github.com/Lakonik/ComfyUI-piFlow"}]
+}

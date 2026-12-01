@@ -1,5 +1,10 @@
 # Changelog - Pika H3 Flex I2V · 12 GB
 
+## v2.1.0 (2026-12-01)
+- **New file: `The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json`**, references to video: one or two pictures + a prompt → video with sound on H3 Ref2VA with the Pika Flex Ref2VA LoRA (ComfyUI's `video_pika_h3_flex_ref2va` recipe: 6 Pika steps, `lcm`, CFG 1). **Turbo** switch for the Pika Flex Turbo ref2va lite LoRA (4 steps, simple, shift 12 / 3). One node, seconds and megapixel maths, App mode. Defaults: the template's pilot + station pictures and its prompt.
+- Tested on the RTX 3060 (ComfyUI 0.47.0): the R2V file with one picture 129.2 s; the same recipe with the template's two pictures 126.0 s (6 steps) and 90.9 s (Turbo).
+- The I2V file is unchanged apart from its note (v2.1.0, points to the R2V file). v2.0.0 kept in `source/`.
+
 ## v2.0.0 (2026-12-01)
 - **One node**: the 44-node graph is now the **Pika H3 Flex** node with every setting on it (start / end frame loaders on the left, Result on the right); the v1.0.0 groups, links and values are inside it. App mode: both pictures + the 8 main settings.
 - **Text to video**: new switch **Use the start frame** (on by default). Off = the size comes from **Aspect ratio** + **Megapixels** (ResolutionSelector, x32), as in ComfyUI's `video_pika_h3_flex_t2v` template.

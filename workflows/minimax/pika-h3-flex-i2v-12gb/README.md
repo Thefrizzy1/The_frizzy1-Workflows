@@ -1,4 +1,4 @@
-# The_frizzy1 — Pika H3 Flex I2V · 12 GB v2.0.0
+# The_frizzy1 — Pika H3 Flex I2V · 12 GB v2.1.0
 
 > Turn one picture and a prompt into a 5 s video **with sound** using Pika H3 Flex (MiniMax H3 + Pika's Flex LoRA, 6 steps). Optional end frame, an optional 4-step Turbo switch and an optional RelayVSR 2x upscale. Core ComfyUI nodes only.
 
@@ -35,6 +35,7 @@ Pika H3 Flex is Pika's post-trained adapter for MiniMax H3: a LoRA on the H3 FL2
 - **End frame** (optional): a Boolean switch plus a second picture; the video ends on it.
 - **Size**: the start frame is resized to the megapixels (0.4 = 480p-class), shape kept, sides on a 32 px grid: 800x544 from a 3:2 photo, 864x480 from 16:9, 640x640 from a square (all three were run).
 - **Turbo** (off by default): swaps the official Flex LoRA + Pika 6-step list for the community Turbo LoRA (Flex at 0.5 fused with the lightx2v 4-step distill), video shift 6 / audio shift 3, 4 steps `simple`, as its model card says.
+- `The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json` (**new in v2.1.0**): one or two reference pictures + a prompt → video with sound, Pika Flex on H3 **Ref2VA**, built from ComfyUI's `video_pika_h3_flex_ref2va` template (Ref2VA int8, Pika Flex Ref2VA LoRA, Pika's 6-step sigma list, `lcm`, CFG 1). **Turbo** switch: the community Pika Flex Turbo **ref2va** lite LoRA, 4 steps, `simple`, shift 12 / 3 (its card's Ref2VA values). Defaults: the template's two pictures (pilot + space station) and its prompt. One node, App mode.
 - **Text to video** (new in v2.0.0): switch **Use the start frame** off and the size comes from **Aspect ratio** + **Megapixels** (ComfyUI's Resolution Selector, sides x32: 0.4 MP at 16:9 = 864x480), as in the built-in `video_pika_h3_flex_t2v` template.
 - **2x upscale node, bypassed** (group 7 in v1.0.0): RelayVSR x2 (int8) + its Flash decoder, 1 step, CFG 1, euler / simple, as in the built-in `utility_relayvsr_video_x2_upscale` template; saves a second mp4 at 2x width and height with the same sound.
 - Colour-coded groups: inputs (green) · models (blue) · frames, size and length (teal) · prompt (purple) · sampling (orange) · decode + save (amber) · optional upscale (grey).
@@ -83,7 +84,7 @@ None.
 ## Installation
 1. Update ComfyUI to 0.45.3 (and its requirements, for RelayVSR).
 2. Download the six files from [downloads.md](downloads.md) (or the Downloads note inside the workflow). Add the two RelayVSR files if you want the 2x upscale.
-3. Load `The_frizzy1_pika-h3-flex-i2v-12gb_v2.0.0.json`. It opens with `example.png` and a prompt written for it, so **Run** works straight away. Then load your picture in **Start frame** and describe the action, the camera and the sound.
+3. Load `The_frizzy1_pika-h3-flex-i2v-12gb_v2.1.0.json` (picture or text to video), or `The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json` (references to video). It opens with `example.png` and a prompt written for it, so **Run** works straight away. Then load your picture in **Start frame** and describe the action, the camera and the sound.
 4. For the 2x upscale: select the grey **2x upscale with RelayVSR** node and press **Ctrl+B**.
 
 ## Recommended settings
@@ -118,6 +119,17 @@ RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3, no sage attention, models on a fas
 | End frame on (two unrelated pictures) | 864x480, 6 steps | 99.2 s |
 
 Every run re-encodes the prompt with the 32B text encoder and swaps it with the 21 GB model, so a new seed costs about as much as a first run.
+
+**References to video (R2V file, v2.1.0) on the RTX 3060 12 GB** (ComfyUI 0.47.0, `--use-ck-attention`, 864x480, 5 s, models loaded):
+
+| Run | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|
+| The R2V file, Picture 1 only (`example.png`), 6 steps | 864x480, 124 frames | 129.2 s | 11,580 MiB | 19.2 GB |
+| Template recipe, pilot + station, 6 steps | 864x480, 124 frames | 126.0 s | 11,775 MiB | 17.3 GB |
+| Template recipe, pilot + station, Turbo ref2va lite 4 steps | 864x480, 124 frames | 90.9 s | 11,618 MiB | 17.2 GB |
+
+The last two ran the same graph the R2V file sends with its defaults (checked node by node), through the template file with
+seed 43. Turbo gave nearly the same shots as the 6 steps (station exterior, then the pilot in the hangar).
 
 **v2.0.0 on the RTX 3060 12 GB** (Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 with `--use-ck-attention`, the shipped defaults: `example.png`, seed 24112026; models already in RAM from earlier jobs). One run each. VRAM: whole GPU, highest `nvidia-smi` reading once per second while the job ran; RAM: the ComfyUI process.
 

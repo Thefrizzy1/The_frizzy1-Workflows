@@ -1,0 +1,247 @@
+{
+ "rtx3060_comfyui_0.47.0_ck_attention": [
+  {
+   "label": "NEW pi-H3 2-step DWD, dense (no 4-step loader)",
+   "status": "success",
+   "run_s": 103.3,
+   "peak_gpu_mib": 11586,
+   "peak_comfy_ram_gib": 19.32,
+   "files": [
+    "h3new\\new_pi2_dense_only2_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:30:42"
+  },
+  {
+   "label": "NEW pi-H3 4-step DWD, dense attention",
+   "status": "success",
+   "run_s": 121.3,
+   "peak_gpu_mib": 11597,
+   "peak_comfy_ram_gib": 19.84,
+   "files": [
+    "h3new\\new_pi4_dense_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:32:44"
+  },
+  {
+   "label": "NEW pi-H3 2-step dense WARM",
+   "status": "success",
+   "run_s": 47.4,
+   "peak_gpu_mib": 11588,
+   "peak_comfy_ram_gib": 20.67,
+   "files": [
+    "h3new\\new_pi2_dense_warm_only2_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:33:32"
+  },
+  {
+   "label": "NEW pi-H3 4-step DWD dense WARM",
+   "status": "success",
+   "run_s": 120.3,
+   "peak_gpu_mib": 11588,
+   "peak_comfy_ram_gib": 21.65,
+   "files": [
+    "h3new\\new_pi4_dense_warm_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:35:33"
+  },
+  {
+   "label": "NEW pi-H3 2-step DWD, built-in sol-attn",
+   "status": "success",
+   "run_s": 43.0,
+   "peak_gpu_mib": 11584,
+   "peak_comfy_ram_gib": 21.3,
+   "files": [
+    "h3new\\new_pi2_sol_only2_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:36:16"
+  },
+  {
+   "label": "NEW pi-H3 4-step DWD, built-in sol-attn",
+   "status": "success",
+   "run_s": 109.1,
+   "peak_gpu_mib": 11581,
+   "peak_comfy_ram_gib": 22.94,
+   "files": [
+    "h3new\\new_pi4_sol_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:38:06"
+  },
+  {
+   "label": "NEW pi-H3 2-step sol WARM",
+   "status": "success",
+   "run_s": 40.7,
+   "peak_gpu_mib": 11569,
+   "peak_comfy_ram_gib": 20.72,
+   "files": [
+    "h3new\\new_pi2_sol_warm_only2_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:38:47"
+  },
+  {
+   "label": "HD pi-H3 2-step 0.9MP (1280x704) dense",
+   "status": "success",
+   "run_s": 111.7,
+   "peak_gpu_mib": 11618,
+   "peak_comfy_ram_gib": 19.98,
+   "files": [
+    "h3hd\\hd_pi2_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:40:39"
+  },
+  {
+   "label": "NEW pi-H3 4-step sol WARM",
+   "status": "success",
+   "run_s": 117.9,
+   "peak_gpu_mib": 11581,
+   "peak_comfy_ram_gib": 21.12,
+   "files": [
+    "h3new\\new_pi4_sol_warm_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:42:38"
+  },
+  {
+   "label": "UP RelayVSR 2x of pi-H3 2-step 0.4MP",
+   "status": "success",
+   "run_s": 25.4,
+   "peak_gpu_mib": 11625,
+   "peak_comfy_ram_gib": 14.81,
+   "files": [
+    "h3new_new_pi2_dense_warm_only2_00001_.mp4",
+    "h3hd\\up_pi2_04_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:43:03"
+  },
+  {
+   "label": "NEW pi-H3 2-step DWD, dense",
+   "status": "success",
+   "run_s": 97.4,
+   "peak_gpu_mib": 11596,
+   "peak_comfy_ram_gib": 21.93,
+   "files": [
+    "h3new\\new_pi2_dense_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:44:42"
+  },
+  {
+   "label": "NEW pi-H3 2-step dense WARM",
+   "status": "success",
+   "run_s": 95.3,
+   "peak_gpu_mib": 11591,
+   "peak_comfy_ram_gib": 21.56,
+   "files": [
+    "h3new\\new_pi2_dense_warm_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:46:43"
+  },
+  {
+   "label": "NEW pi-H3 2-step DWD, sol-attn",
+   "status": "success",
+   "run_s": 85.4,
+   "peak_gpu_mib": 11496,
+   "peak_comfy_ram_gib": 21.05,
+   "files": [
+    "h3new\\new_pi2_sol_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:54:41"
+  },
+  {
+   "label": "HD pi-H3 4-step 0.9MP dense",
+   "status": "success",
+   "run_s": 244.5,
+   "peak_gpu_mib": 11607,
+   "peak_comfy_ram_gib": 23.17,
+   "files": [
+    "h3hd\\hd_pi4_00001_.mp4"
+   ],
+   "when": "2026-12-01 14:58:46"
+  },
+  {
+   "label": "NEW pi-H3 2-step sol WARM",
+   "status": "error",
+   "run_s": 49.6,
+   "peak_gpu_mib": 11393,
+   "peak_comfy_ram_gib": 18.46,
+   "files": [],
+   "when": "2026-12-01 14:59:37"
+  },
+  {
+   "label": "UP RelayVSR 2x of pi-H3 2-step 0.9MP",
+   "status": "success",
+   "run_s": 49.5,
+   "peak_gpu_mib": 11579,
+   "peak_comfy_ram_gib": 16.83,
+   "files": [
+    "h3hd_hd_pi2_00001_.mp4",
+    "h3hd\\up_pi2_09_00001_.mp4"
+   ],
+   "when": "2026-12-01 15:07:42"
+  },
+  {
+   "label": "HD pi-H3 2-step 1.5MP",
+   "status": "success",
+   "run_s": 271.7,
+   "peak_gpu_mib": 11398,
+   "peak_comfy_ram_gib": 22.39,
+   "files": [
+    "h3hd\\hd_pi2_1p5mp_00001_.mp4"
+   ],
+   "when": "2026-12-01 15:12:15"
+  },
+  {
+   "label": "AFTERGAME piv1_t2v",
+   "status": "success",
+   "run_s": 56.8,
+   "peak_gpu_mib": 11305,
+   "peak_comfy_ram_gib": 19.42,
+   "files": [
+    "pitest2\\piv1_t2v_00001_.mp4"
+   ],
+   "when": "2026-12-01 20:07:48"
+  },
+  {
+   "label": "AFTERGAME piv1_i2v",
+   "status": "success",
+   "run_s": 58.5,
+   "peak_gpu_mib": 11295,
+   "peak_comfy_ram_gib": 18.8,
+   "files": [
+    "pitest2\\piv1_i2v_00001_.mp4"
+   ],
+   "when": "2026-12-01 20:08:49"
+  },
+  {
+   "label": "AFTERGAME piv1_flf",
+   "status": "success",
+   "run_s": 59.9,
+   "peak_gpu_mib": 11308,
+   "peak_comfy_ram_gib": 18.44,
+   "files": [
+    "pitest2\\piv1_flf_00001_.mp4"
+   ],
+   "when": "2026-12-01 20:09:51"
+  },
+  {
+   "label": "AFTERGAME piv1_hd",
+   "status": "success",
+   "run_s": 113.9,
+   "peak_gpu_mib": 11426,
+   "peak_comfy_ram_gib": 20.27,
+   "files": [
+    "pitest2\\piv1_hd_00001_.mp4"
+   ],
+   "when": "2026-12-01 20:11:46"
+  },
+  {
+   "label": "AFTERGAME piv1_2x",
+   "status": "success",
+   "run_s": 81.8,
+   "peak_gpu_mib": 11419,
+   "peak_comfy_ram_gib": 20.78,
+   "files": [
+    "pitest2\\piv1_2x_00001_.mp4",
+    "pitest2\\piv1_2x_up_00001_.mp4"
+   ],
+   "when": "2026-12-01 20:13:10"
+  }
+ ]
+}

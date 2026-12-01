@@ -1,4 +1,4 @@
-# Downloads - Pika H3 Flex I2V · 12 GB v2.0.0
+# Downloads - Pika H3 Flex I2V · 12 GB v2.1.0
 
 Verified from the workflow JSON. Every file was downloaded on 2026-11-24 and its size and SHA-256 matched the Hugging Face listing (`?blobs=true`, saved with the run).
 
@@ -18,3 +18,14 @@ Verified from the workflow JSON. Every file was downloaded on 2026-11-24 and its
 - The Comfy-Org copy of the Flex LoRA (`pika_h3_flex_fl2va_v1_bf16`, the one the template loads) is not byte-identical to Pika's own `comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors` (128 bytes shorter, different SHA-256). Only the Comfy-Org file was run.
 - The full Turbo file `pika_h3_flex_turbo_4step_fl2va.safetensors` (3.9 GB) was run too and gave nearly the same frames as the lite one (same seed, compared at 4.5 s); you can load it instead. The 8-step HD and 2-step draft Turbo files were not run.
 - Other H3 FL2VA files in the Comfy-Org repo (checked 2026-11-24): fp8 scaled (21.0 GB), w6a8 (16.0 GB), pruned bf16 (40.2 GB). Not run here. Core ComfyUI has no GGUF loader.
+
+
+**References-to-video file only** (`The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json`):
+
+| Role | Filename | Folder | Size | Source |
+|---|---|---|---|---|
+| MiniMax H3 Ref2VA (pruned, int8 convrot) | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | `diffusion_models/` | 21.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) |
+| Pika Flex Ref2VA LoRA (official, 6 steps) | `pika_h3_flex_ref2va_v1_bf16.safetensors` | `loras/` | 2.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors) |
+| Pika Flex Turbo ref2va LoRA, 4-step, lite (rank 32) | `pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors` | `loras/` | 0.31 GB | [Pika-Labs/Pika-H3-Flex-Turbo-LoRA](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors) |
+
+Plus the text encoder and both VAEs above. The default pictures are ComfyUI's template inputs [ref_pilot_profile.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/ref_pilot_profile.png) and [ref_subject_station.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/ref_subject_station.png) (into `ComfyUI/input/`).
