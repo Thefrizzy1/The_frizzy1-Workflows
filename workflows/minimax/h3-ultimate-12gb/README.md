@@ -11,7 +11,7 @@
 | **Model family** | MiniMax H3 |
 | **Tasks** | T2V · I2V · Last frame · First+last · R2V · Multiframe · ControlNet pose · Extend a clip (all with audio) · optional Full HD (1088p) |
 | **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.44+** · ~45 GB disk for T2V/I2V, ~72 GB for every mode (incl. Full HD) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.37.4 (Sage attention); v2.3.0 on ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention, v2.3.0 ([numbers](../../../docs/BENCHMARKS.md)) · v2.4.0 (Full HD off and on) run on ComfyUI 0.45.3 / 24 GB · **v2.5.0 on the RTX 3060 with ComfyUI 0.47.0** (T2V, R2V, Full HD) |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.37.4 (Sage attention); v2.3.0 on ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention, v2.3.0 ([numbers](../../../docs/BENCHMARKS.md)) · v2.4.0 (Full HD off and on) run on ComfyUI 0.45.3 / 24 GB · **v2.5.0 on the RTX 3060 with ComfyUI 0.47.0** (T2V, R2V, start frame, Full HD) |
 | **YouTube explainer** | [MiniMax H3 Ultimate workflow explained](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License |
 
@@ -77,9 +77,12 @@ earlier jobs, one run each. VRAM: whole GPU, highest `nvidia-smi` reading per se
 | T2V, fl2v turbo v1.0 (v2.4.0's LoRA, same prompt and seed) | 864x480, 124 frames | 161.3 s | | |
 | T2V, fl2v turbo v1.2 (v2.4.0 graph with the new LoRA) | 864x480, 124 frames | 158.6 s | 11,843 MiB | 18.4 GB |
 | T2V, v2.5.0 | 864x480, 124 frames | 152.0 s | 11,612 MiB | 17.9 GB |
-| R2V, two references, v2.5.0 (ref2v turbo v1.0) | 864x480, 124 frames | 152.6 s | 11,697 MiB | 17.9 GB |
+| R2V, two references, v2.5.0 (ref2v turbo v1.0, 4 steps) | 864x480, 124 frames | 108.7 s (includes loading the Ref2VA model) | 11,626 MiB | 15.6 GB |
+| Start frame (I2V), v2.5.0 | 864x480, 124 frames | 169.8 s | 11,587 MiB | 15.5 GB |
 | T2V + **Full HD** (gentle H3 refine), v2.5.0 | 1952x1088, 124 frames | 718.5 s (12 min) | 11,648 MiB | 18.7 GB |
 
+- The R2V and start-frame rows were redone on 2 Dec: the first R2V number published here (152.6 s) came from a test that
+  ran as text to video, because the test converter didn't pass the Mode dropdown's index (ComfyUI itself does).
 - The first row's VRAM and RAM are blank: that run was queued behind another job and the sampler counted that job too.
 - v1.0 and v1.2 gave the same scene from the same seed (a different take, not a fix); one prompt was compared.
 - Full HD keeps the face and adds finer hair and skin detail over the draft; it is the first time it ran on a 12 GB card.

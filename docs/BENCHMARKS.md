@@ -16,7 +16,8 @@ while the job ran; RAM = the ComfyUI process. Models were mostly already in RAM 
 | Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
 |---|---|---|---|---|---|
 | minimax/h3-ultimate-12gb v2.5.0 | T2V, 0.4 MP, 5 s | 864x480, 124 frames | 2:32 | 11612 MiB | 17.88 GB |
-| minimax/h3-ultimate-12gb v2.5.0 | R2V, 2 references | 864x480, 124 frames | 2:33 | 11697 MiB | 17.9 GB |
+| minimax/h3-ultimate-12gb v2.5.0 | R2V, 2 references (includes Ref2VA model load) | 864x480, 124 frames | 1:49 | 11626 MiB | 15.57 GB |
+| minimax/h3-ultimate-12gb v2.5.0 | start frame (I2V) | 864x480, 124 frames | 2:50 | 11587 MiB | 15.48 GB |
 | minimax/h3-ultimate-12gb v2.5.0 | T2V + Full HD gentle refine | 1952x1088, 124 frames | 11:59 | 11648 MiB | 18.66 GB |
 | minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V, 6 steps, example.png | 640x640, 124 frames | 2:03 | 11622 MiB | 17.96 GB |
 | minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V, Turbo 4 steps | 640x640, 124 frames | 1:49 | 11592 MiB | 17.95 GB |
