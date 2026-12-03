@@ -1,0 +1,19 @@
+{
+  "workflow": "hunyuan/hunyuan3d-2.1-12gb",
+  "files": [
+    {
+      "name": "hunyuan_3d_v2.1.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors",
+      "dest": "checkpoints",
+      "required": true,
+      "note": "7.4 GB"
+    },
+    {
+      "name": "birefnet.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+      "dest": "background_removal",
+      "required": true,
+      "note": "0.4 GB"
+    }
+  ]
+}

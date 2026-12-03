@@ -349,6 +349,17 @@ Custom node packs: none (core ComfyUI).
 
 ---
 
+## Hunyuan3D 2.1 · 12 GB — [hunyuan/hunyuan3d-2.1-12gb](../workflows/hunyuan/hunyuan3d-2.1-12gb)
+
+| Need | Role | File the workflow loads | Folder | Source | Note |
+|---|---|---|---|---|---|
+| required | Checkpoint | [`hunyuan_3d_v2.1.safetensors`](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors) | `checkpoints/` | [Comfy-Org/hunyuan3D_2.1_repackaged](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged) | 7.4 GB |
+| required | background_removal | [`birefnet.safetensors`](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) | `background_removal/` | [Comfy-Org/BiRefNet](https://huggingface.co/Comfy-Org/BiRefNet) | 0.4 GB |
+
+Custom node packs: none (core ComfyUI).
+
+---
+
 # 🔊 Audio
 
 ## AI Audio Maker — [audio/ai-audio-maker](../workflows/audio/ai-audio-maker)

@@ -27,6 +27,7 @@ its recommended VRAM, and where to download it. Filenames and downloads are in e
 | **Flux (Kontext)** | Flux image gen + editing (GGUF) | T2I·edit | [flux/kontext](../workflows/flux/kontext) | 4 GB | older |
 | **Z-Image Turbo** | Fast few-step image gen (Qwen-3 encoder) | T2I | [z-image/turbo](../workflows/z-image/turbo) | 4 GB | 4 GB pick |
 | **Pixal3D · TRELLIS.2** | One image → textured 3D mesh (.glb) | 3D | [3d/image-to-3d-ultimate-12gb](../workflows/3d/image-to-3d-ultimate-12gb) | 12 GB | current |
+| **Hunyuan3D 2.1** | One image → 3D shape (.glb, no texture), Tencent | 3D | [hunyuan/hunyuan3d-2.1-12gb](../workflows/hunyuan/hunyuan3d-2.1-12gb) | 12 GB | current |
 | **YuE2** | Songs with vocals from a style + lyrics, cover mode | music | [audio/yue2-music-12gb](../workflows/audio/yue2-music-12gb) | 12 GB | current |
 | **MMAudio** | Audio for a video clip | audio | [audio/ai-audio-maker](../workflows/audio/ai-audio-maker) | low | current |
 

@@ -91,6 +91,7 @@ installs them. **None** = core ComfyUI only (needs a recent ComfyUI: see the wor
 | Workflow | Path | Custom node packs |
 |---|---|---|
 | Image to 3D Ultimate · 12 GB | `3d/image-to-3d-ultimate-12gb` | **none** (core nodes) |
+| Hunyuan3D 2.1 · 12 GB | `hunyuan/hunyuan3d-2.1-12gb` | **none** (core nodes) |
 | AI Audio Maker | `audio/ai-audio-maker` | ComfyUI-MMAudio, ComfyUI-VideoHelperSuite |
 | YuE2 Music · 12 GB | `audio/yue2-music-12gb` | **none** (core nodes) |
 | Flux.2 Dev GGUF | `flux/flux2-dev` | ComfyUI-GGUF, ComfyUI-KJNodes |

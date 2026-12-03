@@ -9,7 +9,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-54-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-55-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -91,6 +91,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Animate a character** from a driving video, native nodes | [Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate) | 12 GB (GGUF path lower) |
 | **Krea 2** or **Kroma** images + style reference | [Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb) | 4 GB+* |
 | One image → **textured 3D model** (.glb) | [Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb) | 12 GB |
+| One image → **3D shape** (.glb, no texture) with Hunyuan3D 2.1, face count from a dropdown | [Hunyuan3D 2.1 · 12 GB](workflows/hunyuan/hunyuan3d-2.1-12gb) | 12 GB (RTX 3060) |
 | **Picture to video** with Hunyuan Video 1.5 (480p in 12 steps, optional 720p upscale) | [Hunyuan Video 1.5 I2V · 12 GB](workflows/hunyuan/video-1.5-i2v-12gb) | 12 GB target, not verified |
 | The **older Hunyuan** video path | [Hunyuan Video Low-VRAM](workflows/hunyuan/video) | 4 GB+ |
 | **Songs with vocals** from a style + your lyrics, or a cover of your song (YuE2) | [YuE2 Music · 12 GB](workflows/audio/yue2-music-12gb) | 4 GB+* |
@@ -169,6 +170,7 @@ templated `.json`. Model names are verified from the workflow file.
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|---|---|---|---|
 | **[Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb)** | v2.0.1 | 12 GB | image → textured mesh (Pixal3D · TRELLIS.2) | — |
+| **[Hunyuan3D 2.1 · 12 GB](workflows/hunyuan/hunyuan3d-2.1-12gb)** | v1.0.0 | 12 GB (RTX 3060) | image → 3D shape (.glb, untextured) · background removal · face count | — |
 
 ### 🔊 Audio
 
@@ -280,7 +282,7 @@ The_frizzy1-Workflows/
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
 │   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid
 │   ├── wan2.1/            gguf-lowvram · flf2v
-│   ├── hunyuan/           video-1.5-i2v-12gb · video
+│   ├── hunyuan/           video-1.5-i2v-12gb · video · hunyuan3d-2.1-12gb
 │   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509
 │   ├── krea/              krea-2-ultimate-12gb
 │   ├── ming/              image-0.1-design-12gb

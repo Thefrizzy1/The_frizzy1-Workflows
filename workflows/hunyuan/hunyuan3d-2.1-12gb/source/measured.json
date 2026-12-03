@@ -1,0 +1,6 @@
+{
+  "tested": "RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (Kitchen attention). Default settings: 139 s with the models unloaded first, 85 to 94 s with the models loaded (new seed or new picture).",
+  "expect": "Default settings: about 430k faces, 41 s of sampling (1.4 s per step) and 33 s of turning the shape into a surface. Fast + 10k faces: 70 s. Best + Low detail: 96 s. High detail: 182 s (that step takes 115 s instead of 33 s).",
+  "vram": "Whole card (nvidia-smi) up to 9.7 GiB at the default settings, 11.5 GiB at High mesh detail.",
+  "ram": "ComfyUI used up to 15.1 GiB of RAM at the default settings and 21.0 GiB at High detail."
+}

@@ -1,0 +1,2914 @@
+{
+  "id": "d12a9618-5ae1-5ded-b078-8418beb160a6",
+  "revision": 0,
+  "last_node_id": 202,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        -640,
+        0
+      ],
+      "size": [
+        540,
+        600
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "MASK",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "title": "Your picture (one object, any background)",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ]
+    },
+    {
+      "id": 100,
+      "type": "58831bd5-1e16-54fb-b030-61fa0d82f3cd",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        560,
+        260
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Your picture",
+          "localized_name": "picture",
+          "name": "picture",
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "label": "Quality",
+          "localized_name": "quality",
+          "name": "quality",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "quality"
+          }
+        },
+        {
+          "label": "Mesh detail",
+          "localized_name": "mesh_detail",
+          "name": "mesh_detail",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mesh_detail"
+          }
+        },
+        {
+          "label": "Faces",
+          "localized_name": "faces",
+          "name": "faces",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "faces"
+          }
+        },
+        {
+          "label": "Remove background",
+          "localized_name": "remove_background",
+          "name": "remove_background",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "remove_background"
+          }
+        },
+        {
+          "label": "Seed (new number = new shape)",
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "label": "Model",
+          "localized_name": "model",
+          "name": "model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model"
+          }
+        },
+        {
+          "label": "Background model",
+          "localized_name": "background_model",
+          "name": "background_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "background_model"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "label": "3D mesh",
+          "localized_name": "mesh",
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            2
+          ]
+        },
+        {
+          "label": "4 views",
+          "localized_name": "views",
+          "name": "views",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "label": "What the model saw",
+          "localized_name": "seen",
+          "name": "seen",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "label": "Faces / vertices",
+          "localized_name": "info",
+          "name": "info",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Hunyuan3D 2.1 (image to 3D shape)",
+      "properties": {
+        "models": [
+          {
+            "name": "hunyuan_3d_v2.1.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors",
+            "directory": "checkpoints"
+          },
+          {
+            "name": "birefnet.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+            "directory": "background_removal"
+          }
+        ]
+      },
+      "widgets_values": [
+        "Standard (30 steps, Tencent default)",
+        "Standard (octree 256, Tencent default)",
+        "Full mesh (no simplify)",
+        true,
+        1234,
+        "hunyuan_3d_v2.1.safetensors",
+        "birefnet.safetensors"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 28,
+      "type": "SaveGLB",
+      "pos": [
+        640,
+        0
+      ],
+      "size": [
+        640,
+        640
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mesh",
+          "name": "mesh",
+          "type": "MESH,FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_FBX,FILE_3D_STL,FILE_3D_USDZ,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT,FILE_3D_SPLAT_ANY,FILE_3D_POINT_CLOUD_ANY,FILE_3D",
+          "link": 2
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveGLB",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "title": "3D model (.glb, drag to turn)",
+      "widgets_values": [
+        "Hunyuan3D-2.1/mesh",
+        ""
+      ]
+    },
+    {
+      "id": 29,
+      "type": "SaveImage",
+      "pos": [
+        640,
+        690
+      ],
+      "size": [
+        1100,
+        360
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "title": "4 views (saved)",
+      "widgets_values": [
+        "Hunyuan3D-2.1/views"
+      ]
+    },
+    {
+      "id": 30,
+      "type": "PreviewImage",
+      "pos": [
+        1330,
+        0
+      ],
+      "size": [
+        410,
+        420
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "title": "What the model saw"
+    },
+    {
+      "id": 31,
+      "type": "PreviewAny",
+      "pos": [
+        0,
+        310
+      ],
+      "size": [
+        560,
+        160
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "source",
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny",
+        "cnr_id": "comfy-core",
+        "ver": "0.47.0"
+      },
+      "title": "Faces / vertices"
+    },
+    {
+      "id": 201,
+      "type": "MarkdownNote",
+      "pos": [
+        -1360,
+        0
+      ],
+      "size": [
+        680,
+        640
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## How to use · v1.0.0\n\n**What it does:** turns one picture of an object into a 3D shape (.glb) with Hunyuan3D 2.1 from Tencent, on a 12 GB card. The mesh has **no colours or texture** (ComfyUI's core nodes only run the shape part of Hunyuan3D 2.1). Core ComfyUI nodes only.\n\n**One node.** Everything you set is on the big **Hunyuan3D 2.1 (image to 3D shape)** node. The picture goes in on the left, the results come out on the right. Double-click the node's title bar to see the inside.\n\n1. **Your picture** (left): one object, seen from the front or a 3/4 angle. Any background: it is cut out and centred on white for you. Set to `example.png` so the first Run works.\n2. On the node:\n   - **Quality**: `Fast (15 steps)` / `Standard (30 steps, Tencent default)` / `Best (50 steps)`. More steps take longer.\n   - **Mesh detail**: `Low (octree 196)` / `Standard (octree 256, Tencent default)` / `High (octree 384)`. How fine the surface is cut out of the shape (Tencent's Low / Standard / High).\n   - **Faces**: `Full mesh (no simplify)` / `200k faces` / `50k faces` / `10k faces (game / web)`. Smaller files for games, the web or 3D printing.\n   - **Remove background**: on = cut out + centre on white (what Tencent's app does). Off only for a picture that is already cut out on white.\n   - **Seed**: fixed at 1234. Type a new number for another shape.\n   - **Model / Background model**: the two files from the Downloads note.\n3. Press **Run**. **3D model** saves the .glb to `output/Hunyuan3D-2.1/` and shows it (drag to turn). **4 views** saves a clay render; **What the model saw** and **Faces / vertices** help when a shape goes wrong.\n\n**What to expect:** Default settings: about 430k faces, 41 s of sampling (1.4 s per step) and 33 s of turning the shape into a surface. Fast + 10k faces: 70 s. Best + Low detail: 96 s. High detail: 182 s (that step takes 115 s instead of 33 s).\n\n**Tested on:** RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (Kitchen attention). Default settings: 139 s with the models unloaded first, 85 to 94 s with the models loaded (new seed or new picture).\n"
+      ],
+      "title": "How to use · v1.0.0",
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 202,
+      "type": "MarkdownNote",
+      "pos": [
+        -1360,
+        680
+      ],
+      "size": [
+        680,
+        400
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "## Downloads + requirements\n\nClick the file name to download it. Put each file in the folder shown (inside `ComfyUI/models/`).\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `checkpoints/` | [hunyuan_3d_v2.1.safetensors](https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors) | 7.4 GB |\n| `background_removal/` | [birefnet.safetensors](https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors) | 0.4 GB |\n\nTotal 7.8 GB. BiRefNet is the same file as in the_frizzy1 Image to 3D Ultimate.\n\n**VRAM / RAM:** Whole card (nvidia-smi) up to 9.7 GiB at the default settings, 11.5 GiB at High mesh detail. ComfyUI used up to 15.1 GiB of RAM at the default settings and 21.0 GiB at High detail.\n\n**Run on ComfyUI 0.47.0.** **No custom nodes** (core nodes only).\n\n**Licence:** Tencent Hunyuan 3D 2.1 Community License. It does **not** cover use in the EU, the UK or South Korea. If your products had more than 1 million monthly active users when 2.1 came out, you need a licence from Tencent. Read the licence before use. Workflow: MIT.\n"
+      ],
+      "title": "Downloads + requirements",
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      100,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      100,
+      0,
+      28,
+      0,
+      "MESH"
+    ],
+    [
+      3,
+      100,
+      1,
+      29,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      100,
+      2,
+      30,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      100,
+      3,
+      31,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "58831bd5-1e16-54fb-b030-61fa0d82f3cd",
+        "version": 1,
+        "state": {
+          "lastGroupId": 6,
+          "lastNodeId": 27,
+          "lastLinkId": 43,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Hunyuan3D 2.1 (image to 3D shape)",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -300,
+            0,
+            160,
+            268
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            3220,
+            0,
+            160,
+            164
+          ]
+        },
+        "inputs": [
+          {
+            "id": "41f1be9c-d609-5feb-9d91-06a436a1de89",
+            "name": "picture",
+            "type": "IMAGE",
+            "linkIds": [
+              30,
+              31,
+              32
+            ],
+            "label": "Your picture",
+            "localized_name": "picture",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b444ec7f-1c8d-597a-bb38-c45fbd950767",
+            "name": "quality",
+            "type": "COMBO",
+            "linkIds": [
+              33
+            ],
+            "label": "Quality",
+            "localized_name": "quality",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "422f508a-a4fa-5324-a718-8d4eec6dde85",
+            "name": "mesh_detail",
+            "type": "COMBO",
+            "linkIds": [
+              34
+            ],
+            "label": "Mesh detail",
+            "localized_name": "mesh_detail",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "c440aa86-433a-5b1c-a696-d3a558ce5732",
+            "name": "faces",
+            "type": "COMBO",
+            "linkIds": [
+              35
+            ],
+            "label": "Faces",
+            "localized_name": "faces",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "855f493a-7065-5ef8-85ce-4b8ac6e357c9",
+            "name": "remove_background",
+            "type": "BOOLEAN",
+            "linkIds": [
+              36
+            ],
+            "label": "Remove background",
+            "localized_name": "remove_background",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "67351ec7-c3ef-557a-824a-9679403e2b48",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              37
+            ],
+            "label": "Seed (new number = new shape)",
+            "localized_name": "seed",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "d32b1bd2-85b8-5524-8104-91107c30da16",
+            "name": "model",
+            "type": "COMBO",
+            "linkIds": [
+              38
+            ],
+            "label": "Model",
+            "localized_name": "model",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "95cbed68-dd73-5e09-86da-ec7d8c9f0e04",
+            "name": "background_model",
+            "type": "COMBO",
+            "linkIds": [
+              39
+            ],
+            "label": "Background model",
+            "localized_name": "background_model",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "239c9e2f-8331-56f1-bc6d-c4bd688617f0",
+            "name": "mesh",
+            "type": "MESH",
+            "linkIds": [
+              40
+            ],
+            "label": "3D mesh",
+            "localized_name": "mesh",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "da324758-7657-53ef-94ac-c75092d8efb5",
+            "name": "views",
+            "type": "IMAGE",
+            "linkIds": [
+              41
+            ],
+            "label": "4 views",
+            "localized_name": "views",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "723afa4b-6456-5dcd-bdf6-7107da417239",
+            "name": "seen",
+            "type": "IMAGE",
+            "linkIds": [
+              42
+            ],
+            "label": "What the model saw",
+            "localized_name": "seen",
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "7a94262b-97e5-5e9b-9f31-185fea42fbd0",
+            "name": "info",
+            "type": "STRING",
+            "linkIds": [
+              43
+            ],
+            "label": "Faces / vertices",
+            "localized_name": "info",
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 2,
+            "type": "CustomCombo",
+            "pos": [
+              0,
+              50
+            ],
+            "size": [
+              440,
+              120
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "choice",
+                "name": "choice",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 33
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": []
+              },
+              {
+                "localized_name": "INDEX",
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  1
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CustomCombo",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Quality",
+            "widgets_values": [
+              "Standard (30 steps, Tencent default)",
+              1,
+              "Fast (15 steps)",
+              "Standard (30 steps, Tencent default)",
+              "Best (50 steps)",
+              ""
+            ]
+          },
+          {
+            "id": 3,
+            "type": "CustomCombo",
+            "pos": [
+              0,
+              220
+            ],
+            "size": [
+              440,
+              120
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "choice",
+                "name": "choice",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 34
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": []
+              },
+              {
+                "localized_name": "INDEX",
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  2
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CustomCombo",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Mesh detail",
+            "widgets_values": [
+              "Standard (octree 256, Tencent default)",
+              1,
+              "Low (octree 196)",
+              "Standard (octree 256, Tencent default)",
+              "High (octree 384)",
+              ""
+            ]
+          },
+          {
+            "id": 4,
+            "type": "CustomCombo",
+            "pos": [
+              0,
+              390
+            ],
+            "size": [
+              440,
+              120
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "choice",
+                "name": "choice",
+                "type": "COMBO",
+                "widget": {
+                  "name": "choice"
+                },
+                "link": 35
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": []
+              },
+              {
+                "localized_name": "INDEX",
+                "name": "INDEX",
+                "type": "INT",
+                "links": [
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CustomCombo",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Faces",
+            "widgets_values": [
+              "Full mesh (no simplify)",
+              0,
+              "Full mesh (no simplify)",
+              "200k faces",
+              "50k faces",
+              "10k faces (game / web)",
+              ""
+            ]
+          },
+          {
+            "id": 5,
+            "type": "PrimitiveBoolean",
+            "pos": [
+              0,
+              560
+            ],
+            "size": [
+              440,
+              60
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 36
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PrimitiveBoolean",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Remove background (on = Tencent default)",
+            "widgets_values": [
+              true
+            ]
+          },
+          {
+            "id": 6,
+            "type": "PrimitiveInt",
+            "pos": [
+              0,
+              670
+            ],
+            "size": [
+              440,
+              90
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "INT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 37
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  16
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PrimitiveInt",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Seed (new number = new shape)",
+            "widgets_values": [
+              1234,
+              "fixed"
+            ]
+          },
+          {
+            "id": 7,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              810
+            ],
+            "size": [
+              440,
+              130
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "shape": 7,
+                "link": 1
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  17
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Quality → steps",
+            "widgets_values": [
+              "15 if a == 0 else (30 if a == 1 else (50))"
+            ]
+          },
+          {
+            "id": 8,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              990
+            ],
+            "size": [
+              440,
+              130
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "shape": 7,
+                "link": 2
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  20
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Mesh detail → octree resolution",
+            "widgets_values": [
+              "196 if a == 0 else (256 if a == 1 else (384))"
+            ]
+          },
+          {
+            "id": 9,
+            "type": "ComfyMathExpression",
+            "pos": [
+              0,
+              1170
+            ],
+            "size": [
+              440,
+              130
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "shape": 7,
+                "link": 3
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  23
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Faces → target (0 = keep all)",
+            "widgets_values": [
+              "0 if a == 0 else (200000 if a == 1 else (50000 if a == 2 else (10000)))"
+            ]
+          },
+          {
+            "id": 10,
+            "type": "ImageOnlyCheckpointLoader",
+            "pos": [
+              540,
+              50
+            ],
+            "size": [
+              440,
+              100
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "ckpt_name",
+                "name": "ckpt_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "ckpt_name"
+                },
+                "link": 38
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  4
+                ]
+              },
+              {
+                "localized_name": "CLIP_VISION",
+                "name": "CLIP_VISION",
+                "type": "CLIP_VISION",
+                "links": [
+                  9
+                ]
+              },
+              {
+                "localized_name": "VAE",
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  19
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageOnlyCheckpointLoader",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "hunyuan_3d_v2.1.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/hunyuan3D_2.1_repackaged/resolve/main/hunyuan_3d_v2.1.safetensors",
+                  "directory": "checkpoints"
+                }
+              ]
+            },
+            "title": "Hunyuan3D 2.1 (shape model + image encoder + VAE, 7.4 GB)",
+            "widgets_values": [
+              "hunyuan_3d_v2.1.safetensors"
+            ]
+          },
+          {
+            "id": 11,
+            "type": "LoadBackgroundRemovalModel",
+            "pos": [
+              540,
+              200
+            ],
+            "size": [
+              440,
+              80
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "bg_removal_name",
+                "name": "bg_removal_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "bg_removal_name"
+                },
+                "link": 39
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "bg_model",
+                "name": "bg_model",
+                "type": "BACKGROUND_REMOVAL",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "LoadBackgroundRemovalModel",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0",
+              "models": [
+                {
+                  "name": "birefnet.safetensors",
+                  "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+                  "directory": "background_removal"
+                }
+              ]
+            },
+            "title": "BiRefNet (background removal)",
+            "widgets_values": [
+              "birefnet.safetensors"
+            ]
+          },
+          {
+            "id": 12,
+            "type": "ModelSamplingAuraFlow",
+            "pos": [
+              540,
+              330
+            ],
+            "size": [
+              440,
+              100
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 4
+              },
+              {
+                "localized_name": "shift",
+                "name": "shift",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "shift"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sampling",
+                "name": "sampling",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampling"
+                },
+                "shape": 7,
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MODEL",
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  12
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ModelSamplingAuraFlow",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Shift 1 (as the template)",
+            "widgets_values": [
+              1.0,
+              "flow"
+            ]
+          },
+          {
+            "id": 13,
+            "type": "RemoveBackground",
+            "pos": [
+              1080,
+              50
+            ],
+            "size": [
+              440,
+              80
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "bg_removal_model",
+                "name": "bg_removal_model",
+                "type": "BACKGROUND_REMOVAL",
+                "link": 5
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 30
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RemoveBackground",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Find the object"
+          },
+          {
+            "id": 14,
+            "type": "ImageCropToMask",
+            "pos": [
+              1080,
+              180
+            ],
+            "size": [
+              440,
+              200
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 31
+              },
+              {
+                "localized_name": "masks",
+                "name": "masks",
+                "type": "MASK",
+                "link": 6
+              },
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "pad_factor",
+                "name": "pad_factor",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "pad_factor"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "grow_mask",
+                "name": "grow_mask",
+                "type": "INT",
+                "widget": {
+                  "name": "grow_mask"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageCropToMask",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Cut out, centre on white (object = 85 % of the frame)",
+            "widgets_values": [
+              1024,
+              1024,
+              1.18,
+              0,
+              "#FFFFFF"
+            ]
+          },
+          {
+            "id": 15,
+            "type": "ComfySwitchNode",
+            "pos": [
+              1080,
+              430
+            ],
+            "size": [
+              440,
+              100
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "on_false",
+                "name": "on_false",
+                "type": "*",
+                "shape": 7,
+                "link": 32
+              },
+              {
+                "localized_name": "on_true",
+                "name": "on_true",
+                "type": "*",
+                "shape": 7,
+                "link": 7
+              },
+              {
+                "localized_name": "switch",
+                "name": "switch",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "switch"
+                },
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "output",
+                "name": "output",
+                "type": "*",
+                "links": [
+                  10,
+                  42
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfySwitchNode",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Remove background on / off",
+            "widgets_values": [
+              true
+            ]
+          },
+          {
+            "id": 16,
+            "type": "CLIPVisionEncode",
+            "pos": [
+              1080,
+              580
+            ],
+            "size": [
+              440,
+              80
+            ],
+            "flags": {},
+            "order": 15,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip_vision",
+                "name": "clip_vision",
+                "type": "CLIP_VISION",
+                "link": 9
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 10
+              },
+              {
+                "localized_name": "crop",
+                "name": "crop",
+                "type": "COMBO",
+                "widget": {
+                  "name": "crop"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "CLIP_VISION_OUTPUT",
+                "name": "CLIP_VISION_OUTPUT",
+                "type": "CLIP_VISION_OUTPUT",
+                "links": [
+                  11
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPVisionEncode",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Picture → image features",
+            "widgets_values": [
+              "center"
+            ]
+          },
+          {
+            "id": 17,
+            "type": "Hunyuan3Dv2Conditioning",
+            "pos": [
+              1080,
+              710
+            ],
+            "size": [
+              440,
+              60
+            ],
+            "flags": {},
+            "order": 16,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "clip_vision_output",
+                "name": "clip_vision_output",
+                "type": "CLIP_VISION_OUTPUT",
+                "link": 11
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "links": [
+                  13
+                ]
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "Hunyuan3Dv2Conditioning",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Features → conditioning"
+          },
+          {
+            "id": 18,
+            "type": "EmptyLatentHunyuan3Dv2",
+            "pos": [
+              1620,
+              50
+            ],
+            "size": [
+              440,
+              90
+            ],
+            "flags": {},
+            "order": 17,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "resolution",
+                "name": "resolution",
+                "type": "INT",
+                "widget": {
+                  "name": "resolution"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "widget": {
+                  "name": "batch_size"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  15
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentHunyuan3Dv2",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Empty shape latent (4096 tokens, as the template)",
+            "widgets_values": [
+              4096,
+              1
+            ]
+          },
+          {
+            "id": 19,
+            "type": "KSampler",
+            "pos": [
+              1620,
+              190
+            ],
+            "size": [
+              440,
+              270
+            ],
+            "flags": {},
+            "order": 18,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "model",
+                "name": "model",
+                "type": "MODEL",
+                "link": 12
+              },
+              {
+                "localized_name": "positive",
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 13
+              },
+              {
+                "localized_name": "negative",
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 14
+              },
+              {
+                "localized_name": "latent_image",
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 15
+              },
+              {
+                "localized_name": "seed",
+                "name": "seed",
+                "type": "INT",
+                "widget": {
+                  "name": "seed"
+                },
+                "link": 16
+              },
+              {
+                "localized_name": "steps",
+                "name": "steps",
+                "type": "INT",
+                "widget": {
+                  "name": "steps"
+                },
+                "link": 17
+              },
+              {
+                "localized_name": "cfg",
+                "name": "cfg",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "cfg"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "sampler_name",
+                "name": "sampler_name",
+                "type": "COMBO",
+                "widget": {
+                  "name": "sampler_name"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "scheduler",
+                "name": "scheduler",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scheduler"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "denoise",
+                "name": "denoise",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "denoise"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "LATENT",
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  18
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Sampler (CFG 5, euler / normal: template + Tencent)",
+            "widgets_values": [
+              1234,
+              "fixed",
+              30,
+              5.0,
+              "euler",
+              "normal",
+              1.0
+            ]
+          },
+          {
+            "id": 20,
+            "type": "VAEDecodeHunyuan3D",
+            "pos": [
+              2160,
+              50
+            ],
+            "size": [
+              440,
+              110
+            ],
+            "flags": {},
+            "order": 19,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "samples",
+                "name": "samples",
+                "type": "LATENT",
+                "link": 18
+              },
+              {
+                "localized_name": "vae",
+                "name": "vae",
+                "type": "VAE",
+                "link": 19
+              },
+              {
+                "localized_name": "num_chunks",
+                "name": "num_chunks",
+                "type": "INT",
+                "widget": {
+                  "name": "num_chunks"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "octree_resolution",
+                "name": "octree_resolution",
+                "type": "INT",
+                "widget": {
+                  "name": "octree_resolution"
+                },
+                "link": 20
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "VOXEL",
+                "name": "VOXEL",
+                "type": "VOXEL",
+                "links": [
+                  21
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecodeHunyuan3D",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Shape latent → voxels",
+            "widgets_values": [
+              8000,
+              256
+            ]
+          },
+          {
+            "id": 21,
+            "type": "VoxelToMesh",
+            "pos": [
+              2160,
+              210
+            ],
+            "size": [
+              440,
+              90
+            ],
+            "flags": {},
+            "order": 20,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "voxel",
+                "name": "voxel",
+                "type": "VOXEL",
+                "link": 21
+              },
+              {
+                "localized_name": "algorithm",
+                "name": "algorithm",
+                "type": "COMBO",
+                "widget": {
+                  "name": "algorithm"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "threshold",
+                "name": "threshold",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "threshold"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MESH",
+                "name": "MESH",
+                "type": "MESH",
+                "links": [
+                  22
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VoxelToMesh",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Voxels → mesh (surface net 0.6)",
+            "widgets_values": [
+              "surface net",
+              0.6
+            ]
+          },
+          {
+            "id": 22,
+            "type": "DecimateMesh",
+            "pos": [
+              2160,
+              350
+            ],
+            "size": [
+              440,
+              100
+            ],
+            "flags": {},
+            "order": 21,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "link": 22
+              },
+              {
+                "localized_name": "target_face_count",
+                "name": "target_face_count",
+                "type": "INT",
+                "widget": {
+                  "name": "target_face_count"
+                },
+                "link": 23
+              },
+              {
+                "localized_name": "placement_mode",
+                "name": "placement_mode",
+                "type": "COMFY_DYNAMICCOMBO_V3",
+                "widget": {
+                  "name": "placement_mode"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "links": [
+                  24
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "DecimateMesh",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Simplify to the face count (0 = keep all)",
+            "widgets_values": [
+              0,
+              "midpoint"
+            ]
+          },
+          {
+            "id": 23,
+            "type": "GetMeshInfo",
+            "pos": [
+              2160,
+              500
+            ],
+            "size": [
+              440,
+              80
+            ],
+            "flags": {},
+            "order": 22,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "link": 24
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "links": [
+                  25,
+                  27,
+                  40
+                ]
+              },
+              {
+                "localized_name": "info",
+                "name": "info",
+                "type": "STRING",
+                "links": [
+                  43
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetMeshInfo",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Face / vertex count"
+          },
+          {
+            "id": 24,
+            "type": "CreateCameraInfo",
+            "pos": [
+              2700,
+              50
+            ],
+            "size": [
+              440,
+              330
+            ],
+            "flags": {},
+            "order": 23,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "shape": 7,
+                "link": 25
+              },
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMFY_DYNAMICCOMBO_V3",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "yaw",
+                "name": "mode.yaw",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "mode.yaw"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "pitch",
+                "name": "mode.pitch",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "mode.pitch"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "distance",
+                "name": "mode.distance",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "mode.distance"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "target_x",
+                "name": "target_x",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "target_x"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "target_y",
+                "name": "target_y",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "target_y"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "target_z",
+                "name": "target_z",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "target_z"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "roll",
+                "name": "roll",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "roll"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "fov",
+                "name": "fov",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "fov"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "zoom",
+                "name": "zoom",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "zoom"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "camera_type",
+                "name": "camera_type",
+                "type": "COMBO",
+                "widget": {
+                  "name": "camera_type"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "camera_info",
+                "name": "camera_info",
+                "type": "LOAD3D_CAMERA",
+                "links": [
+                  26
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CreateCameraInfo",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Camera framed on the mesh",
+            "widgets_values": [
+              "orbit",
+              0.0,
+              15.0,
+              1.6,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              35.0,
+              1.0,
+              "perspective"
+            ]
+          },
+          {
+            "id": 25,
+            "type": "CreateCameraOrbit",
+            "pos": [
+              2700,
+              430
+            ],
+            "size": [
+              440,
+              160
+            ],
+            "flags": {},
+            "order": 24,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "camera_info",
+                "name": "camera_info",
+                "type": "LOAD3D_CAMERA",
+                "link": 26
+              },
+              {
+                "localized_name": "count",
+                "name": "count",
+                "type": "INT",
+                "widget": {
+                  "name": "count"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "yaw",
+                "name": "yaw",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "yaw"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "pitch",
+                "name": "pitch",
+                "type": "FLOAT",
+                "widget": {
+                  "name": "pitch"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "poles",
+                "name": "poles",
+                "type": "COMBO",
+                "widget": {
+                  "name": "poles"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "camera_info",
+                "name": "camera_info",
+                "type": "LOAD3D_CAMERA",
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CreateCameraOrbit",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "4 cameras around it",
+            "widgets_values": [
+              4,
+              360.0,
+              0.0,
+              "none"
+            ]
+          },
+          {
+            "id": 26,
+            "type": "RenderMesh",
+            "pos": [
+              2700,
+              640
+            ],
+            "size": [
+              440,
+              160
+            ],
+            "flags": {},
+            "order": 25,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mesh",
+                "name": "mesh",
+                "type": "MESH",
+                "link": 27
+              },
+              {
+                "localized_name": "model_3d_info",
+                "name": "model_3d_info",
+                "type": "LOAD3D_MODEL_INFO",
+                "shape": 7,
+                "link": null
+              },
+              {
+                "localized_name": "camera_info",
+                "name": "camera_info",
+                "type": "LOAD3D_CAMERA",
+                "shape": 7,
+                "link": 28
+              },
+              {
+                "localized_name": "texture",
+                "name": "texture",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": null
+              },
+              {
+                "localized_name": "mode",
+                "name": "mode",
+                "type": "COMBO",
+                "widget": {
+                  "name": "mode"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "links": [
+                  29
+                ]
+              },
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "RenderMesh",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "Clay render, 4 views",
+            "widgets_values": [
+              "solid",
+              768,
+              768,
+              "#D9D9D9"
+            ]
+          },
+          {
+            "id": 27,
+            "type": "ImageGrid",
+            "pos": [
+              2700,
+              850
+            ],
+            "size": [
+              440,
+              150
+            ],
+            "flags": {},
+            "order": 26,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "link": 29
+              },
+              {
+                "localized_name": "columns",
+                "name": "columns",
+                "type": "INT",
+                "widget": {
+                  "name": "columns"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cell_width",
+                "name": "cell_width",
+                "type": "INT",
+                "widget": {
+                  "name": "cell_width"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "cell_height",
+                "name": "cell_height",
+                "type": "INT",
+                "widget": {
+                  "name": "cell_height"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "padding",
+                "name": "padding",
+                "type": "INT",
+                "widget": {
+                  "name": "padding"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "images",
+                "name": "images",
+                "type": "IMAGE",
+                "links": [
+                  41
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageGrid",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "title": "4 views side by side",
+            "widgets_values": [
+              4,
+              768,
+              768,
+              0
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "title": "1 · Settings (shown on the node outside)",
+            "bounding": [
+              -20,
+              -30,
+              480,
+              1370
+            ],
+            "color": "#8A8",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 2,
+            "title": "2 · Models",
+            "bounding": [
+              520,
+              -30,
+              480,
+              490
+            ],
+            "color": "#3f789e",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 3,
+            "title": "3 · The picture the model sees",
+            "bounding": [
+              1060,
+              -30,
+              480,
+              860
+            ],
+            "color": "#a1309b",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 4,
+            "title": "4 · Sampling",
+            "bounding": [
+              1600,
+              -30,
+              480,
+              530
+            ],
+            "color": "#b06634",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 5,
+            "title": "5 · Mesh",
+            "bounding": [
+              2140,
+              -30,
+              480,
+              650
+            ],
+            "color": "#2a7f7f",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 6,
+            "title": "6 · Preview (4 views)",
+            "bounding": [
+              2680,
+              -30,
+              480,
+              1070
+            ],
+            "color": "#b58b2a",
+            "font_size": 24,
+            "flags": {}
+          }
+        ],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 2,
+            "origin_slot": 1,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 2,
+            "origin_id": 3,
+            "origin_slot": 1,
+            "target_id": 8,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 3,
+            "origin_id": 4,
+            "origin_slot": 1,
+            "target_id": 9,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": 10,
+            "origin_slot": 0,
+            "target_id": 12,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 5,
+            "origin_id": 11,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 0,
+            "type": "BACKGROUND_REMOVAL"
+          },
+          {
+            "id": 6,
+            "origin_id": 13,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 7,
+            "origin_id": 14,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 8,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 2,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 9,
+            "origin_id": 10,
+            "origin_slot": 1,
+            "target_id": 16,
+            "target_slot": 0,
+            "type": "CLIP_VISION"
+          },
+          {
+            "id": 10,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": 16,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 11,
+            "origin_id": 16,
+            "origin_slot": 0,
+            "target_id": 17,
+            "target_slot": 0,
+            "type": "CLIP_VISION_OUTPUT"
+          },
+          {
+            "id": 12,
+            "origin_id": 12,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 13,
+            "origin_id": 17,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 14,
+            "origin_id": 17,
+            "origin_slot": 1,
+            "target_id": 19,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 15,
+            "origin_id": 18,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 16,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 17,
+            "origin_id": 7,
+            "origin_slot": 1,
+            "target_id": 19,
+            "target_slot": 5,
+            "type": "INT"
+          },
+          {
+            "id": 18,
+            "origin_id": 19,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 19,
+            "origin_id": 10,
+            "origin_slot": 2,
+            "target_id": 20,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 20,
+            "origin_id": 8,
+            "origin_slot": 1,
+            "target_id": 20,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 21,
+            "origin_id": 20,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "VOXEL"
+          },
+          {
+            "id": 22,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "MESH"
+          },
+          {
+            "id": 23,
+            "origin_id": 9,
+            "origin_slot": 1,
+            "target_id": 22,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 24,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "MESH"
+          },
+          {
+            "id": 25,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "MESH"
+          },
+          {
+            "id": 26,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 25,
+            "target_slot": 0,
+            "type": "LOAD3D_CAMERA"
+          },
+          {
+            "id": 27,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 0,
+            "type": "MESH"
+          },
+          {
+            "id": 28,
+            "origin_id": 25,
+            "origin_slot": 0,
+            "target_id": 26,
+            "target_slot": 2,
+            "type": "LOAD3D_CAMERA"
+          },
+          {
+            "id": 29,
+            "origin_id": 26,
+            "origin_slot": 0,
+            "target_id": 27,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 30,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 13,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 31,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 14,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 32,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 15,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 33,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 34,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 35,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 36,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 37,
+            "origin_id": -10,
+            "origin_slot": 5,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 38,
+            "origin_id": -10,
+            "origin_slot": 6,
+            "target_id": 10,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 39,
+            "origin_id": -10,
+            "origin_slot": 7,
+            "target_id": 11,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 40,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "MESH"
+          },
+          {
+            "id": 41,
+            "origin_id": 27,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "IMAGE"
+          },
+          {
+            "id": 42,
+            "origin_id": 15,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "IMAGE"
+          },
+          {
+            "id": 43,
+            "origin_id": 23,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "STRING"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        1450,
+        120
+      ]
+    },
+    "linearData": {
+      "inputs": [
+        [
+          1,
+          "image"
+        ],
+        [
+          100,
+          "quality"
+        ],
+        [
+          100,
+          "mesh_detail"
+        ],
+        [
+          100,
+          "faces"
+        ],
+        [
+          100,
+          "remove_background"
+        ],
+        [
+          100,
+          "seed"
+        ]
+      ],
+      "outputs": [
+        28,
+        29
+      ]
+    }
+  },
+  "version": 0.4
+}
