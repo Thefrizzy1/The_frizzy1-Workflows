@@ -8,40 +8,6 @@ outputs are in the videos.
 - **Desktop:** RTX 3060 **12 GB** · Ryzen 5 5600X · 32 GB RAM
 - **Server (round 4 only):** RTX PRO 4000 Blackwell **24 GB** · 64 GB RAM
 
-## Round 7 (2026-12-05): pi-H3 1.5 DWD v1.0.0 against pi-H3 v1.1.0 (1.0) on the RTX 3060, models on a hard disk
-Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention --cache-classic`, **the
-model files on a SATA hard disk** (rounds 5 and 6: NVMe SSD). Every job is the saved workflow file loaded in the ComfyUI
-frontend and exported from there, with only the settings in the row changed; the same prompt for 1.0 and 1.5, 5 s clips,
-24 fps with sound. For every setting: an untimed job that loads the models and encodes the prompt, then seed 42 (first
-run with that adapter), then seed 43 straight after (warm); 1.0 first, then 1.5. The seed 42 times depend on what ran
-before (1.0 came right after the 15 GB text encoder, 1.5 right after the 1.0 runs), so compare the warm rows. The two
-adapter versions have the same tensors, so a step costs the same; with RelayVSR, H3, RelayVSR and the text encoder don't
-fit in 32 GB of RAM together and the times depend on what is still in RAM (H3 steps of about 7 to 10 s in some 0.9 runs,
-13 to 37 s in others, from ComfyUI's log). Time = ComfyUI execution start to finish; VRAM = whole GPU, highest
-`nvidia-smi` reading per second; RAM = the ComfyUI process.
-
-| Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
-|---|---|---|---|---|---|
-| minimax/pi-h3-12gb v1.1.0 | 2 steps, 0.4, Upscale off, warm (seed 43, straight after the seed 42 run) | 864x480, 124 frames | 0:34 | 11618 MiB | 18.83 GB |
-| minimax/pi-h3-12gb v1.1.0 | 2 steps, 0.4, Upscale off, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 864x480, 124 frames | 2:06 | 11602 MiB | 20.77 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 2 steps, 0.4, Upscale off, warm (seed 43, straight after the seed 42 run) | 864x480, 124 frames | 0:35 | 11618 MiB | 18.36 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 2 steps, 0.4, Upscale off, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 864x480, 124 frames | 1:18 | 11585 MiB | 19.83 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, 0.4, Upscale off, warm (seed 43, straight after the seed 42 run) | 864x480, 124 frames | 1:09 | 11615 MiB | 24.03 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, 0.4, Upscale off, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 864x480, 124 frames | 2:39 | 11582 MiB | 24.64 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 0.4, Upscale off, warm (seed 43, straight after the seed 42 run) | 864x480, 124 frames | 1:04 | 11615 MiB | 22.77 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 0.4, Upscale off, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 864x480, 124 frames | 1:46 | 11597 MiB | 23.97 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), warm (seed 43, straight after the seed 42 run) | 1280x736, 124 frames | 2:29 | 11616 MiB | 19.71 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 1280x736, 124 frames | 3:34 | 11607 MiB | 22.04 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), warm (seed 43, straight after the seed 42 run) | 1280x736, 124 frames | 2:56 | 11627 MiB | 18.45 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 1280x736, 124 frames | 2:28 | 11653 MiB | 20.35 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, start frame, 0.9, RelayVSR 2x, warm (seed 43, straight after the seed 42 run) | 960x960, 124 frames | 1:33 | 11588 MiB | 19.41 GB |
-| minimax/pi-h3-12gb v1.1.0 | 4 steps, start frame, 0.9, RelayVSR 2x, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 960x960, 124 frames | 3:34 | 11592 MiB | 25.3 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, start frame, 0.9, RelayVSR 2x, warm (seed 43, straight after the seed 42 run) | 960x960, 124 frames | 2:45 | 11600 MiB | 18.84 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, start frame, 0.9, RelayVSR 2x, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 960x960, 124 frames | 2:26 | 11596 MiB | 20.24 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), warm (seed 43, straight after the seed 42 run) | 2560x1440, 124 frames | 5:10 | 11623 MiB | 20.89 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 2560x1440, 124 frames | 7:30 | 11629 MiB | 25.25 GB |
-| minimax/pi-h3-1.5-dwd-12gb v1.0.0 | 2 steps, 0.4, Upscale off, pi-H3 v1.1.0's short default prompt, seed 42, first run with this adapter (includes loading it and reading parts of H3 from the hard disk) | 864x480, 124 frames | 2:28 | 11589 MiB | 23.26 GB |
-
 ## Round 6 (2026-12-04/05): MiniMax H3 Ultimate v2.6.0 and pi-H3 v1.1.0 on the RTX 3060, ComfyUI 0.47.0
 Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention`, models on the NVMe.
 Every job is the saved workflow file loaded in the ComfyUI frontend and exported from there, with only the input files

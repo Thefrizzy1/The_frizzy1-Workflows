@@ -20,8 +20,6 @@ from lib import Graph
 from onenode import wrap
 
 VER = "1.0.0"
-MEAS = json.load(open(os.path.join(HERE, "measured_v1.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "measured_v1.json")) else {}
-M = lambda k, d="(not run yet)": MEAS.get(k, d)
 C = "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/"
 FILES = {
     "unet": ("minimax_h3_fl2va_pruned_int8_convrot.safetensors", C + "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors", "diffusion_models"),
@@ -145,19 +143,9 @@ HOWTO = f"""## How to use · v{VER}
 9. **Model files**: H3 FL2VA model, pi-H3 1.5 adapter, text encoder, video and audio VAE, RelayVSR 2x model + decoder. Point them at your own folders if ComfyUI shows them red. The pi-H3 1.0 adapters do not belong here (other schedule): use my pi-H3 workflow for those.
 10. **Run**. The video lands in `output/pi-H3-1.5/`.
 
-**My RTX 3060 times** (12 GB, 32 GB RAM, ComfyUI 0.47.0 with --use-ck-attention, 5 s, the same prompt for 1.5 and 1.0, models on a SATA hard disk). Warm = the run straight after a first run with the same settings, so the models, the adapter and the prompt are already loaded.
+**Speed:** no published times yet: my first test had the models on a slow hard disk. The 1.5 adapters are the same size as 1.0 (2.2 GB, the same tensors) and run the same number of steps. Every test output (864x480 to 2560x1440, 2 and 4 steps, start frame) had 124 frames at 24 fps with sound.
 
-| Settings | You get | pi-H3 1.5, warm | pi-H3 1.0, warm |
-|---|---|---|---|
-| 2 steps, 0.4 | 864x480 | {M('p15_2_04_warm')} | {M('p10_2_04_warm')} |
-| 4 steps, 0.4 | 864x480 | {M('p15_4_04_warm')} | {M('p10_4_04_warm')} |
-| 4 steps, 0.9, RelayVSR 2x | 1280x736 | {M('p15_4_09_vsr_warm')} | {M('p10_4_09_vsr_warm')} |
-| 4 steps, start frame, 0.9, RelayVSR 2x | 960x960 | {M('p15_4_start09_vsr_warm')} | {M('p10_4_start09_vsr_warm')} |
-| 4 steps, 3.5, RelayVSR 2x | 2560x1440 | {M('p15_4_35_vsr_warm')} | |
-
-The 1.5 and 1.0 adapter files have the same tensors (names, shapes, types), so a step costs the same: the rows without RelayVSR show it. With RelayVSR, H3 (20 GB), RelayVSR (4.9 GB) and the text encoder (15 GB) don't fit in 32 GB of RAM together, so on a hard disk those times depend on what is still in RAM, not on 1.5 or 1.0 (the README has every run). From an NVMe SSD pi-H3 v1.1.0 did 2 steps at 864x480 in 57.7 s and 4 steps at 1280x736 with RelayVSR in 68.9 s (5 Dec, one run each, not warm back to back).
-
-**Tips:** ComfyUI checks every loader before it runs, also the RelayVSR ones with the switch off: download the two RelayVSR files or point those loaders at any file you have in that folder. Load only one adapter: with both the 2- and the 4-step loaders in one graph ComfyUI loads both and a 2-step run takes twice as long. Out of memory or very slow: close other apps and keep 32 GB of RAM.
+**Tips:** ComfyUI checks every loader before it runs, also the RelayVSR ones with the switch off: download the two RelayVSR files or point those loaders at any file you have in that folder. Load only one adapter: with both the 2- and the 4-step loaders in one graph ComfyUI loads both and a 2-step run takes twice as long. Out of memory or very slow: close other apps, keep 32 GB of RAM and keep the model files on an SSD.
 
 **All modes, references, Full HD and no custom nodes:** my MiniMax H3 Ultimate workflow: https://github.com/Thefrizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/h3-ultimate-12gb
 """

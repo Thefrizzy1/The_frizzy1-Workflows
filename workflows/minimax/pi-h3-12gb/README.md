@@ -141,8 +141,7 @@ Primitive nodes.
 
 ## Known limits
 - One prompt and seed per setting was run; quality was judged from frames, not scored.
-- pi-H3 **1.5** (new adapters, 2 Dec 2026) is in its own workflow, [pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb), with
-  my 1.0 against 1.5 runs.
+- pi-H3 **1.5** (new adapters, 2 Dec 2026) is in its own workflow, [pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb).
 - The pi-H3 adapters are trained on the FL2VA model: no references (R2V). For references use MiniMax H3 Ultimate.
 
 ## Source

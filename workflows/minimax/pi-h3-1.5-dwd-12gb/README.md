@@ -23,26 +23,8 @@ the video drifts much less from the start frame, it flickers less, and overall q
 sensitive to the prompt**: detailed prompts in MiniMax's own format work best, short prompts can come out worse than
 with 1.0.
 
-What I measured on my RTX 3060 (5 Dec 2026), the same prompt through both. **Warm** = the run straight after a first run
-with the same settings, so the models, the adapter and the prompt are already loaded (every run and the method:
-[Measured on the RTX 3060](#measured-on-the-rtx-3060)):
-
-| Settings | Output | pi-H3 1.0, warm | pi-H3 1.5, warm |
-|---|---|---|---|
-| 2 steps, 0.4, Upscale off | 864x480 | 34.5 s | 35.0 s |
-| 4 steps, 0.4, Upscale off | 864x480 | 69.2 s | 64.4 s |
-| 4 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736 | 148.9 s | 176.5 s |
-| 4 steps, start frame, 0.9, RelayVSR 2x | 960x960 | 93.2 s | 165.4 s |
-
-- **Same speed per step.** The 1.0 and 1.5 adapter files hold the same 544 tensors with the same names, shapes and
-  types, so a step costs the same. The warm runs without RelayVSR show it: 2 steps 34.5 s (1.0) and 35.0 s (1.5),
-  4 steps 69.2 s and 64.4 s (ComfyUI's log: about 14 to 19 s per H3 step with both).
-- **With RelayVSR these times say more about my RAM than about the adapter.** H3 (20 GB), RelayVSR (4.9 GB) and the
-  text encoder (15 GB) don't fit in 32 GB of RAM together, and from a hard disk getting them back is slow. ComfyUI's log
-  shows the H3 sampling steps of the 0.9 runs at about 7 to 10 s per step in some runs and 13 to 37 s in others (1.0:
-  7 to 22 s, 1.5: 8 to 37 s). Here 1.5 was slower in both warm RelayVSR pairs and faster in both seed 42 pairs.
-- From an NVMe SSD, with H3 already in RAM, pi-H3 v1.1.0 did 2 steps at 864x480 in 57.7 s and 4 steps at 1280x736 with
-  RelayVSR in 68.9 s ([its README](../pi-h3-12gb), 5 Dec; one run each, not warm back to back like the table above).
+**Speed:** no published times yet: my first test had the models on a slow hard disk. The 1.5 adapters are the same
+size as 1.0 (2.2 GB, the same tensors) and run the same number of steps.
 
 How they look is for you to judge: the clips are not scored here.
 
@@ -107,38 +89,22 @@ the 1.5 adapters here.
 **Only one adapter loader**, as in pi-H3: ComfyUI-piFlow's own workflow loads both the 2- and the 4-step adapter; on the
 3060 that doubled a 2-step run with the 1.0 adapters. Pick the 4-step file in **pi-H3 1.5 adapter** for 4 steps.
 
-## Measured on the RTX 3060
+## Tested on the RTX 3060
 
-RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 with `--use-ck-attention` and `--cache-classic`, **the model
-files on a SATA hard disk** (D:; pi-H3 v1.1.0's own numbers were from an NVMe SSD). 1.0 = pi-H3 v1.1.0, 1.5 = this
-workflow, the same prompt, 5 s clips, one job at a time. Every job is the saved workflow file loaded in the ComfyUI
-frontend and exported from there, with only the settings in the row changed (4 steps at 0.4: the 2-step export with
-Steps and the adapter file changed).
+RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0, `--use-ck-attention`, 5 Dec 2026. Every job was the saved
+workflow file loaded in the ComfyUI frontend and exported from there, with only the settings in the row changed. Text to
+video used this workflow's default prompt (MiniMax's format); the start-frame job a square picture of an old fisherman
+mending a red net on a pier, with a prompt in MiniMax's start-frame format. No times here (see
+[pi-H3 1.5 or pi-H3 1.0?](#pi-h3-15-or-pi-h3-10)).
 
-For every row: an untimed job that loads the models and turns the prompt into conditioning, then the timed **seed 42**
-run, then **seed 43** straight after (**warm**). 1.0 ran first, then 1.5. The seed 42 column depends on what ran before
-it: for 1.0 the text encoder (15 GB) had just been loaded, so H3 came back from the hard disk; 1.5 came straight after
-the 1.0 runs with the same prompt, its untimed job was already cached (under 1 s), and its seed 42 run found more of H3
-still in RAM. **Compare the warm column.** At 3.5 MP only 1.5 ran, after its own untimed job (like the 1.0 rows).
-
-Time = ComfyUI execution start to finish; VRAM = whole GPU, highest `nvidia-smi` reading per second; RAM = the ComfyUI
-process, the higher of the two runs. Text to video used this workflow's default prompt (MiniMax's format) in both; the
-start-frame runs a square picture of an old fisherman mending a red net on a pier, with a prompt in MiniMax's
-start-frame format. The last row is one run from an earlier round with pi-H3 v1.1.0's short default prompt, for its
-frames.
-
-| pi-H3 | Run | Output | Seed 42, first run (with loading) | Seed 43, warm | Peak VRAM | Peak RAM |
-|---|---|---|---|---|---|---|
-| 1.0 | 2 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound | 126.0 s | 34.5 s | 11,618 MiB | 20.77 GB |
-| 1.5 | 2 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound | 78.0 s | 35.0 s | 11,618 MiB | 19.83 GB |
-| 1.0 | 4 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound | 158.8 s | 69.2 s | 11,615 MiB | 24.64 GB |
-| 1.5 | 4 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound | 105.5 s | 64.4 s | 11,615 MiB | 23.97 GB |
-| 1.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736, 124 frames, 24 fps, sound | 214.0 s | 148.9 s | 11,616 MiB | 22.04 GB |
-| 1.5 | 4 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736, 124 frames, 24 fps, sound | 147.7 s | 176.5 s | 11,653 MiB | 20.35 GB |
-| 1.0 | 4 steps, start frame, 0.9, RelayVSR 2x | 960x960, 124 frames, 24 fps, sound | 213.5 s | 93.2 s | 11,592 MiB | 25.3 GB |
-| 1.5 | 4 steps, start frame, 0.9, RelayVSR 2x | 960x960, 124 frames, 24 fps, sound | 145.8 s | 165.4 s | 11,600 MiB | 20.24 GB |
-| 1.5 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft) | 2560x1440, 124 frames, 24 fps, sound | 450.4 s | 310.4 s | 11,629 MiB | 25.25 GB |
-| 1.5 | 2 steps, 0.4, Upscale off, pi-H3 v1.1.0's short default prompt | 864x480, 124 frames, 24 fps, sound | 148.0 s | not run | 11,589 MiB | 23.26 GB |
+| Run | Output |
+|---|---|
+| 2 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound |
+| 4 steps, 0.4, Upscale off | 864x480, 124 frames, 24 fps, sound |
+| 4 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736, 124 frames, 24 fps, sound |
+| 4 steps, start frame, 0.9, RelayVSR 2x | 960x960, 124 frames, 24 fps, sound |
+| 4 steps, 3.5, RelayVSR 2x (1280x736 draft) | 2560x1440, 124 frames, 24 fps, sound |
+| 2 steps, 0.4, Upscale off, pi-H3 v1.1.0's short default prompt | 864x480, 124 frames, 24 fps, sound |
 
 ## Required models
 See [downloads.md](downloads.md): every file name was read from the workflow `.json`.
@@ -168,7 +134,7 @@ ComfyMathExpression, RelayVSRConditioning, KSampler, VSRDecode and the Primitive
   re-pick the file once. Didn't download RelayVSR? Point its two loaders at any file in that folder.
 - **The video looks worse than with pi-H3:** write a longer prompt in MiniMax's format (Lakonik's note on 1.5), or use
   [pi-H3](../pi-h3-12gb) with the 1.0 adapters for short prompts.
-- **Very slow:** close other apps and keep 32 GB of RAM.
+- **Very slow:** close other apps, keep 32 GB of RAM and keep the model files on an SSD.
 
 ## Known limits
 - One prompt and seed per setting was run; quality was judged from frames, not scored.
@@ -176,7 +142,6 @@ ComfyMathExpression, RelayVSRConditioning, KSampler, VSRDecode and the Primitive
 
 ## Source
 `source/make_v1.py` builds the workflow (one node, from a flat graph), from pi-H3 v1.1.0's `make_v1_1.py`.
-`source/measured_v1.json` has the runs above.
 
 ## Credits & license
 - pi-H3 by Hansheng Chen, Shengqu Cai, Jiaming Song, Gordon Wetzstein, Xinchen Yan and Leonidas Guibas
