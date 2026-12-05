@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.5.0
+# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.6.0
 
 <a href="https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/KJNksY9Ur3w/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -9,28 +9,28 @@
 | | |
 |---|---|
 | **Model family** | MiniMax H3 |
-| **Tasks** | T2V · I2V · Last frame · First+last · R2V · Multiframe · ControlNet pose · Extend a clip (all with audio) · optional Full HD (1088p) |
-| **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.44+** · ~45 GB disk for T2V/I2V, ~72 GB for every mode (incl. Full HD) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.37.4 (Sage attention); v2.3.0 on ComfyUI 0.39.2 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention, v2.3.0 ([numbers](../../../docs/BENCHMARKS.md)) · v2.4.0 (Full HD off and on) run on ComfyUI 0.45.3 / 24 GB · **v2.5.0 on the RTX 3060 with ComfyUI 0.47.0** (T2V, R2V, start frame, Full HD) |
+| **Tasks** | T2V · I2V · Last frame · First+last · R2V (pictures + a sound reference) · Multiframe · ControlNet pose · Extend a clip (all with audio) · Upscale: RelayVSR 2x or Full HD (1088p) · Frame interpolation 2x (RIFE, beta) |
+| **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.47+** · ~50 GB disk for T2V/I2V, ~77 GB for every mode |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.47.0 (`--use-ck-attention`): **v2.6.0 T2V, 5 Dec 2026** (the other modes were still running when this was pushed). Earlier versions on ComfyUI 0.37.4 to 0.45.3 and an RTX PRO 4000 24 GB ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [MiniMax H3 Ultimate workflow explained](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) |
-| **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License |
+| **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License · RelayVSR: Apache-2.0 |
 
 ## Quick start
-1. Update ComfyUI to **0.44 or newer** (the Full HD nodes are the ones from H3 Relight; v2.3.0 was tested on 0.39.2, v2.4.0 checked on 0.45.3; no custom nodes needed).
-2. Download the files in [downloads.md](downloads.md) into the folders it shows. Every mode + Full HD = all 12 files (~72 GB).
-   Only text/image to video (incl. last frame, first + last, extend)? Then you need 7 files, ~45 GB: the FL2VA model, the
-   FL2V turbo LoRA, the text encoder, both VAEs, the H3 latent upscaler and the Regenerate-2K LoRA (the last two only
-   run with Full HD on, but ComfyUI checks their loaders in every mode).
-3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.5.0.json`. It opens ready for **T2V**: write your prompt, **Run**.
-4. Other modes: pick the **Mode** on the node, un-bypass (select + **Ctrl+B**) only the inputs that mode uses (table
-   below) and load your files. **Keep every input you are not using bypassed** (purple).
-
-Keep **Megapixels at 0.4 or 0.9** on 12 GB. 1.5 MP spills out of VRAM and didn't finish in 30 minutes.
+1. Update ComfyUI to **0.47 or newer** (no custom nodes needed).
+2. Download the files in [downloads.md](downloads.md) into the folders it shows. Every mode = all 15 files (~77 GB).
+   Only text/image to video (incl. last frame, first + last, extend)? Then you need 10 files, ~50 GB: the FL2VA model,
+   the FL2V turbo LoRA, the text encoder, both VAEs, the two RelayVSR files, the RIFE model, the H3 latent upscaler and
+   the Regenerate-2K LoRA (ComfyUI checks every loader in every mode, see below).
+3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.6.0.json`. It opens ready for **T2V at 1280x736** (Megapixels 0.9 +
+   RelayVSR 2x): write your prompt, **Run**. 116.0 s on the 3060.
+4. Other modes: pick the **Mode** on the node, then read the **Inputs, modes and output** note right beside the inputs:
+   un-bypass (click + **Ctrl+B**) only the inputs that mode uses and load your files. **Keep every input you are not
+   using bypassed** (purple).
 
 **Downloaded only the T2V/I2V set?** ComfyUI checks every loader before it runs, also the ones your mode skips. Click the
 red Ref2VA / Ref2V LoRA / ControlNet / SDPose / RT-DETR loaders and pick any file you have in that folder: they are never
-loaded in the FL2VA modes, so it doesn't matter which. Same for the latent upscaler and Regenerate-2K LoRA loaders if you
-skip Full HD: they only load with Full HD on.
+loaded in the FL2VA modes, so it doesn't matter which. The latent upscaler, Regenerate-2K, RelayVSR and RIFE loaders only
+load when Upscale or Frame interpolation uses them.
 
 ## Preview
 
@@ -43,70 +43,93 @@ skip Full HD: they only load with Full HD on.
 
 <p align="center"><img src="samples/workflow.png" width="96%" alt="The workflow graph"></p>
 
-## Modes (one dropdown)
+## Inputs and modes (one dropdown)
 
-The inputs start **bypassed** (purple). Un-bypass only the ones your mode uses (select + Ctrl+B) and **keep everything you
-are not using bypassed**: ComfyUI checks the file of every active loader before it runs, also in modes that never read it.
-If the mode needs the First frame, Last frame or Video and it is still bypassed, the run stops at a "Needs ..." node
-instead of quietly making a T2V. References and guide frames are optional: bypassed ones are left out.
+The 9 inputs sit on the left of the node and start **bypassed** (purple), so T2V runs right after loading. The
+**Inputs, modes and output** note beside them explains each one. Un-bypass only the ones your mode uses (click +
+Ctrl+B) and **keep everything you are not using bypassed**: ComfyUI checks the file of every active input before it
+runs, also in modes that never read it. If the mode needs the First frame, Last frame or Video and it is still bypassed,
+the run stops at a "Needs ..." node instead of quietly making a T2V. References, the sound reference and guide frames are
+optional: bypassed ones are left out.
 
-| Mode | Uses |
+| Mode | You get | Switch on |
+|---|---|---|
+| T2V | a video from the prompt alone | nothing |
+| I2V (first frame) | the video starts on your picture, in the picture's shape | First frame |
+| Last frame | the video ends on your picture | Last frame |
+| First + last frame | it goes from one picture to the other | First frame + Last frame |
+| R2V (references) | your person, object or place in a new scene (`<Picture 1>`, `<Picture 2>` in the prompt) | Reference 1 (+ 2, + Reference sound as `<Audio 1>`) |
+| Multiframe | references plus pictures it passes through at the times you set | Guide frame 1-3 (+ references) |
+| ControlNet (pose) | the moves of the person in your video, in your prompt's look | Video (+ references) |
+| Extend (continue a clip) | your clip, continued: its last 22 frames (~0.9 s) **and their sound** start the new clip, so the join doesn't jump | Video |
+
+**Output:** the **Result** node plays the video and saves it as `ComfyUI/output/video/H3_ultimate_00001_.mp4`. Size =
+Megapixels (sides on a 32 px grid) in the Aspect ratio shape, or in the First frame's shape. 24 fps with sound (48 fps
+with Frame interpolation).
+
+**Extend:** set Aspect ratio to your clip's shape and trim the first ~0.9 s when you join the clips. **Long video:** load
+the result back in and run Extend again, one clip after another. Switch **Extend: keep the clip's sound** off for a
+silent clip.
+
+**Reference sound (new in v2.6.0):** H3's own core reference-audio input (`MiniMax H3 Reference to Video`, standalone
+reference audio). Load a voice or sound, write `<Audio 1>` in the prompt (e.g. `<Picture 1> says "..." in the voice of
+<Audio 1>`). It is a reference H3 takes after, not a soundtrack that gets copied. It counts in R2V, Multiframe and
+ControlNet (the Ref2VA modes). Its test run was still in the queue when this was pushed.
+
+## New in v2.6.0
+
+**Upscale** dropdown (was Full HD). **Megapixels is always the size you get.**
+
+| Upscale | What happens |
 |---|---|
-| T2V | prompt |
-| I2V (first frame) | First frame |
-| Last frame | Last frame |
-| First + last frame | First frame + Last frame |
-| R2V (references) | Reference 1 + 2 (write `<Picture 1>`, `<Picture 2>` in the prompt) |
-| Multiframe | References + 3 guide frames at the times you set |
-| ControlNet (pose) | Reference 1 + video (the pose is read from it) |
-| Extend (continue a clip) | Video: its last 22 frames (~0.9 s) **and their sound** start the new clip, so the join doesn't jump; after that H3 makes the picture and sound for your prompt. Switch **Extend: keep the clip's sound** off for a silent clip. The result begins with those frames, so trim ~0.9 s when you join the clips. **Long video:** load the result back in and run Extend again, one clip after another. |
+| **RelayVSR 2x** (default) | H3 makes the video at half the width and height, RelayVSR 2x (LightX2V int8, 1 step) doubles it. The half size is rounded up to H3's 32 px grid and the doubled video is centre-cropped back to your size (at most 32 px). The sound is H3's. 0.9 = 1280x736 from a 640x384 draft, 2.0 = 1920x1088 from 960x544, 3.5 = 2560x1440 from 1280x736. |
+| Off | H3 makes the video at your Megapixels. Stay at 0.9 or below on 12 GB: 1.5 MP spilled out of VRAM and took over 30 min. |
+| Full HD 1088p (gentle H3 refine) | H3 latent upscaler to short side 1088, then 3 Regenerate-2K steps on H3 FL2VA from sigma 0.55 (the H3 Relight recipe, unchanged from v2.4.0). |
+
+- **Frame interpolation 2x, RIFE (beta)**: core `Load Frame Interpolation Model` + `Run Frame Interpolation Model` with
+  Comfy-Org's `rife_v4.25.safetensors` (22.7 MB). One new frame between every two: 24 fps in, 48 fps out, same sound.
+  Works after every mode and Upscale option. Off by default.
+- **Sparse attention, Sol**: core `Model Sparse Attention` (sol-attn, tau 1.3, from 20 % of the steps, the settings of
+  the Viggle-Animate H3 example) on the H3 model. Training-free, so it can lose some detail. Off by default.
+- **A first frame keeps its own shape.** The size comes from the picture at your Megapixels and the picture is
+  centre-cropped to the size H3 makes. Up to v2.5.0 a first frame was stretched to the Aspect ratio size (the label said
+  otherwise).
+- **Reference sound** input for the Ref2VA modes (above).
+- **Inputs, modes and output** note beside the inputs; the How to use and Downloads notes moved one column left.
+
+## Measured on the RTX 3060 (v2.6.0, ComfyUI 0.47.0)
+
+RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, `--use-ck-attention`, models on an NVMe SSD and mostly in RAM from the job
+before, 5 s clips (124 frames), Turbo on, one run each, 5 Dec 2026. Time = ComfyUI execution start to finish; VRAM = whole
+GPU, highest `nvidia-smi` reading per second; RAM = the ComfyUI process. Every run went through ComfyUI's own frontend
+export (the saved workflow loaded in the browser, `graphToPrompt`), with only file names and the settings in the table
+changed.
+
+| Run | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|
+| T2V, Megapixels 0.9, RelayVSR 2x (default, 640x384 draft) | 1280x736, 124 frames, 24 fps, sound | 116.0 s | 11,669 MiB | 18.05 GB |
+| the same + Frame interpolation 2x (H3 cached, RIFE only) | 1280x736, 247 frames, 48 fps, sound | +11.8 s | 10,778 MiB | 18.47 GB |
+| T2V, Megapixels 0.4, Upscale Off | 864x480, 124 frames, 24 fps, sound | 170.3 s | 11,631 MiB | n/a |
+| T2V, Megapixels 0.9, Upscale Off, Sparse attention on | 1280x736, 124 frames, 24 fps, sound | 338.1 s | 11,613 MiB | 12.38 GB |
+| T2V, Megapixels 0.9, Upscale Off | 1280x736, 124 frames, 24 fps, sound | 418.6 s | 11,643 MiB | 13.13 GB |
+
+- **+11.8 s:** the H3 part came from ComfyUI's cache, so this is what Frame interpolation adds. The 48 fps clip has 247 frames (one 48th of a second shorter than 24 fps), with the same sound.
+- **0.4, Upscale Off:** the first run after starting ComfyUI, so it includes reading the models from the SSD. Peak RAM n/a: the RAM reading was not working yet in that run.
+- The fl2v turbo LoRA logs "ERROR lora ... adaln_proj ..." lines in every FL2VA run (see Troubleshooting); every time here includes them.
+- **Still running when this was pushed (5 Dec):** T2V, Megapixels 3.5, RelayVSR 2x (1280x736 draft); T2V, Megapixels 0.4, Upscale Full HD; I2V, square picture as first frame, 0.9, RelayVSR 2x; Last frame, 0.9, RelayVSR 2x; First + last frame, 0.9, RelayVSR 2x; R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x; R2V, 2 reference pictures, 0.9, RelayVSR 2x; Multiframe, 3 guide frames, 0.9, RelayVSR 2x; ControlNet pose, 0.9, RelayVSR 2x; Extend a 5 s clip, 0.9, RelayVSR 2x. Their rows follow in the next update. Full HD on v2.5.0 (same recipe): 718.5 s for 1952x1088 from 0.4 MP.
+
+## Full HD
+The same recipe and settings as my [H3 Relight](../h3-relight-12gb) workflow: H3 latent upscaler to short side 1088
+(1952x1088 from the 864x480 draft, 1888x1088 from 1280x736), then 3 Regenerate-2K steps on H3 FL2VA from sigma 0.55
+(sigmas 0.55, 0.4, 0.2, 0.0), CFG 1, euler, Comfy Kitchen attention on the refine model. The draft's sound is kept.
+Works after every mode (the refine always uses the FL2VA model plus the Regenerate-2K LoRA). **Full HD: gentle refine
+sigmas** on the node: a lower start keeps more of the draft. Your LoRAs and the ControlNet are not applied to the refine.
+Full HD makes H3 work at your Megapixels (RelayVSR is off then).
 
 ## Extend with the clip's sound (v2.3.0)
 Core `Add Guide for MiniMax H3` takes audio as well as frames. With **Extend: keep the clip's sound** on, the clip's last 0.9 s of sound go in with its last 22 frames. My test: a clip with music under its last seconds, extended with the switch on and off (same seed + prompt). The first 0.9 s of the new clip followed the music's loudness almost exactly with the switch on (envelope match 0.961), and not at all with it off (-0.016). After the join H3 makes new sound for your prompt in both cases: it did not keep the song going.
 
-**Why not a "context loop"?** The long-video loop workflows going around use custom node packs (e.g. ComfyUI-MiniMaxH3-Context-Loop). Core ComfyUI has no loop node yet, so here a long video = Extend, again and again.
-
-## v2.5.0 on the RTX 3060 (ComfyUI 0.47.0)
-v2.5.0 loads the newer LightX2V turbo LoRAs (lightx2v/Minimax-h3-Turbo): **fl2v turbo 8-step v1.2** (its card: closer to the
-29-step base than v1.1) for T2V / I2V / first-last / extend, and **ref2v turbo 4-step v1.0** for R2V / multiframe / ControlNet.
-Same step counts as before. RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, `--use-ck-attention`, models already in RAM from
-earlier jobs, one run each. VRAM: whole GPU, highest `nvidia-smi` reading per second while the job ran; RAM: the ComfyUI process.
-
-| Run (0.4 MP, 5 s, Turbo on) | Output | Time | Peak VRAM | Peak RAM |
-|---|---|---|---|---|
-| T2V, fl2v turbo v1.0 (v2.4.0's LoRA, same prompt and seed) | 864x480, 124 frames | 161.3 s | | |
-| T2V, fl2v turbo v1.2 (v2.4.0 graph with the new LoRA) | 864x480, 124 frames | 158.6 s | 11,843 MiB | 18.4 GB |
-| T2V, v2.5.0 | 864x480, 124 frames | 152.0 s | 11,612 MiB | 17.9 GB |
-| R2V, two references, v2.5.0 (ref2v turbo v1.0, 4 steps) | 864x480, 124 frames | 108.7 s (includes loading the Ref2VA model) | 11,626 MiB | 15.6 GB |
-| Start frame (I2V), v2.5.0 | 864x480, 124 frames | 169.8 s | 11,587 MiB | 15.5 GB |
-| T2V + **Full HD** (gentle H3 refine), v2.5.0 | 1952x1088, 124 frames | 718.5 s (12 min) | 11,648 MiB | 18.7 GB |
-
-- The R2V and start-frame rows were redone on 2 Dec: the first R2V number published here (152.6 s) came from a test that
-  ran as text to video, because the test converter didn't pass the Mode dropdown's index (ComfyUI itself does).
-- The first row's VRAM and RAM are blank: that run was queued behind another job and the sampler counted that job too.
-- v1.0 and v1.2 gave the same scene from the same seed (a different take, not a fix); one prompt was compared.
-- Full HD keeps the face and adds finer hair and skin detail over the draft; it is the first time it ran on a 12 GB card.
-- Also run on the 3060: the template `video_fastvideo_fasth3_t2v` (FastVideo FastH3 8-step V2, 22.1 GB) with the same prompt:
-  295.1 s on its first run (model loaded from disk), a similar picture. FastH3 covers T2V and first/last frame only (no
-  references), so it is not in this workflow.
-
-## Full HD (new in v2.4.0)
-A **Full HD (1088p)** dropdown on the node, **Off** by default (then the output is the same as v2.3.0). The same recipe and
-settings as my [H3 Relight](../h3-relight-12gb) workflow:
-
-| Full HD | What happens |
-|---|---|
-| Off (draft size) | the H3 draft at your Megapixels size |
-| Gentle H3 refine (sigma 0.55) | H3 latent upscaler to short side 1088 (1952x1088 from the 864x480 draft, 1888x1088 from 1280x736), then 3 Regenerate-2K steps on H3 FL2VA from sigma 0.55 (sigmas 0.55, 0.4, 0.2, 0.0), CFG 1, euler, Comfy Kitchen attention on the refine model as in H3 Relight. The draft's sound is kept. |
-
-- Works after every mode: the refine always uses the FL2VA model (it is already in your download set) plus the Regenerate-2K LoRA. In R2V / Multiframe / ControlNet modes that means the Ref2VA and the FL2VA model both load.
-- **Gentle refine sigmas** on the node: a lower start keeps more of the draft.
-- Your LoRAs and the ControlNet are not applied to the refine.
-- Relight's third option (RealESRGAN x2) is not in this workflow.
-- No times yet for this workflow: it renders a 1088p clip, so expect it to take much longer than the draft.
-
-
-Tested on ComfyUI 0.45.3 (RTX PRO 4000 24 GB, 64 GB RAM, sage attention), default T2V, 864x480, 5.2 s: Full HD Off 1 min 42 s, peak RAM 8.0 GB; Gentle H3 refine 5 min 55 s, peak RAM 18.2 GB, output 1952x1088. The refine keeps the shot and adds real detail (hair, earring, skin); the face and expression shift a little. v2.5.0 on the RTX 3060: see the table below.
+**Why not a "context loop"?** The long-video loop workflows going around use custom node packs (e.g. ComfyUI-MiniMaxH3-Context-Loop). Here a long video = Extend, again and again.
 
 ## Character swap (the 9th H3 mode) → its own workflow
 
@@ -115,39 +138,31 @@ and needs the [comfyui-viggle-animate-h3](https://registry.comfy.org/nodes/comfy
 ~22 GB of extra models. I decided to keep it separate so this workflow stays core ComfyUI nodes only:
 **[Viggle-Animate (H3) · 12 GB](../viggle-animate-h3)** (tested on the same RTX 3060).
 
+**Faster or less VRAM:** my [pi-H3 workflow](../pi-h3-12gb) makes the same H3 video in 2 or 4 steps (one node pack,
+ComfyUI-piFlow), with the same RelayVSR 2x switch.
+
 ## Overview
 Built from the six official MiniMax H3 templates in ComfyUI 0.37.4. One node outside carries the settings; double-click it
-to see the 50 nodes inside, colour-coded (blue models, green inputs, purple prompt, orange sampling, yellow decode, grey
-switches). The Mode dropdown picks the model (FL2VA or Ref2VA), which inputs are read, the ControlNet and the multiframe
-guides. Switch nodes are lazy, so only the model your mode needs is loaded. Turbo LoRAs on by default (8 steps FL2VA,
+to see the nodes inside, colour-coded (blue models, green inputs, purple prompt, orange sampling, yellow decode, grey
+switches and size, cyan Upscale and frame interpolation). The Mode dropdown picks the model (FL2VA or Ref2VA), which
+inputs are read, the ControlNet and the multiframe guides. Switch nodes are lazy, so only the model your mode needs is
+loaded, and RelayVSR, Full HD, RIFE and Sol only run when you pick them. Turbo LoRAs on by default (8 steps FL2VA,
 4 steps Ref2VA, 20 with turbo off). Length in seconds is turned into a valid H3 frame count for you (5 s = 124 frames).
 **Your LoRAs:** two slots on the node (core LoRA loaders). Strength 0 = off, the file isn't even opened; pick your LoRA
 and set a strength, it goes on the chosen H3 model on top of the turbo LoRA.
 
-## Measured on the RTX 3060
-
-Each mode was run once through this workflow (5 s clips, turbo on). *Wall* = queue to finished, including model loading;
-*sampling* = time in the sampler nodes.
-
-| Mode | Size | Wall | Sampling | Peak VRAM | Peak RAM |
-|---|---|---|---|---|---|
-| T2V | 0.4 MP | 3 min 02 s | 2 min 28 s | 11.3 GB | 16.9 GB |
-| I2V (first frame) | 0.4 MP | 3 min 20 s | 2 min 46 s | 11.3 GB | 17.1 GB |
-| Last frame | 0.4 MP | 3 min 19 s | 2 min 46 s | 11.4 GB | 17.1 GB |
-| First + last frame | 0.4 MP | 3 min 29 s | 2 min 54 s | 11.3 GB | 16.9 GB |
-| R2V (references) | 0.4 MP | 2 min 10 s | 1 min 33 s | 11.4 GB | 16.9 GB |
-| Multiframe | 0.4 MP | 2 min 18 s | 1 min 42 s | 11.3 GB | 16.9 GB |
-| ControlNet (pose) | 0.4 MP | 4 min 59 s | 2 min 43 s | 11.3 GB | 20.1 GB |
-| Extend (continue a clip) | 0.4 MP | with the clip's sound 3 min 51 s–3 min 53 s · without 3 min 31 s–3 min 33 s (v2.3.0, ComfyUI 0.39.2) | - | 11.4 GB | 19.1 GB |
-
-At **0.9 MP** (1280×736) every mode also ran (v2.0.0, Comfy Kitchen attention): 6 min 31 s (Multiframe) to 13 min 07 s
-(ControlNet), peak VRAM 11.6 GB, peak RAM 18.5–21.8 GB. **1.5 MP** (T2V) timed out after 32 min, so stay at 0.9 MP or below.
+## Older measurements (RTX 3060)
+v2.5.0, ComfyUI 0.47.0, 0.4 MP: T2V 152.0 s, R2V (two references) 108.7 s, start frame 169.8 s, T2V + Full HD 718.5 s
+(1952x1088). v2.0.0 to v2.3.0, every mode at 0.4 MP: 2 min 10 s (R2V) to 4 min 59 s (ControlNet) from queue to finished;
+at 0.9 MP without Upscale: 6 min 31 s (Multiframe) to 13 min 07 s (ControlNet). Details in [changelog.md](changelog.md).
 
 ## Required models
 See [downloads.md](downloads.md): every file was read from the workflow `.json`.
 
 ## Required custom nodes
-None - core ComfyUI **0.44+** (v2.3.0 tested on 0.39.2; v2.4.0 converts to API cleanly on 0.45.3): native MiniMax H3 (incl. H3 Latent Upscale With Model), SDPose, RT-DETR, Switch / Custom Combo / Math Expression / String Compare, Trim Audio Duration, Latent Upscale Model Loader, Manual Sigmas, Model Attention Backend.
+None - core ComfyUI **0.47+**: native MiniMax H3 (incl. H3 Latent Upscale With Model), RelayVSR (Conditioning, VSR
+Decode), Frame Interpolation (RIFE), Model Sparse Attention, SDPose, RT-DETR, Switch / Custom Combo / Math Expression /
+String Compare, Trim Audio Duration, Latent Upscale Model Loader, Manual Sigmas, Model Attention Backend.
 
 ## Get the models (one command)
 
@@ -156,11 +171,15 @@ python scripts/frizzy.py doctor minimax/h3-ultimate-12gb --comfy "C:/path/to/Com
 ```
 
 ## Troubleshooting
+- **ComfyUI logs "ERROR lora ... adaln_proj.linear.weight shape '[96768, 8]' is invalid":** harmless. The fl2v turbo
+  v1.2 LoRA carries weights for the full model's 2688-wide adaln input; the pruned FL2VA files (int8 and w6a8) have an
+  8-wide one, so ComfyUI skips those weights. Every v2.5.0 and v2.6.0 time above was measured with this message.
 - **Faster attention:** start ComfyUI with `--use-sage-attention` (less VRAM). `--use-ck-attention` changes the image for the same seed.
-- **"Invalid image file" / "Invalid video file" before it starts:** an input you are not using is un-bypassed. Bypass it (Ctrl+B).
+- **"Invalid image file" / "Invalid video file" / "Invalid audio file" before it starts:** an input you are not using is un-bypassed. Bypass it (Ctrl+B).
 - **Run stops at "Needs the First frame / Last frame / Video":** your mode uses that input and it is still bypassed.
 - **Loaders are red for models you didn't download:** see "Downloaded only the T2V/I2V set?" above.
 - **Loaders are red although you downloaded everything:** your models live in sub-folders (e.g. `diffusion_models/MiniMax-H3/`). Click each red loader and
   re-pick the file once.
-- **Out of memory / very slow:** go back to 0.4 MP and close other apps; it needs ~17–22 GB of system RAM on top of the
-  12 GB GPU.
+- **Out of memory / very slow:** use Upscale RelayVSR 2x (H3 works at half size), close other apps; it needs ~17–22 GB
+  of system RAM on top of the 12 GB GPU. Keep the models on an SSD: with the files on a hard disk a 720p run took
+  554.7 s instead of 403.0 s.

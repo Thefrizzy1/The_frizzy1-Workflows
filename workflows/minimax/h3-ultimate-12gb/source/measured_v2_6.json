@@ -1,0 +1,122 @@
+{
+ "date": "5 Dec 2026",
+ "t2v_09_vsr": "116.0 s",
+ "rife_09": "11.8 s",
+ "t2v_09_vsr_rife": "116.0 s + 11.8 s",
+ "t2v_04_off": "170.3 s (first run after starting ComfyUI)",
+ "t2v_09_sol": "338.1 s",
+ "t2v_09_off": "418.6 s",
+ "sol_note": "Off by default. On my 3060 it made 1280x736 without Upscale in 338.1 s instead of 418.6 s.",
+ "runs": [
+  {
+   "label": "ult260 T2V 0.9 RelayVSR 2x (640x384 draft)",
+   "status": "success",
+   "run_s": 116.0,
+   "peak_gpu_mib": 11669,
+   "peak_comfy_ram_gib": 18.05,
+   "files": [
+    "video\\H3_ultimate_00006_.mp4"
+   ],
+   "when": "2026-12-05 14:28:50",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00006_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 0.9 RelayVSR + RIFE 2x (cached H3, RIFE only)",
+   "status": "success",
+   "run_s": 11.8,
+   "peak_gpu_mib": 10778,
+   "peak_comfy_ram_gib": 18.47,
+   "files": [
+    "video\\H3_ultimate_00007_.mp4"
+   ],
+   "when": "2026-12-05 14:29:21",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00007_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 247,
+     "fps": 48.0,
+     "dur": 5.145844,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 0.4 Off (first run after start)",
+   "status": "success",
+   "run_s": 170.3,
+   "peak_gpu_mib": 11631,
+   "peak_comfy_ram_gib": 0.0,
+   "files": [
+    "video\\H3_ultimate_00005_.mp4"
+   ],
+   "when": "2026-12-05 14:26:29",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00005_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 0.9 Off + Sol sparse attention",
+   "status": "success",
+   "run_s": 338.1,
+   "peak_gpu_mib": 11613,
+   "peak_comfy_ram_gib": 12.38,
+   "files": [
+    "video\\H3_ultimate_00009_.mp4"
+   ],
+   "when": "2026-12-05 14:42:07",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00009_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 0.9 Off",
+   "status": "success",
+   "run_s": 418.6,
+   "peak_gpu_mib": 11643,
+   "peak_comfy_ram_gib": 13.13,
+   "files": [
+    "video\\H3_ultimate_00008_.mp4"
+   ],
+   "when": "2026-12-05 14:36:25",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00008_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  }
+ ]
+}

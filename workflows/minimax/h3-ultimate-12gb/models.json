@@ -84,6 +84,34 @@
       "dest": "loras",
       "required": true,
       "note": "2.0 GB, Full HD: gentle H3 refine (loader checked in every mode)"
+    },
+    {
+      "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "5.2 GB, Upscale: RelayVSR 2x (the default; loader checked in every mode)"
+    },
+    {
+      "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "0.13 GB, Upscale: RelayVSR 2x decoder (loader checked in every mode)"
+    },
+    {
+      "name": "rife_v4.25.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
+      "dest": "frame_interpolation",
+      "required": true,
+      "note": "0.02 GB, Frame interpolation 2x (loader checked in every mode)"
+    },
+    {
+      "name": "minimax_h3_fl2va_pruned_w6a8.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "16.0 GB, optional: smaller FL2VA instead of the int8 one (pick it in FL2VA model)"
     }
   ],
   "nodes": []
