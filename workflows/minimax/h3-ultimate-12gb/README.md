@@ -189,23 +189,26 @@ start picture).
 R2V, Multiframe and ControlNet run on H3's **Ref2VA** model, not on FL2VA. Most of the speed-ups above are FL2VA only and
 take no references: pi-H3 (its adapters are trained on FL2VA), FastH3 V2 and Trim (text to video only) and H3-Tiny 17B
 FL2VA. For references I ran these four: the same two pictures (a boy in a red suit and a mecha dragon), the same prompt
-and seed, 864x480, 5 s, on the same RTX 3060, 2 Dec 2026.
+and seed, 864x480, 5 s, on the same RTX 3060, 2 and 4 Dec 2026.
 
 | Model | Time | How to run it | What I saw |
 |---|---|---|---|
 | **H3 Ref2VA + ref2v turbo LoRA, 4 steps** (this workflow) | 108.7 s (v2.5.0, including loading the Ref2VA model) | this workflow, Mode R2V, Multiframe or ControlNet | kept the boy and the dragon |
 | **Pika H3 Flex Ref2VA, 6 steps** | 133.7 s | the R2V file of my [Pika H3 Flex workflow](../pika-h3-flex-i2v-12gb) | kept both |
 | **Pika H3 Flex Ref2VA + Turbo LoRA, 4 steps** | 85.1 s | the same file, Turbo on | kept both; faster, you lose a bit of quality |
-| **H3-Tiny 14B Ref2VA**: `minimax_h3_tiny_14b_okd_ref2va_int8_convrot.safetensors`, 15.1 GB ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)) | 690.5 s at 50 steps, including loading the file | this workflow's **Ref2VA model** slot, Turbo off, steps set to 50 | kept both, but the worst of the four, and over 11 minutes |
+| **H3-Tiny 14B Ref2VA**: `minimax_h3_tiny_14b_okd_ref2va_int8_convrot.safetensors`, 15.1 GB ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)) | 690.5 s at 50 steps, including loading the file | this workflow's **Ref2VA model** slot, Turbo off, steps set to 50 | kept both, but looked worse than this workflow, and took over 11 minutes |
 
 All four kept the characters, so for references it comes down to time and disk. This workflow (v2.6.0) makes R2V at
 1280x736 with RelayVSR 2x in 82.0 s with two references, 86.9 s with a reference sound (see "Measured on the RTX 3060" above).
 At 864x480, Pika Flex with Turbo was the fastest above.
 
-**Not tested yet:** Comfy-Org also has the Ref2VA in w6a8,
-[`minimax_h3_ref2va_pruned_w6a8.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors)
-(16.0 GB instead of 21.0). I have only run the FL2VA w6a8 (same quality and speed as the int8 file, table above), not
-the Ref2VA one. H3-Tiny also has 17B Ref2VA files (a normal and a few-step one, 18.1 GB each), also not run.
+**Also made for references (I haven't run these):**
+- **Ref2VA w6a8:** [`minimax_h3_ref2va_pruned_w6a8.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors),
+  16.0 GB instead of 21.0, for this workflow's **Ref2VA model** slot. Its FL2VA twin gave the same quality and speed as
+  the int8 file (table above).
+- **H3-Tiny 17B Ref2VA:** `minimax_h3_tiny_17b_ref2va_int8_convrot.safetensors` and a few-step
+  `minimax_h3_tiny_17b_fewstep_ref2va_int8_convrot.safetensors`, 18.1 GB each
+  ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)).
 
 ## Overview
 Built from the six official MiniMax H3 templates in ComfyUI 0.37.4. One node outside carries the settings; double-click it
