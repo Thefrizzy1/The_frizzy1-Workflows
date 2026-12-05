@@ -1,0 +1,120 @@
+{
+ "date": "5 Dec 2026",
+ "pi2_04": "57.7 s",
+ "pi2_09_vsr": "56.1 s",
+ "pi4_09_vsr": "68.9 s",
+ "pi4_35_vsr": "272.4 s",
+ "pi4_start09_vsr": "70.1 s",
+ "runs": [
+  {
+   "label": "pi110 2 steps 0.4 (regression)",
+   "status": "success",
+   "run_s": 57.7,
+   "peak_gpu_mib": 11601,
+   "peak_comfy_ram_gib": 13.05,
+   "files": [
+    "pi-H3\\video_00003_.mp4"
+   ],
+   "when": "2026-12-05 14:51:24",
+   "probe": [
+    {
+     "file": "pi-H3\\video_00003_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "pi110 2 steps 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 56.1,
+   "peak_gpu_mib": 11623,
+   "peak_comfy_ram_gib": 14.64,
+   "files": [
+    "pi-H3\\video_00004_.mp4"
+   ],
+   "when": "2026-12-05 14:54:18",
+   "probe": [
+    {
+     "file": "pi-H3\\video_00004_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "pi110 4 steps 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 68.9,
+   "peak_gpu_mib": 11587,
+   "peak_comfy_ram_gib": 14.53,
+   "files": [
+    "pi-H3\\video_00005_.mp4"
+   ],
+   "when": "2026-12-05 14:57:20",
+   "probe": [
+    {
+     "file": "pi-H3\\video_00005_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "pi110 4 steps 3.5 RelayVSR",
+   "status": "success",
+   "run_s": 272.4,
+   "peak_gpu_mib": 11619,
+   "peak_comfy_ram_gib": 24.35,
+   "files": [
+    "pi-H3\\video_00007_.mp4"
+   ],
+   "when": "2026-12-05 15:06:33",
+   "probe": [
+    {
+     "file": "pi-H3\\video_00007_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "pi110 4 steps start frame 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 70.1,
+   "peak_gpu_mib": 11586,
+   "peak_comfy_ram_gib": 14.06,
+   "files": [
+    "pi-H3\\video_00006_.mp4"
+   ],
+   "when": "2026-12-05 15:00:36",
+   "probe": [
+    {
+     "file": "pi-H3\\video_00006_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  }
+ ]
+}
