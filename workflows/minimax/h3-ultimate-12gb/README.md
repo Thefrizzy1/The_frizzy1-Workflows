@@ -172,6 +172,11 @@ number in a range is usually the first run, which includes loading the model.
 | **H3-Tiny 17B** + turbo LoRA | H3 with parts cut out, 18.1 GB ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)) | 204.0 to 223.0 s (2 Dec) | not run | the FL2VA model slot of this workflow (its authors have not tested it with the turbo LoRA) | slower than H3 turbo and close to last in every test; I stopped there |
 | **Pika H3 Flex + Turbo LoRA** | Pika's reference adapter, 4 instead of 6 steps | R2V, two pictures: 85.1 s (official 6 steps: 133.7 s; this workflow's R2V on v2.5.0: 108.7 s) | | my [Pika H3 Flex workflow](../pika-h3-flex-i2v-12gb), Turbo on | usable: faster, you lose a bit of quality |
 
+**pi-H3 1.5 (newer than the video):** Lakonik released new pi-H3 1.5 adapters on 2 Dec 2026, the same size as 1.0.
+Lakonik says they drift less from the start frame and flicker less, but need detailed prompts in MiniMax's format. On
+the same 3060, warm, 2 steps at 864x480 took 35.0 s with 1.5 and 34.5 s with 1.0. They have their own workflow:
+[pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb) (needs ComfyUI-piFlow, like pi-H3).
+
 **What I'd install (from the video):** at 480p stay on H3 turbo (this workflow). From 720p up, pi-H3 at 4 steps. Short
 on disk: w6a8 in this workflow. An 8 GB card: FastH3 Trim.
 

@@ -32,6 +32,9 @@ My RTX 3060 numbers (5 s text to video, models already loaded):
   the upscaler could not fix a soft 2-step draft.
 - References (R2V), Multiframe, ControlNet, Extend and Full HD are only in [MiniMax H3 Ultimate](../h3-ultimate-12gb)
   (core nodes only, same RelayVSR switch). The pi-H3 adapters are trained on the FL2VA model.
+- **pi-H3 1.5** (Lakonik's new adapters, 2 Dec 2026) is its own workflow: **[pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb)**.
+  Same node and settings with the 1.5 adapters and their schedule; it wants detailed prompts in MiniMax's format. This
+  workflow keeps the 1.0 adapters (short prompts work).
 
 ## Preview
 
@@ -138,7 +141,8 @@ Primitive nodes.
 
 ## Known limits
 - One prompt and seed per setting was run; quality was judged from frames, not scored.
-- pi-H3 **1.5** (new adapters, 2 Dec 2026) is not in this file yet: it was released after these tests.
+- pi-H3 **1.5** (new adapters, 2 Dec 2026) is in its own workflow, [pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb), with
+  my 1.0 against 1.5 runs.
 - The pi-H3 adapters are trained on the FL2VA model: no references (R2V). For references use MiniMax H3 Ultimate.
 
 ## Source
