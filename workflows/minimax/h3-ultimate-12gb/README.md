@@ -13,7 +13,7 @@
 | **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.47+** · ~50 GB disk for T2V/I2V, ~77 GB for every mode |
 | **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.47.0 (`--use-ck-attention`): **v2.6.0, every mode, 5 Dec 2026**. Earlier versions on ComfyUI 0.37.4 to 0.45.3 and an RTX PRO 4000 24 GB ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [MiniMax H3 Ultimate workflow explained](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) |
-| **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License · RelayVSR: Apache-2.0 |
+| **License** | Workflow: MIT · MiniMax H3: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (does **not** cover use in the EU, the UK, South Korea or the USA) · RelayVSR: Apache-2.0 |
 
 ## Quick start
 1. Update ComfyUI to **0.47 or newer** (no custom nodes needed).
@@ -151,7 +151,8 @@ and needs the [comfyui-viggle-animate-h3](https://registry.comfy.org/nodes/comfy
 ~22 GB of extra models. I decided to keep it separate so this workflow stays core ComfyUI nodes only:
 **[Viggle-Animate (H3) · 12 GB](../viggle-animate-h3)** (tested on the same RTX 3060).
 
-**Faster or smaller files:** see [Other H3 models to try](#other-h3-models-to-try) below.
+**Faster or smaller files:** see [Other H3 models to try](#other-h3-models-to-try) below. For references:
+[which models can do them](#which-models-can-do-references-ref2va).
 
 ## Other H3 models to try
 
@@ -182,6 +183,29 @@ start picture).
 **Smaller files didn't lower the peak on the 12 GB card:** every run in these tests peaked at 11.3 to 11.9 GB of VRAM and
 15 to 23 GB of ComfyUI RAM, whatever the file size, because ComfyUI fills the card either way. And with v2.6.0's
 **Upscale: RelayVSR 2x** (the default) this workflow makes 1280x736 in 116.0 s on the same card.
+
+### Which models can do references (Ref2VA)
+
+R2V, Multiframe and ControlNet run on H3's **Ref2VA** model, not on FL2VA. Most of the speed-ups above are FL2VA only and
+take no references: pi-H3 (its adapters are trained on FL2VA), FastH3 V2 and Trim (text to video only) and H3-Tiny 17B
+FL2VA. For references I ran these four: the same two pictures (a boy in a red suit and a mecha dragon), the same prompt
+and seed, 864x480, 5 s, on the same RTX 3060, 2 Dec 2026.
+
+| Model | Time | How to run it | What I saw |
+|---|---|---|---|
+| **H3 Ref2VA + ref2v turbo LoRA, 4 steps** (this workflow) | 108.7 s (v2.5.0, including loading the Ref2VA model) | this workflow, Mode R2V, Multiframe or ControlNet | kept the boy and the dragon |
+| **Pika H3 Flex Ref2VA, 6 steps** | 133.7 s | the R2V file of my [Pika H3 Flex workflow](../pika-h3-flex-i2v-12gb) | kept both |
+| **Pika H3 Flex Ref2VA + Turbo LoRA, 4 steps** | 85.1 s | the same file, Turbo on | kept both; faster, you lose a bit of quality |
+| **H3-Tiny 14B Ref2VA**: `minimax_h3_tiny_14b_okd_ref2va_int8_convrot.safetensors`, 15.1 GB ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)) | 690.5 s at 50 steps, including loading the file | this workflow's **Ref2VA model** slot, Turbo off, steps set to 50 | kept both, but the worst of the four, and over 11 minutes |
+
+All four kept the characters, so for references it comes down to time and disk. This workflow (v2.6.0) makes R2V at
+1280x736 with RelayVSR 2x in 82.0 s with two references, 86.9 s with a reference sound (see "Measured on the RTX 3060" above).
+At 864x480, Pika Flex with Turbo was the fastest above.
+
+**Not tested yet:** Comfy-Org also has the Ref2VA in w6a8,
+[`minimax_h3_ref2va_pruned_w6a8.safetensors`](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_w6a8.safetensors)
+(16.0 GB instead of 21.0). I have only run the FL2VA w6a8 (same quality and speed as the int8 file, table above), not
+the Ref2VA one. H3-Tiny also has 17B Ref2VA files (a normal and a few-step one, 18.1 GB each), also not run.
 
 ## Overview
 Built from the six official MiniMax H3 templates in ComfyUI 0.37.4. One node outside carries the settings; double-click it
