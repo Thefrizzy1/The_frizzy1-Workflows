@@ -9,7 +9,7 @@
 - Fixed stale notes: Full HD was "not run on a 12 GB card yet" (it ran in v2.5.0: 718.5 s) and "ComfyUI 0.44 or newer" (needs 0.47).
 - New required files (ComfyUI checks every loader): the two RelayVSR files (5.3 GB) and the RIFE model (22.7 MB).
 - README troubleshooting: the "ERROR lora ... adaln_proj ... '[96768, 8]'" log lines are harmless (the fl2v turbo v1.2 LoRA carries weights for the full model's adaln input; the pruned files skip them). Every v2.5.0 and v2.6.0 time was measured with them.
-- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s), through the ComfyUI frontend export: T2V 1280x736 with RelayVSR 2x 116.0 s, Upscale Off 418.6 s, Sparse attention 338.1 s, Frame interpolation +11.8 s, 864x480 Off 170.3 s (first run after starting ComfyUI). The other runs were still going when this was pushed; the README gets their times.
+- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s), through the ComfyUI frontend export: T2V 1280x736 with RelayVSR 2x 116.0 s, Upscale Off 418.6 s, Sparse attention 338.1 s, Frame interpolation +11.8 s, 864x480 Off 170.3 s (first run after starting ComfyUI). I2V 112.8 s, last frame 112.6 s, first + last 124.7 s, R2V 82.0 s, R2V + sound reference 86.9 s, Multiframe 87.3 s, ControlNet 204.4 s, Extend 126.4 s, 3.5 MP 493.6 s, Full HD 721.6 s.
 - v2.5.0 kept in `source/`.
 ## v2.5.0 (2026-12-01)
 - Newer turbo LoRAs from lightx2v/Minimax-h3-Turbo: **fl2v turbo 8-step v1.2** (was Comfy-Org v1.0) and **ref2v turbo 4-step v1.0** (was Comfy-Org v0.1). Same steps (8 / 4). The two "Your LoRA" slots point at the new fl2v file by default (strength 0 = not loaded).

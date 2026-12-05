@@ -8,6 +8,37 @@ outputs are in the videos.
 - **Desktop:** RTX 3060 **12 GB** · Ryzen 5 5600X · 32 GB RAM
 - **Server (round 4 only):** RTX PRO 4000 Blackwell **24 GB** · 64 GB RAM
 
+## Round 6 (2026-12-04/05): MiniMax H3 Ultimate v2.6.0 and pi-H3 v1.1.0 on the RTX 3060, ComfyUI 0.47.0
+Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention`, models on the NVMe.
+Every job is the saved workflow file loaded in the ComfyUI frontend and exported from there, with only the input files
+and the listed settings changed. One run each, one job at a time; Ultimate and pi-H3 jobs alternated, so the H3 files
+were mostly in RAM already (the 0.4 MP Upscale Off run was the first after starting ComfyUI). Time = ComfyUI execution
+start to finish; VRAM = whole GPU, highest `nvidia-smi` reading per second; RAM = the ComfyUI process (n/a: the reading
+was not working yet in that run). 5 s clips, 24 fps with sound unless it says 48 fps.
+
+| Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|---|
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 0.9, RelayVSR 2x (default, 640x384 draft) | 1280x736, 124 frames | 1:56 | 11669 MiB | 18.05 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | the same + Frame interpolation 2x (H3 cached, RIFE only) | 1280x736, 247 frames, 48 fps | 0:12 | 10778 MiB | 18.47 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 3.5, RelayVSR 2x (1280x736 draft) | 2560x1440, 124 frames | 8:14 | 11916 MiB | 16.25 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 0.4, Upscale Off | 864x480, 124 frames | 2:50 | 11631 MiB | n/a |
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 0.9, Upscale Off, Sparse attention on | 1280x736, 124 frames | 5:38 | 11613 MiB | 12.38 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 0.9, Upscale Off | 1280x736, 124 frames | 6:59 | 11643 MiB | 13.13 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | T2V, Megapixels 0.4, Upscale Full HD | 1952x1088, 124 frames | 12:02 | 11680 MiB | 19.12 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | I2V, square picture as first frame, 0.9, RelayVSR 2x | 960x960, 124 frames | 1:53 | 11570 MiB | 18.45 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | Last frame, 0.9, RelayVSR 2x | 1280x736, 124 frames | 1:53 | 11600 MiB | 13.89 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | First + last frame, 0.9, RelayVSR 2x | 1312x736, 124 frames | 2:05 | 11600 MiB | 14.14 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x | 1280x736, 124 frames | 1:27 | 11628 MiB | 17.58 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | R2V, 2 reference pictures, 0.9, RelayVSR 2x | 1280x736, 124 frames | 1:22 | 11682 MiB | 20.87 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | Multiframe, 3 guide frames, 0.9, RelayVSR 2x | 1280x736, 124 frames | 1:27 | 11936 MiB | 17.73 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | ControlNet pose, 0.9, RelayVSR 2x (1:27 of it reads the pose from the 124 video frames) | 1280x736, 124 frames | 3:24 | 11598 MiB | 21.26 GB |
+| minimax/h3-ultimate-12gb v2.6.0 | Extend a 5 s clip, 0.9, RelayVSR 2x | 1280x736, 124 frames | 2:06 | 11609 MiB | 19.13 GB |
+| minimax/pi-h3-12gb v1.1.0 | 2 steps, 0.4, Upscale off | 864x480, 124 frames | 0:58 | 11601 MiB | 13.05 GB |
+| minimax/pi-h3-12gb v1.1.0 | 2 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736, 124 frames | 0:56 | 11623 MiB | 14.64 GB |
+| minimax/pi-h3-12gb v1.1.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft) | 1280x736, 124 frames | 1:09 | 11587 MiB | 14.53 GB |
+| minimax/pi-h3-12gb v1.1.0 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft) | 2560x1440, 124 frames | 4:32 | 11619 MiB | 24.35 GB |
+| minimax/pi-h3-12gb v1.1.0 | 4 steps, start frame, 0.9, RelayVSR 2x | 960x960, 124 frames | 1:10 | 11586 MiB | 14.06 GB |
+
 ## Round 5 (2026-12-01): MiniMax H3 video workflows on the RTX 3060, ComfyUI 0.47.0
 Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention`. One run each, shared GPU
 (jobs queued one at a time). Time = ComfyUI execution start to finish; VRAM = whole GPU, highest `nvidia-smi` reading per second

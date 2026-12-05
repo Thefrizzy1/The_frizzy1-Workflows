@@ -1,10 +1,15 @@
 {
  "date": "5 Dec 2026",
  "pi2_04": "57.7 s",
+ "pi2_04_size": "864x480",
  "pi2_09_vsr": "56.1 s",
+ "pi2_09_vsr_size": "1280x736",
  "pi4_09_vsr": "68.9 s",
+ "pi4_09_vsr_size": "1280x736",
  "pi4_35_vsr": "272.4 s",
+ "pi4_35_vsr_size": "2560x1440",
  "pi4_start09_vsr": "70.1 s",
+ "pi4_start09_vsr_size": "960x960",
  "runs": [
   {
    "label": "pi110 2 steps 0.4 (regression)",

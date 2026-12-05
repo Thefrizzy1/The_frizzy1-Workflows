@@ -11,7 +11,7 @@
 | **Model family** | MiniMax H3 |
 | **Tasks** | T2V · I2V · Last frame · First+last · R2V (pictures + a sound reference) · Multiframe · ControlNet pose · Extend a clip (all with audio) · Upscale: RelayVSR 2x or Full HD (1088p) · Frame interpolation 2x (RIFE, beta) |
 | **Needs** | 12 GB VRAM · **32 GB system RAM** (it peaks at 17–22 GB, close other big apps) · ComfyUI **0.47+** · ~50 GB disk for T2V/I2V, ~77 GB for every mode |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.47.0 (`--use-ck-attention`): **v2.6.0 T2V, 5 Dec 2026** (the other modes were still running when this was pushed). Earlier versions on ComfyUI 0.37.4 to 0.45.3 and an RTX PRO 4000 24 GB ([numbers](../../../docs/BENCHMARKS.md)) |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.47.0 (`--use-ck-attention`): **v2.6.0, every mode, 5 Dec 2026**. Earlier versions on ComfyUI 0.37.4 to 0.45.3 and an RTX PRO 4000 24 GB ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [MiniMax H3 Ultimate workflow explained](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3: MiniMax H3 Community License · RelayVSR: Apache-2.0 |
 
@@ -74,7 +74,8 @@ silent clip.
 **Reference sound (new in v2.6.0):** H3's own core reference-audio input (`MiniMax H3 Reference to Video`, standalone
 reference audio). Load a voice or sound, write `<Audio 1>` in the prompt (e.g. `<Picture 1> says "..." in the voice of
 <Audio 1>`). It is a reference H3 takes after, not a soundtrack that gets copied. It counts in R2V, Multiframe and
-ControlNet (the Ref2VA modes). Its test run was still in the queue when this was pushed.
+ControlNet (the Ref2VA modes). I checked that it runs and that the clip has speech; how close the voice comes is for your
+ears.
 
 ## New in v2.6.0
 
@@ -113,11 +114,22 @@ changed.
 | T2V, Megapixels 0.4, Upscale Off | 864x480, 124 frames, 24 fps, sound | 170.3 s | 11,631 MiB | n/a |
 | T2V, Megapixels 0.9, Upscale Off, Sparse attention on | 1280x736, 124 frames, 24 fps, sound | 338.1 s | 11,613 MiB | 12.38 GB |
 | T2V, Megapixels 0.9, Upscale Off | 1280x736, 124 frames, 24 fps, sound | 418.6 s | 11,643 MiB | 13.13 GB |
+| T2V, Megapixels 0.4, Upscale Full HD | 1952x1088, 124 frames, 24 fps, sound | 721.6 s | 11,680 MiB | 19.12 GB |
+| I2V, square picture as first frame, 0.9, RelayVSR 2x | 960x960, 124 frames, 24 fps, sound | 112.8 s | 11,570 MiB | 18.45 GB |
+| Last frame, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 112.6 s | 11,600 MiB | 13.89 GB |
+| First + last frame, 0.9, RelayVSR 2x | 1312x736, 124 frames, 24 fps, sound | 124.7 s | 11,600 MiB | 14.14 GB |
+| R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 86.9 s | 11,628 MiB | 17.58 GB |
+| R2V, 2 reference pictures, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 82.0 s | 11,682 MiB | 20.87 GB |
+| Multiframe, 3 guide frames, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 87.3 s | 11,936 MiB | 17.73 GB |
+| ControlNet pose, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 204.4 s | 11,598 MiB | 21.26 GB |
+| Extend a 5 s clip, 0.9, RelayVSR 2x | 1280x736, 124 frames, 24 fps, sound | 126.4 s | 11,609 MiB | 19.13 GB |
 
 - **+11.8 s:** the H3 part came from ComfyUI's cache, so this is what Frame interpolation adds. The 48 fps clip has 247 frames (one 48th of a second shorter than 24 fps), with the same sound.
 - **0.4, Upscale Off:** the first run after starting ComfyUI, so it includes reading the models from the SSD. Peak RAM n/a: the RAM reading was not working yet in that run.
+- **First + last frame, 1312x736:** with a first frame the size follows that picture's shape (1368x768 here) at your Megapixels; Last frame alone uses the Aspect ratio (1280x736).
+- **ControlNet, 204.4 s:** 87 s of it is reading the pose from all 124 frames of the dance video; the 4 H3 sampling steps took 38 s. The dancer follows the pose.
+- **R2V + Reference sound:** the clip says the prompt's line ("This city never sleeps, and neither do I.").
 - The fl2v turbo LoRA logs "ERROR lora ... adaln_proj ..." lines in every FL2VA run (see Troubleshooting); every time here includes them.
-- **Still running when this was pushed (5 Dec):** T2V, Megapixels 0.4, Upscale Full HD; I2V, square picture as first frame, 0.9, RelayVSR 2x; Last frame, 0.9, RelayVSR 2x; First + last frame, 0.9, RelayVSR 2x; R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x; R2V, 2 reference pictures, 0.9, RelayVSR 2x; Multiframe, 3 guide frames, 0.9, RelayVSR 2x; ControlNet pose, 0.9, RelayVSR 2x; Extend a 5 s clip, 0.9, RelayVSR 2x. Their rows follow in the next update. Full HD on v2.5.0 (same recipe): 718.5 s for 1952x1088 from 0.4 MP.
 
 ## Full HD
 The same recipe and settings as my [H3 Relight](../h3-relight-12gb) workflow: H3 latent upscaler to short side 1088

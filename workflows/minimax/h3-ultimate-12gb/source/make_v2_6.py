@@ -343,13 +343,13 @@ HOWTO = f"""## How to use - MiniMax H3 Ultimate v{VER}
 | Every mode at the default (0.9, RelayVSR 2x) | You get | Time |
 |---|---|---|
 | I2V, a square picture as first frame (16:9 set, the video stays square) | {M('i2v_size')} | {M('i2v')} |
-| Last frame | 1280x736 | {M('last')} |
-| First + last frame | 1280x736 | {M('flf')} |
-| R2V, 2 reference pictures | 1280x736 | {M('r2v')} |
-| R2V, 1 picture + Reference sound | 1280x736 | {M('r2v_voice')} |
-| Multiframe, 3 guide frames | 1280x736 | {M('multi')} |
-| ControlNet (pose) | 1280x736 | {M('cn')} |
-| Extend a 5 s clip | 1280x736 | {M('ext')} |
+| Last frame | {M('last_size', '1280x736')} | {M('last')} |
+| First + last frame (a 16:9 first frame) | {M('flf_size', '1280x736')} | {M('flf')} |
+| R2V, 2 reference pictures | {M('r2v_size', '1280x736')} | {M('r2v')} |
+| R2V, 1 picture + Reference sound | {M('r2v_voice_size', '1280x736')} | {M('r2v_voice')} |
+| Multiframe, 3 guide frames | {M('multi_size', '1280x736')} | {M('multi')} |
+| ControlNet (pose; 87 s of it is reading the pose from all 124 frames of your video) | {M('cn_size', '1280x736')} | {M('cn')} |
+| Extend a 5 s clip | {M('ext_size', '1280x736')} | {M('ext')} |
 
 **Faster or less VRAM:** my **pi-H3** workflow makes the same H3 video in 2 or 4 steps (it needs one node pack, ComfyUI-piFlow): https://github.com/Thefrizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/pi-h3-12gb
 

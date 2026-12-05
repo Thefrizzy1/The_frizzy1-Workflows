@@ -1,11 +1,36 @@
 {
  "date": "5 Dec 2026",
  "t2v_09_vsr": "116.0 s",
+ "t2v_09_vsr_size": "1280x736",
  "rife_09": "11.8 s",
  "t2v_09_vsr_rife": "116.0 s + 11.8 s",
+ "t2v_09_vsr_rife_size": "1280x736",
+ "t2v_35_vsr": "493.6 s",
+ "t2v_35_vsr_size": "2560x1440",
  "t2v_04_off": "170.3 s (first run after starting ComfyUI)",
+ "t2v_04_off_size": "864x480",
  "t2v_09_sol": "338.1 s",
+ "t2v_09_sol_size": "1280x736",
  "t2v_09_off": "418.6 s",
+ "t2v_09_off_size": "1280x736",
+ "fhd_3060": "721.6 s",
+ "fhd_3060_size": "1952x1088",
+ "i2v": "112.8 s",
+ "i2v_size": "960x960",
+ "last": "112.6 s",
+ "last_size": "1280x736",
+ "flf": "124.7 s",
+ "flf_size": "1312x736",
+ "r2v_voice": "86.9 s",
+ "r2v_voice_size": "1280x736",
+ "r2v": "82.0 s",
+ "r2v_size": "1280x736",
+ "multi": "87.3 s",
+ "multi_size": "1280x736",
+ "cn": "204.4 s",
+ "cn_size": "1280x736",
+ "ext": "126.4 s",
+ "ext_size": "1280x736",
  "sol_note": "Off by default. On my 3060 it made 1280x736 without Upscale in 338.1 s instead of 418.6 s.",
  "runs": [
   {
@@ -48,6 +73,28 @@
      "frames": 247,
      "fps": 48.0,
      "dur": 5.145844,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 3.5 RelayVSR 2x (1280x736 draft)",
+   "status": "success",
+   "run_s": 493.6,
+   "peak_gpu_mib": 11916,
+   "peak_comfy_ram_gib": 16.25,
+   "files": [
+    "video\\H3_ultimate_00010_.mp4"
+   ],
+   "when": "2026-12-05 14:50:26",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00010_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
      "audio": true
     }
    ]
@@ -109,6 +156,206 @@
    "probe": [
     {
      "file": "video\\H3_ultimate_00008_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 T2V 0.4 Full HD",
+   "status": "success",
+   "run_s": 721.6,
+   "peak_gpu_mib": 11680,
+   "peak_comfy_ram_gib": 19.12,
+   "files": [
+    "video\\H3_ultimate_00020_.mp4"
+   ],
+   "when": "2026-12-05 15:29:09",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00020_.mp4",
+     "w": 1952,
+     "h": 1088,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 I2V square fisherman, matching prompt, 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 112.8,
+   "peak_gpu_mib": 11570,
+   "peak_comfy_ram_gib": 18.45,
+   "files": [
+    "video\\H3_ultimate_00017_.mp4"
+   ],
+   "when": "2026-12-05 15:11:27",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00017_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 Last frame 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 112.6,
+   "peak_gpu_mib": 11600,
+   "peak_comfy_ram_gib": 13.89,
+   "files": [
+    "video\\H3_ultimate_00012_.mp4"
+   ],
+   "when": "2026-12-05 14:56:11",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00012_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 First+last 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 124.7,
+   "peak_gpu_mib": 11600,
+   "peak_comfy_ram_gib": 14.14,
+   "files": [
+    "video\\H3_ultimate_00013_.mp4"
+   ],
+   "when": "2026-12-05 14:59:26",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00013_.mp4",
+     "w": 1312,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 R2V ref + voice ref 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 86.9,
+   "peak_gpu_mib": 11628,
+   "peak_comfy_ram_gib": 17.58,
+   "files": [
+    "video\\H3_ultimate_00015_.mp4"
+   ],
+   "when": "2026-12-05 15:08:01",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00015_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 R2V 2 refs 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 82.0,
+   "peak_gpu_mib": 11682,
+   "peak_comfy_ram_gib": 20.87,
+   "files": [
+    "video\\H3_ultimate_00014_.mp4"
+   ],
+   "when": "2026-12-05 15:01:59",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00014_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 Multiframe 3 guides 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 87.3,
+   "peak_gpu_mib": 11936,
+   "peak_comfy_ram_gib": 17.73,
+   "files": [
+    "video\\H3_ultimate_00016_.mp4"
+   ],
+   "when": "2026-12-05 15:09:34",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00016_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 ControlNet pose 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 204.4,
+   "peak_gpu_mib": 11598,
+   "peak_comfy_ram_gib": 21.26,
+   "files": [
+    "dancer_field_pose.mp4",
+    "video\\H3_ultimate_00018_.mp4"
+   ],
+   "when": "2026-12-05 15:14:52",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00018_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    }
+   ]
+  },
+  {
+   "label": "ult260 Extend 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 126.4,
+   "peak_gpu_mib": 11609,
+   "peak_comfy_ram_gib": 19.13,
+   "files": [
+    "h3test_ult250_t2v_00001_.mp4",
+    "video\\H3_ultimate_00019_.mp4"
+   ],
+   "when": "2026-12-05 15:17:03",
+   "probe": [
+    {
+     "file": "video\\H3_ultimate_00019_.mp4",
      "w": 1280,
      "h": 736,
      "frames": 124,
