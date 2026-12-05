@@ -109,6 +109,7 @@ changed.
 |---|---|---|---|---|
 | T2V, Megapixels 0.9, RelayVSR 2x (default, 640x384 draft) | 1280x736, 124 frames, 24 fps, sound | 116.0 s | 11,669 MiB | 18.05 GB |
 | the same + Frame interpolation 2x (H3 cached, RIFE only) | 1280x736, 247 frames, 48 fps, sound | +11.8 s | 10,778 MiB | 18.47 GB |
+| T2V, Megapixels 3.5, RelayVSR 2x (1280x736 draft) | 2560x1440, 124 frames, 24 fps, sound | 493.6 s | 11,916 MiB | 16.25 GB |
 | T2V, Megapixels 0.4, Upscale Off | 864x480, 124 frames, 24 fps, sound | 170.3 s | 11,631 MiB | n/a |
 | T2V, Megapixels 0.9, Upscale Off, Sparse attention on | 1280x736, 124 frames, 24 fps, sound | 338.1 s | 11,613 MiB | 12.38 GB |
 | T2V, Megapixels 0.9, Upscale Off | 1280x736, 124 frames, 24 fps, sound | 418.6 s | 11,643 MiB | 13.13 GB |
@@ -116,7 +117,7 @@ changed.
 - **+11.8 s:** the H3 part came from ComfyUI's cache, so this is what Frame interpolation adds. The 48 fps clip has 247 frames (one 48th of a second shorter than 24 fps), with the same sound.
 - **0.4, Upscale Off:** the first run after starting ComfyUI, so it includes reading the models from the SSD. Peak RAM n/a: the RAM reading was not working yet in that run.
 - The fl2v turbo LoRA logs "ERROR lora ... adaln_proj ..." lines in every FL2VA run (see Troubleshooting); every time here includes them.
-- **Still running when this was pushed (5 Dec):** T2V, Megapixels 3.5, RelayVSR 2x (1280x736 draft); T2V, Megapixels 0.4, Upscale Full HD; I2V, square picture as first frame, 0.9, RelayVSR 2x; Last frame, 0.9, RelayVSR 2x; First + last frame, 0.9, RelayVSR 2x; R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x; R2V, 2 reference pictures, 0.9, RelayVSR 2x; Multiframe, 3 guide frames, 0.9, RelayVSR 2x; ControlNet pose, 0.9, RelayVSR 2x; Extend a 5 s clip, 0.9, RelayVSR 2x. Their rows follow in the next update. Full HD on v2.5.0 (same recipe): 718.5 s for 1952x1088 from 0.4 MP.
+- **Still running when this was pushed (5 Dec):** T2V, Megapixels 0.4, Upscale Full HD; I2V, square picture as first frame, 0.9, RelayVSR 2x; Last frame, 0.9, RelayVSR 2x; First + last frame, 0.9, RelayVSR 2x; R2V, 1 picture + Reference sound, 0.9, RelayVSR 2x; R2V, 2 reference pictures, 0.9, RelayVSR 2x; Multiframe, 3 guide frames, 0.9, RelayVSR 2x; ControlNet pose, 0.9, RelayVSR 2x; Extend a 5 s clip, 0.9, RelayVSR 2x. Their rows follow in the next update. Full HD on v2.5.0 (same recipe): 718.5 s for 1952x1088 from 0.4 MP.
 
 ## Full HD
 The same recipe and settings as my [H3 Relight](../h3-relight-12gb) workflow: H3 latent upscaler to short side 1088
@@ -138,8 +139,37 @@ and needs the [comfyui-viggle-animate-h3](https://registry.comfy.org/nodes/comfy
 ~22 GB of extra models. I decided to keep it separate so this workflow stays core ComfyUI nodes only:
 **[Viggle-Animate (H3) · 12 GB](../viggle-animate-h3)** (tested on the same RTX 3060).
 
-**Faster or less VRAM:** my [pi-H3 workflow](../pi-h3-12gb) makes the same H3 video in 2 or 4 steps (one node pack,
-ComfyUI-piFlow), with the same RelayVSR 2x switch.
+**Faster or smaller files:** see [Other H3 models to try](#other-h3-models-to-try) below.
+
+## Other H3 models to try
+
+Since this workflow came out, more ways to run MiniMax H3 faster or in smaller files have appeared. I ran them all on the
+same RTX 3060 for my comparison video. Same prompts, same seed, 5 s clips, models on an NVMe SSD, measured 2 to 4 Dec 2026.
+Each range covers five prompts (fast motion, a spoken line, a rain walk, a neon sign, an animated fox). The highest
+number in a range is usually the first run, which includes loading the model.
+
+| Model | What it is | 864x480 | 1280x736 | How to run it | My verdict in the video |
+|---|---|---|---|---|---|
+| **H3 + turbo LoRA** (this workflow, Upscale Off) | the bar | 146.5 to 160.9 s | 388.0 to 403.0 s | this workflow | the best look at 480p and on close-up faces |
+| **w6a8** | the same H3 in a smaller file: `minimax_h3_fl2va_pruned_w6a8.safetensors`, 16.0 GB instead of 21.0 | 147.6 to 152.5 s | 392.8 to 396.7 s | **this workflow:** pick it in **FL2VA model** ([downloads.md](downloads.md)) | usable: same quality, same speed, 5 GB less disk |
+| **pi-H3, 4 steps** | Lakonik's 2.2 GB adapter on H3 | 74.8 to 78.1 s | 186.9 to 194.3 s | my [pi-H3 workflow](../pi-h3-12gb) (needs ComfyUI-piFlow) | from 720p up: close to H3 turbo in half the time |
+| **pi-H3, 2 steps** | the same, 2 steps | 52.2 to 52.8 s | 103.4 to 117.5 s | my [pi-H3 workflow](../pi-h3-12gb) | the fastest; fine for text, fast motion blurs |
+| **FastH3 V2** | FastVideo's 8-step distilled H3, 22.1 GB ([FastVideo/FastVideo-FastH3-Comfy](https://huggingface.co/FastVideo/FastVideo-FastH3-Comfy)) | 124.7 to 126.3 s | 290.1 to 292.0 s | ComfyUI's built-in FastH3 template (core nodes; text to video only) | usable: good on motion, faces look deep-fried |
+| **FastH3 Trim** | FastH3 cut to 42 of 50 blocks: `fastvideo_fasth3_trim_8step_int8_convrot.safetensors`, 18.9 GB ([FastVideo/FastVideo-FastH3-Trim-Comfy](https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-Comfy)) | 107.4 to 112.1 s | 249.0 to 252.4 s | the same FastH3 template, with this file picked in the model loader | usable with limits: made for 8 GB cards (I ran it on the 12 GB card only); on 12 GB, V2 looks better |
+| **H3-Tiny 17B** + turbo LoRA | H3 with parts cut out, 18.1 GB ([H3-Tiny/MiniMax-H3-Tiny-ComfyUI](https://huggingface.co/H3-Tiny/MiniMax-H3-Tiny-ComfyUI)) | 204.0 to 223.0 s (2 Dec) | not run | the FL2VA model slot of this workflow (its authors have not tested it with the turbo LoRA) | slower than H3 turbo and close to last in every test; I stopped there |
+| **Pika H3 Flex + Turbo LoRA** | Pika's reference adapter, 4 instead of 6 steps | R2V, two pictures: 85.1 s (official 6 steps: 133.7 s; this workflow's R2V on v2.5.0: 108.7 s) | | my [Pika H3 Flex workflow](../pika-h3-flex-i2v-12gb), Turbo on | usable: faster, you lose a bit of quality |
+
+**What I'd install (from the video):** at 480p stay on H3 turbo (this workflow). From 720p up, pi-H3 at 4 steps. Short
+on disk: w6a8 in this workflow. An 8 GB card: FastH3 Trim.
+
+**Why FastH3 V2 and Trim don't go in this workflow's model slot:** they are already distilled to 8 steps and need their
+own settings (no turbo LoRA, `res_multistep`, shift 10 / 3, VSA sparse attention at 10 %). Here the turbo LoRA and this
+workflow's sampler would go on top. ComfyUI's FastH3 template has the right settings; it makes text to video only (no
+start picture).
+
+**Smaller files didn't lower the peak on the 12 GB card:** every run in these tests peaked at 11.3 to 11.9 GB of VRAM and
+15 to 23 GB of ComfyUI RAM, whatever the file size, because ComfyUI fills the card either way. And with v2.6.0's
+**Upscale: RelayVSR 2x** (the default) this workflow makes 1280x736 in 116.0 s on the same card.
 
 ## Overview
 Built from the six official MiniMax H3 templates in ComfyUI 0.37.4. One node outside carries the settings; double-click it
