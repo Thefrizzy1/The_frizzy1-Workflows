@@ -48,17 +48,20 @@ g.check()
 
 ROWS = [("T2V, Megapixels 0.9, RelayVSR 2x (640x384 draft)", "1280x736", "t2v_09_vsr"),
         ("T2V, Megapixels 0.4, Upscale Off", "864x480", "t2v_04_off"),
-        ("I2V (start frame), 0.9, RelayVSR 2x", "picture's shape", "i2v_09_vsr"),
+        ("I2V (a square start frame), 0.9, RelayVSR 2x", "960x960", "i2v_09_vsr"),
+        ("I2V (a square start frame), 0.4, Upscale Off", "640x640", "i2v_04_off"),
         ("Last frame, 0.9, RelayVSR 2x", "1280x736", "last_09_vsr"),
-        ("First + last frame, 0.9, RelayVSR 2x", "1280x736", "flf_09_vsr"),
-        ("R2V, 2 reference pictures (beta)", "1280x736", "r2v_09_vsr"),
-        ("Multiframe, 3 guide frames (beta)", "1280x736", "multi_09_vsr"),
-        ("ControlNet (pose) (beta)", "1280x736", "cn_09_vsr"),
+        ("First + last frame (16:9 first frame), 0.9, RelayVSR 2x", "1312x736", "flf_09_vsr"),
+        ("R2V, 2 reference pictures (pi-H3: beta)", "1280x736", "r2v_09_vsr"),
+        ("Multiframe, 3 guide frames (pi-H3: beta)", "1280x736", "multi_09_vsr"),
+        ("ControlNet (pose) (pi-H3: beta)", "1280x736", "cn_09_vsr"),
         ("Extend a 5 s clip", "1280x736", "ext_09_vsr")]
 SPEEDS = [("pi4", "pi-H3 4 steps"), ("pi2", "pi-H3 2 steps"), ("turbo", "MiniMax turbo"), ("pika", "Pika Flex"),
           ("pikat", "Pika Flex Turbo")]
 TABLE = "| Run | You get | " + " | ".join(n for _, n in SPEEDS) + " |\n|---|---|" + "---|" * len(SPEEDS) + "\n" + "\n".join(
     f"| {r} | {o} | " + " | ".join(M(f"{k}_{key}") for k, _ in SPEEDS) + " |" for r, o, key in ROWS)
+TIMES_HEAD = MEAS.get("times_head", f"**{NT}** = not run yet; the tests run after this beta goes up.")
+TIMES_NOTES = ("\n\n" + MEAS["times_notes"]) if MEAS.get("times_notes") else ""
 
 HOWTO = f"""## How to use - pi-H3 v{VER}
 
@@ -74,9 +77,9 @@ HOWTO = f"""## How to use - pi-H3 v{VER}
 
 **Every other setting** is Ultimate's: Mode, Prompt (pi-H3 likes MiniMax's detailed format, see the default), Length (s), Aspect ratio, Megapixels = the size you get, Seed, Guide 1-3 at (s), **Upscale** (Off / RelayVSR 2x / Full HD), **Frame interpolation 2x** (RIFE, beta), Sparse attention, the model files and **Your LoRA 1 / 2** (strength 0 = off).
 
-**My RTX 3060 times** (12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 with --use-ck-attention, models on an NVMe SSD, 5 s clips, frontend export). **{NT}** = not run yet; the tests run after this beta goes up.
+**My RTX 3060 times** (12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 with --use-ck-attention, models on an NVMe SSD, 5 s clips, frontend export). {TIMES_HEAD}
 
-{TABLE}
+{TABLE}{TIMES_NOTES}
 
 **Tips**
 - Only want some choices? ComfyUI still checks every loader: point a red loader at any file you have in that folder. It never loads unless your Mode, Speed, Upscale or Frame interpolation uses it.

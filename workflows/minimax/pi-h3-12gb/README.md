@@ -24,8 +24,8 @@ Full HD), **Frame interpolation 2x** (RIFE, beta), and one **Speed** dropdown in
 **pi-H3 4 steps** (default), pi-H3 2 steps, MiniMax turbo, Pika Flex (6 steps), Pika Flex Turbo (4 steps), none (20
 steps). Each choice sets up its own LoRA or adapter, shift, schedule, sampler and decode, and only its own files load.
 
-- **Beta: not run yet.** It went up before its tests; every mode and choice below is **not tested yet**. The test runs come next,
-  and this table gets the times (or the fixes) as they finish.
+- **Tested on 6 Dec 2026** on my RTX 3060: every mode with pi-H3 4 and 2 steps, and the other choices in the table below. Every output had 124 frames, 24 fps, sound and the size in the table.
+- **Same video as the stable files** (every frame and the sound, same seed): pi-H3 4 and 2 steps gave the same video as [v1.2.0](The_frizzy1_pi-h3-12gb_v1.2.0.json) (T2V at 0.4 Upscale Off and at 0.9 RelayVSR 2x). MiniMax turbo and the Pika choices gave the same video as [MiniMax H3 Ultimate v2.7.0](../h3-ultimate-12gb): T2V 0.9 RelayVSR 2x (MiniMax turbo, Pika Flex, Pika Flex Turbo); T2V 0.4 Upscale Off (MiniMax turbo, Pika Flex, Pika Flex Turbo); I2V 0.9 RelayVSR 2x (MiniMax turbo, Pika Flex, Pika Flex Turbo); R2V 0.9 RelayVSR 2x (Pika Flex).
 - **Needs ComfyUI-piFlow**, like v1.2.0. Want no custom nodes at all? Use [MiniMax H3 Ultimate](../h3-ultimate-12gb).
 - **pi-H3 on R2V, Multiframe and ControlNet is beta:** those modes run on H3's Ref2VA model, and piFlow's docs say the
   pi-H3 adapters are made for the FL2VA model.
@@ -34,17 +34,23 @@ steps). Each choice sets up its own LoRA or adapter, shift, schedule, sampler an
 
 <p align="center"><img src="samples/workflow-beta.png" width="96%" alt="pi-H3 v2.0.0-beta: How to use, Downloads and Inputs notes, the input boxes, the pi-H3 beta node with the Speed dropdown, Result"></p>
 
-| Mode | pi-H3 4 steps | pi-H3 2 steps | MiniMax turbo | Pika Flex | Pika Flex Turbo |
-|---|---|---|---|---|---|
-| T2V, 0.9, RelayVSR 2x | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| T2V, 0.4, Upscale Off | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| I2V (start frame) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| Last frame | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| First + last frame | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| R2V, 2 pictures (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| Multiframe (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| ControlNet (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
-| Extend | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+**My RTX 3060 times** (12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 with `--use-ck-attention`, models on an NVMe SSD, 5 s clips, frontend export). Tested 6 Dec 2026. Two times = the first run of that setting / the same setting again with another seed. (U) = run on MiniMax H3 Ultimate v2.7.0, which has the same nodes for that Speed.
+
+| Run | You get | pi-H3 4 steps | pi-H3 2 steps | MiniMax turbo | Pika Flex | Pika Flex Turbo |
+|---|---|---|---|---|---|---|
+| T2V, Megapixels 0.9, RelayVSR 2x (the default) | 1280x736 | 79.4 s / 58.8 s | 62.1 s / 39.4 s | 113.3 s | 79.9 s | 62.4 s |
+| T2V, Megapixels 0.4, Upscale Off | 864x480 | 82.5 s / 61.1 s | 45.6 s / 33.8 s | 154.1 s | 113.0 s | 81.6 s |
+| I2V, a square picture as first frame, 0.9, RelayVSR 2x | 960x960 | 88.4 s / 57.9 s | 68.6 s / 43.6 s | 112.3 s | 81.0 s | 63.7 s |
+| I2V, a square picture as first frame, 0.4, Upscale Off | 640x640 | 78.1 s | 38.1 s | 144.7 s | 110.0 s | 76.5 s |
+| Last frame, 0.9, RelayVSR 2x | 1280x736 | 89.9 s / 59.7 s | 51.0 s | 119.4 s / 100.1 s (U) | 83.1 s (U) | 63.9 s (U) |
+| First + last frame (a 16:9 first frame), 0.9, RelayVSR 2x | 1312x736 | 82.3 s / 64.6 s | 56.0 s | 126.2 s / 113.9 s (U) | 93.3 s (U) | 72.9 s (U) |
+| R2V, 2 reference pictures, 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 91.0 s / 65.1 s | 50.5 s / 42.8 s | 83.3 s / 68.1 s (U) | 101.0 s | 66.8 s / 67.1 s (U) |
+| Multiframe, 3 guide frames, 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 67.9 s / 59.6 s | 43.3 s | 79.8 s / 67.1 s (U) | 84.9 s (U) | 65.6 s (U) |
+| ControlNet (pose), 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 205.7 s / 81.4 s | 70.5 s | 203.9 s / 90.9 s (U) | 110.2 s (U) | 89.2 s (U) |
+| Extend a 5 s clip, 0.9, RelayVSR 2x | 1280x736 | 76.7 s / 62.4 s | 57.5 s | 145.1 s / 111.3 s (U) | 89.8 s (U) | 68.8 s (U) |
+
+- **R2V with pi-H3 (beta) next to Ultimate's MiniMax turbo, same size:** 1280x736 (0.9, RelayVSR 2x): pi-H3 4 steps 91.0 s / 65.1 s, 2 steps 50.5 s / 42.8 s, MiniMax turbo 83.3 s / 68.1 s. 864x480 (0.4, Upscale Off): pi-H3 4 steps 89.6 s, 2 steps 41.3 s, MiniMax turbo 105.0 s.
+- **ControlNet:** the first run (205.7 s) includes reading the pose from all 124 frames of the video; the runs after it took the pose from ComfyUI's cache (the same video).
 
 ## pi-H3 1.5 (new in v1.2.0)
 

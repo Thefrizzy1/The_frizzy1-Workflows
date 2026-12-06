@@ -16,7 +16,7 @@ straight after ("again"). The jobs ran one after another without unloading, so a
 encoder loaded from the job before. Time = ComfyUI execution start to finish; VRAM = whole GPU, highest `nvidia-smi`
 reading per second; RAM = the ComfyUI process. 5 s clips, 24 fps with sound; every output checked for 124 frames,
 24 fps, sound and size. Outputs compared frame by frame (`framemd5`) and by the decoded sound: Ultimate v2.7.0's
-default = v2.6.0, its Pika choices = Pika H3 Flex v2.1.0.
+default = v2.6.0, its Pika choices = Pika H3 Flex v2.1.0; the pi-H3 beta's pi-H3 choices = pi-H3 v1.2.0, its MiniMax turbo and Pika choices = Ultimate v2.7.0.
 
 | Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
 |---|---|---|---|---|---|
@@ -70,6 +70,54 @@ default = v2.6.0, its Pika choices = Pika H3 Flex v2.1.0.
 | minimax/h3-ultimate-12gb v2.7.0 | Extend a 5 s clip, 0.9, RelayVSR 2x, MiniMax turbo, seed 43, again | 1280x736, 124 frames | 1:51 | 11621 MiB | 18.84 GB |
 | minimax/h3-ultimate-12gb v2.7.0 | Extend a 5 s clip, 0.9, RelayVSR 2x, Pika Flex, seed 42 | 1280x736, 124 frames | 1:30 | 11592 MiB | 18.85 GB |
 | minimax/h3-ultimate-12gb v2.7.0 | Extend a 5 s clip, 0.9, RelayVSR 2x, Pika Flex Turbo, seed 42 | 1280x736, 124 frames | 1:09 | 11626 MiB | 19.21 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:19 | 11720 MiB | 20.12 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 0:59 | 11834 MiB | 13.59 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 1:02 | 11611 MiB | 16.82 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), pi-H3 2 steps, seed 43, again | 1280x736, 124 frames | 0:39 | 11615 MiB | 13.85 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), MiniMax turbo, seed 42 | 1280x736, 124 frames | 1:53 | 11647 MiB | 23.13 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), Pika Flex, seed 42 | 1280x736, 124 frames | 1:20 | 11598 MiB | 21.65 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.9, RelayVSR 2x (the default), Pika Flex Turbo, seed 42 | 1280x736, 124 frames | 1:02 | 11616 MiB | 22.43 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, pi-H3 4 steps, seed 42 | 864x480, 124 frames | 1:22 | 11725 MiB | 20.01 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, pi-H3 4 steps, seed 43, again | 864x480, 124 frames | 1:01 | 11617 MiB | 20.06 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, pi-H3 2 steps, seed 42 | 864x480, 124 frames | 0:46 | 11610 MiB | 13.33 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, pi-H3 2 steps, seed 43, again | 864x480, 124 frames | 0:34 | 11621 MiB | 13.76 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, MiniMax turbo, seed 42 | 864x480, 124 frames | 2:34 | 11675 MiB | 14.47 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, Pika Flex, seed 42 | 864x480, 124 frames | 1:53 | 11653 MiB | 13.41 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | T2V, Megapixels 0.4, Upscale Off, Pika Flex Turbo, seed 42 | 864x480, 124 frames | 1:22 | 11615 MiB | 12.32 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 960x960, 124 frames | 1:28 | 11668 MiB | 21.41 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 960x960, 124 frames | 0:58 | 11781 MiB | 10.06 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 960x960, 124 frames | 1:09 | 11643 MiB | 17.07 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 43, again | 960x960, 124 frames | 0:44 | 11604 MiB | 17.54 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, MiniMax turbo, seed 42 | 960x960, 124 frames | 1:52 | 11592 MiB | 13.19 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, Pika Flex, seed 42 | 960x960, 124 frames | 1:21 | 11608 MiB | 13.03 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.9, RelayVSR 2x, Pika Flex Turbo, seed 42 | 960x960, 124 frames | 1:04 | 11601 MiB | 13.54 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.4, Upscale Off, pi-H3 4 steps, seed 42 | 640x640, 124 frames | 1:18 | 11619 MiB | 19.19 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.4, Upscale Off, pi-H3 2 steps, seed 42 | 640x640, 124 frames | 0:38 | 11593 MiB | 17.17 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.4, Upscale Off, MiniMax turbo, seed 42 | 640x640, 124 frames | 2:25 | 12000 MiB | 16.65 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.4, Upscale Off, Pika Flex, seed 42 | 640x640, 124 frames | 1:50 | 11605 MiB | 14.72 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | I2V, a square picture as first frame, 0.4, Upscale Off, Pika Flex Turbo, seed 42 | 640x640, 124 frames | 1:16 | 11602 MiB | 13.83 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Last frame, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:30 | 11621 MiB | 17.57 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Last frame, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:00 | 11794 MiB | 16.77 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Last frame, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 0:51 | 11585 MiB | 13.08 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | First + last frame (a 16:9 first frame), 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1312x736, 124 frames | 1:22 | 11722 MiB | 17.05 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | First + last frame (a 16:9 first frame), 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1312x736, 124 frames | 1:05 | 11770 MiB | 18.3 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | First + last frame (a 16:9 first frame), 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1312x736, 124 frames | 0:56 | 11595 MiB | 16.98 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:31 | 11679 MiB | 20.46 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:05 | 11865 MiB | 17.48 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 0:50 | 11622 MiB | 21.45 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 43, again | 1280x736, 124 frames | 0:43 | 11623 MiB | 20.07 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, Pika Flex, seed 42 | 1280x736, 124 frames | 1:41 | 11619 MiB | 21.11 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 4 steps, seed 42 | 864x480, 124 frames | 1:30 | 11603 MiB | 19.47 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 2 steps, seed 42 | 864x480, 124 frames | 0:41 | 11598 MiB | 18.16 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:08 | 11621 MiB | 18.53 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:00 | 11615 MiB | 18.46 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 0:43 | 11588 MiB | 8.56 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | ControlNet (pose), 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 3:26 | 11590 MiB | 17.27 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | ControlNet (pose), 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:21 | 11680 MiB | 16.25 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | ControlNet (pose), 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 1:10 | 11640 MiB | 16.69 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Extend a 5 s clip, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:17 | 11590 MiB | 17.59 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Extend a 5 s clip, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:02 | 11606 MiB | 17.64 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | Extend a 5 s clip, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 0:58 | 11693 MiB | 17.64 GB |
 
 ## Round 7 (2026-12-06): pi-H3 1.0 vs 1.5 adapters and pi-H3 v1.2.0 on the RTX 3060, models on the NVMe
 Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention --cache-classic`,
