@@ -108,7 +108,9 @@ default = v2.6.0, its Pika choices = Pika H3 Flex v2.1.0; the pi-H3 beta's pi-H3
 | minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 43, again | 1280x736, 124 frames | 0:43 | 11623 MiB | 20.07 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.9, RelayVSR 2x, Pika Flex, seed 42 | 1280x736, 124 frames | 1:41 | 11619 MiB | 21.11 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 4 steps, seed 42 | 864x480, 124 frames | 1:30 | 11603 MiB | 19.47 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 4 steps, seed 43, again | 864x480, 124 frames | 1:12 | 11625 MiB | 16.09 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 2 steps, seed 42 | 864x480, 124 frames | 0:41 | 11598 MiB | 18.16 GB |
+| minimax/pi-h3-12gb v2.0.0-beta | R2V, 2 reference pictures, 0.4, Upscale Off, pi-H3 2 steps, seed 43, again | 864x480, 124 frames | 0:40 | 11615 MiB | 18.08 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 42 | 1280x736, 124 frames | 1:08 | 11621 MiB | 18.53 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 4 steps, seed 43, again | 1280x736, 124 frames | 1:00 | 11615 MiB | 18.46 GB |
 | minimax/pi-h3-12gb v2.0.0-beta | Multiframe, 3 guide frames, 0.9, RelayVSR 2x, pi-H3 2 steps, seed 42 | 1280x736, 124 frames | 0:43 | 11588 MiB | 8.56 GB |

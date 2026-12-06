@@ -49,7 +49,7 @@ steps). Each choice sets up its own LoRA or adapter, shift, schedule, sampler an
 | ControlNet (pose), 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 205.7 s / 81.4 s | 70.5 s | 203.9 s / 90.9 s (U) | 110.2 s (U) | 89.2 s (U) |
 | Extend a 5 s clip, 0.9, RelayVSR 2x | 1280x736 | 76.7 s / 62.4 s | 57.5 s | 145.1 s / 111.3 s (U) | 89.8 s (U) | 68.8 s (U) |
 
-- **R2V with pi-H3 (beta) next to Ultimate's MiniMax turbo, same size:** 1280x736 (0.9, RelayVSR 2x): pi-H3 4 steps 91.0 s / 65.1 s, 2 steps 50.5 s / 42.8 s, MiniMax turbo 83.3 s / 68.1 s. 864x480 (0.4, Upscale Off): pi-H3 4 steps 89.6 s, 2 steps 41.3 s, MiniMax turbo 105.0 s.
+- **R2V with pi-H3 (beta) next to Ultimate's MiniMax turbo, same size:** 1280x736 (0.9, RelayVSR 2x): pi-H3 4 steps 91.0 s / 65.1 s, 2 steps 50.5 s / 42.8 s, MiniMax turbo 83.3 s / 68.1 s. 864x480 (0.4, Upscale Off): pi-H3 4 steps 89.6 s / 72.3 s, 2 steps 41.3 s / 40.3 s, MiniMax turbo 105.0 s.
 - **ControlNet:** the first run (205.7 s) includes reading the pose from all 124 frames of the video; the runs after it took the pose from ComfyUI's cache (the same video).
 
 ## pi-H3 1.5 (new in v1.2.0)
