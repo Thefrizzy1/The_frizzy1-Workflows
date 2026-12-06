@@ -30,6 +30,34 @@
       "note": "2.0 GB, LightX2V ref2v turbo 4-step v1.0 (lightx2v/Minimax-h3-Turbo)"
     },
     {
+      "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "2.0 GB, Speed Pika Flex: Pika Flex FL2VA LoRA (official, 6 steps; loader checked in every mode)"
+    },
+    {
+      "name": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "2.0 GB, Speed Pika Flex: Pika Flex Ref2VA LoRA (official, 6 steps; loader checked in every mode)"
+    },
+    {
+      "name": "pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "0.31 GB, Speed Pika Flex Turbo: FL2VA lite LoRA, 4 steps (loader checked in every mode)"
+    },
+    {
+      "name": "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "0.31 GB, Speed Pika Flex Turbo: Ref2VA lite LoRA, 4 steps (loader checked in every mode)"
+    },
+    {
       "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
       "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
       "dest": "text_encoders",

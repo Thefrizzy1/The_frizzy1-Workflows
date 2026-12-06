@@ -1,4 +1,11 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v2.7.0 (2026-12-06)
+- **Speed** dropdown in place of the Turbo switch: **MiniMax turbo LoRA** (default, v2.6.0's Turbo on), **Pika Flex (6 steps)**, **Pika Flex Turbo (4 steps)** or **None** (20 steps, v2.6.0's Turbo off). Picking Pika sets up the Pika LoRA for the mode's H3 model (FL2VA or Ref2VA), Pika's 6-step sigma list or 4 steps `simple` with shift 6 / 12, and the `lcm` sampler, from my Pika H3 Flex v2.1.0 files. The Pika LoRA replaces the turbo LoRA (no stacking). Lazy switches: only the chosen files load. Core nodes only.
+- Same video: MiniMax turbo = v2.6.0 at the same seed (T2V and R2V, frame-identical, same sound); Pika Flex and Pika Flex Turbo = the Pika H3 Flex v2.1.0 files (T2V and R2V).
+- Both Pika choices ran in all 8 modes. Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s), T2V 1280x736 with RelayVSR 2x: MiniMax turbo 110.4 s / 99.3 s, Pika Flex 89.8 s / 80.7 s, Pika Flex Turbo 72.1 s / 61.9 s, None 179.4 s (first run / again). Every mode and speed in the README.
+- Four new loaders (Pika LoRAs, 4.6 GB), checked in every mode: downloads.md and the Downloads note list them.
+- Notes and README: the Speed choices, the new NVMe time table, a link to the pi-H3 beta (this workflow + pi-H3, needs ComfyUI-piFlow). The hard-disk tip is gone (every time is on the NVMe now).
+- v2.6.0 kept in `source/`.
 ## v2.6.0 (2026-12-05)
 - **Upscale** dropdown (was Full HD): Off / **RelayVSR 2x (default)** / Full HD 1088p. **Megapixels is always the size you get.** With RelayVSR 2x, H3 makes the video at half the width and height (rounded up to its 32 px grid), RelayVSR 2x (LightX2V int8, 1 step, core RelayVSR nodes) doubles it and a centre crop of at most 32 px gives your size. Opens at **Megapixels 0.9 = 1280x736 from a 640x384 draft**: 116.0 s on the RTX 3060, against 418.6 s for 1280x736 made by H3 itself.
 - **Frame interpolation 2x, RIFE (beta)**: core `Load Frame Interpolation Model` + `Run Frame Interpolation Model` with Comfy-Org's `rife_v4.25.safetensors` (22.7 MB): 24 fps in, 48 fps out, same sound, after every mode and Upscale option. Off by default. Adds 11.8 s at 1280x736.

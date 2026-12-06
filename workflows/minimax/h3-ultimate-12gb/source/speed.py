@@ -101,15 +101,34 @@ def add_speed(w, g, keys, default, Y):
         return conds[expr]
 
     # ---- 1. the H3 model with the choice's LoRA / adapter (+ its shift), per base model
-    turbo_c = cond(["turbo"], 400, Y)
-    for t in (21, 22, 73):                                     # MiniMax turbo LoRA on/off + its step count
-        g.link(turbo_c, "BOOL", t, "switch", "BOOLEAN")
-    ids = [n["id"] for n in s["nodes"]]
-    if 8 in ids:                                               # the old Turbo primitive has no inputs or outputs left
-        s["nodes"] = [n for n in s["nodes"] if n["id"] != 8]
-        g.N.pop(8)
-    g.N[21]["title"] = "FL2VA: MiniMax turbo LoRA or none"
-    g.N[22]["title"] = "Ref2VA: MiniMax turbo LoRA or none"
+    def drop(nid):
+        for i in g.N[nid].get("inputs", []):
+            if i.get("link") is not None:
+                g.unlink_in(nid, i["name"])
+        assert not any(o.get("links") for o in g.N[nid].get("outputs", [])), nid
+        s["nodes"] = [n for n in s["nodes"] if n["id"] != nid]
+        g.N.pop(nid)
+
+    if "turbo" in idx:
+        turbo_c = cond(["turbo"], 400, Y)
+        for t in (21, 22, 73):                                 # MiniMax turbo LoRA on/off + its step count
+            g.link(turbo_c, "BOOL", t, "switch", "BOOLEAN")
+        g.N[21]["title"] = "FL2VA: MiniMax turbo LoRA or none"
+        g.N[22]["title"] = "Ref2VA: MiniMax turbo LoRA or none"
+    else:                                                      # no MiniMax turbo choice: its LoRA loaders go
+        for t in (21, 22, 73):
+            g.unlink_in(t, "switch")
+            g.N[t]["widgets_values"] = [False]
+        for t in (21, 22):
+            g.unlink_in(t, "on_true")
+        drop(19)
+        drop(20)
+        g.N[21]["title"] = "FL2VA model (no LoRA)"
+        g.N[22]["title"] = "Ref2VA model (no LoRA)"
+        props = g.host.get("properties", {})
+        props["models"] = [m for m in props.get("models", []) if "_turbo_" not in m["name"] or m["name"].startswith("pika")]
+    if 8 in g.N:                                               # the old Turbo primitive has no inputs or outputs left
+        drop(8)
     chain = {0: (21, "output"), 1: (22, "output")}
     x = 900
     for k in keys:
