@@ -1,5 +1,5 @@
 {
-  "id": "2a3c034c-a589-59b0-97d2-411f2cb9904e",
+  "id": "fd929701-aa2b-55d6-b336-80d5372a5abf",
   "revision": 0,
   "last_node_id": 51,
   "last_link_id": 3,
@@ -170,9 +170,9 @@
         "cnr_id": "comfy-core",
         "ver": "0.47.0"
       },
-      "title": "Result (saved to output/pi-H3-1.5)",
+      "title": "Result (saved to output/pi-H3)",
       "widgets_values": [
-        "pi-H3-1.5/video",
+        "pi-H3/video",
         "auto",
         "auto",
         "auto"
@@ -197,9 +197,9 @@
       "properties": {
         "Node name for S&R": "MarkdownNote"
       },
-      "title": "How to use · v1.0.0",
+      "title": "How to use · v1.2.0",
       "widgets_values": [
-        "## How to use · v1.0.0\n\n**What it does:** MiniMax H3 video with sound in **2 or 4 steps** with Lakonik's **pi-H3 1.5** DWD adapter: text to video, or from a start frame, an end frame or both. The adapter predicts the video frames directly at the last step, so there is no VAE decode. pi-H3 1.5 (2 Dec 2026) is the update of the adapters in my pi-H3 workflow: Lakonik says it stays closer to the start frame and flickers less, but needs **detailed prompts**.\n\n**Needs the ComfyUI-piFlow node pack** (Lakonik): install it with the ComfyUI Manager or `git clone https://github.com/Lakonik/ComfyUI-piFlow` into `custom_nodes`, then restart ComfyUI. No newer version is needed for 1.5.\n\n**One node.** Every setting is on the big **pi-H3 1.5 DWD** node. The pictures go in on the left, the video comes out on the right.\n\n1. **Prompt**: write it in MiniMax's own format (the default shows it): `integrated_multimodal_description: [Shot 1] ...` (style, shot, who, what happens, how the camera moves), then `overall_soundscape: ...` and `non_diegetic_music: ...` (or N/A). With a start frame, the first line is `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` Guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Lakonik: short prompts can come out worse than with pi-H3 1.0. English, no negative prompt.\n2. **Use the start frame** (off = text to video) and **Use an end frame**: load the pictures on the left first. The video takes the start frame's shape; the end frame is centre-cropped to the same size.\n3. **Seconds** (5): H3 runs at 24 fps and wants 17k + 5 frames, so the node rounds up: 5 s = 124 frames, 10 s = 243. Every time below is a 5 s clip.\n4. **Aspect ratio** (text to video) + **Megapixels = the size of the video you get** (sides on a 32 px grid): 0.4 = 864x480, 0.9 = 1280x736 at 16:9. With a start frame only Megapixels counts.\n5. **Upscale with RelayVSR 2x** (off): on = H3 makes the video at half the width and height and RelayVSR doubles it, so Megapixels is still the size you get. 0.9 = 1280x736 from a 640x384 draft, 3.5 = 2560x1440 from a 1280x736 draft. The half size is rounded up to H3's 32 px grid and the doubled video is centre-cropped back (at most 32 px). Needs the two RelayVSR files.\n6. **Steps** (2): must match the adapter file. 2 = the 2-step 1.5 file (fastest). For 4 steps download `pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors`, pick it in **pi-H3 1.5 adapter** and set Steps to 4. pi-H3 1.5 uses the same schedule for 2 and 4 steps.\n7. **Sparse attention**: ComfyUI's built-in Sol attention. Saves a few seconds; Lakonik says it visibly degrades pi-H3 videos. Off by default.\n8. **Seed**: fixed. Type a new number for another take.\n9. **Model files**: H3 FL2VA model, pi-H3 1.5 adapter, text encoder, video and audio VAE, RelayVSR 2x model + decoder. Point them at your own folders if ComfyUI shows them red. The pi-H3 1.0 adapters do not belong here (other schedule): use my pi-H3 workflow for those.\n10. **Run**. The video lands in `output/pi-H3-1.5/`.\n\n**Speed:** no published times yet: my first test had the models on a slow hard disk. The 1.5 adapters are the same size as 1.0 (2.2 GB, the same tensors) and run the same number of steps. Every test output (864x480 to 2560x1440, 2 and 4 steps, start frame) had 124 frames at 24 fps with sound.\n\n**Tips:** ComfyUI checks every loader before it runs, also the RelayVSR ones with the switch off: download the two RelayVSR files or point those loaders at any file you have in that folder. Load only one adapter: with both the 2- and the 4-step loaders in one graph ComfyUI loads both and a 2-step run takes twice as long. Out of memory or very slow: close other apps, keep 32 GB of RAM and keep the model files on an SSD.\n\n**All modes, references, Full HD and no custom nodes:** my MiniMax H3 Ultimate workflow: https://github.com/Thefrizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/h3-ultimate-12gb\n"
+        "## How to use · v1.2.0\n\n**What it does:** MiniMax H3 video with sound in **2 or 4 steps** with Lakonik's **pi-H3 1.5** DWD adapter: text to video, or from a start frame, an end frame or both. The adapter predicts the video frames directly at the last step, so there is no VAE decode. New in v1.2.0: the **pi-H3 1.5** adapters (2 Dec 2026). Lakonik says they stay closer to the start frame and flicker less, but need **detailed prompts**.\n\n**Needs the ComfyUI-piFlow node pack** (Lakonik): install it with the ComfyUI Manager or `git clone https://github.com/Lakonik/ComfyUI-piFlow` into `custom_nodes`, then restart ComfyUI. No newer version is needed for v1.2.0.\n\n**One node.** Every setting is on the big **pi-H3** node. The pictures go in on the left, the video comes out on the right.\n\n1. **Prompt**: write it in MiniMax's own format (the default shows it): `integrated_multimodal_description: [Shot 1] ...` (style, shot, who, what happens, how the camera moves), then `overall_soundscape: ...` and `non_diegetic_music: ...` (or N/A). With a start frame, the first line is `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` Guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Lakonik: short prompts can come out worse than with pi-H3 1.0. English, no negative prompt.\n2. **Use the start frame** (off = text to video) and **Use an end frame**: load the pictures on the left first. The video takes the start frame's shape; the end frame is centre-cropped to the same size.\n3. **Seconds** (5): H3 runs at 24 fps and wants 17k + 5 frames, so the node rounds up: 5 s = 124 frames, 10 s = 243. Every time below is a 5 s clip.\n4. **Aspect ratio** (text to video) + **Megapixels = the size of the video you get** (sides on a 32 px grid): 0.4 = 864x480, 0.9 = 1280x736 at 16:9. With a start frame only Megapixels counts.\n5. **Upscale with RelayVSR 2x** (off): on = H3 makes the video at half the width and height and RelayVSR doubles it, so Megapixels is still the size you get. 0.9 = 1280x736 from a 640x384 draft, 3.5 = 2560x1440 from a 1280x736 draft. The half size is rounded up to H3's 32 px grid and the doubled video is centre-cropped back (at most 32 px). Needs the two RelayVSR files.\n6. **Steps** (2): must match the adapter file. 2 = the 2-step 1.5 file (fastest). For 4 steps download `pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors`, pick it in **pi-H3 1.5 adapter** and set Steps to 4. pi-H3 1.5 uses the same schedule for 2 and 4 steps.\n7. **Sparse attention**: ComfyUI's built-in Sol attention. Saves a few seconds; Lakonik says it visibly degrades pi-H3 videos. Off by default.\n8. **Seed**: fixed. Type a new number for another take.\n9. **Model files**: H3 FL2VA model, pi-H3 1.5 adapter, text encoder, video and audio VAE, RelayVSR 2x model + decoder. Point them at your own folders if ComfyUI shows them red. The pi-H3 1.0 adapters (`pi_h3_2step_dwd_...` without 1_5) do not belong here: they need the old schedule, so keep pi-H3 v1.1.0 for those.\n10. **Run**. The video lands in `output/pi-H3/`.\n\n**My RTX 3060 times** (12 GB, 32 GB RAM, ComfyUI 0.47.0 with --use-ck-attention, 5 s, models on an NVMe SSD). First run = after unloading everything, so it includes loading the models; warm = the same job again straight after (another seed).\n\n| Settings | You get | First run | Warm |\n|---|---|---|---|\n| 2 steps, 0.4 | 864x480 | 46.7 s | 36.7 s |\n| 2 steps, 0.9, RelayVSR 2x | 1280x736 | 50.2 s | 41.3 s |\n| 4 steps, 0.9, RelayVSR 2x | 1280x736 | 65.9 s | 61.1 s |\n| 4 steps, 3.5, RelayVSR 2x | 2560x1440 | 277.1 s | 270.8 s |\n| 4 steps, start frame, 0.9, RelayVSR 2x | 960x960 | 65.4 s | 57.8 s |\n\npi-H3 1.5 against 1.0, the same jobs on the NVMe: warm −7.8 s to +0.6 s, first runs the same when repeated. Same speed. First run = after unloading everything, includes loading the models.\n\n**Tips:** ComfyUI checks every loader before it runs, also the RelayVSR ones with the switch off: download the two RelayVSR files or point those loaders at any file you have in that folder. Load only one adapter: with both the 2- and the 4-step loaders in one graph ComfyUI loads both and a 2-step run takes twice as long. Out of memory or very slow: close other apps, keep 32 GB of RAM and keep the model files on an SSD.\n\n**All modes, references, Full HD and no custom nodes:** my MiniMax H3 Ultimate workflow: https://github.com/Thefrizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/h3-ultimate-12gb\n"
       ]
     },
     {
@@ -228,7 +228,7 @@
     },
     {
       "id": 51,
-      "type": "f3d5a1a3-50a4-5445-b00f-cc68c6ce4fb9",
+      "type": "280d2749-11be-5e4e-aadb-ec24c70b61d2",
       "pos": [
         0,
         0
@@ -326,7 +326,7 @@
           }
         },
         {
-          "label": "Steps (2 or 4, must match the 1.5 adapter file)",
+          "label": "Steps (2 or 4, must match the adapter file)",
           "localized_name": "steps",
           "name": "steps",
           "type": "INT",
@@ -437,7 +437,7 @@
           ]
         }
       ],
-      "title": "pi-H3 1.5 DWD (2 or 4 steps)",
+      "title": "pi-H3 (2 or 4 steps)",
       "properties": {
         "models": [
           {
@@ -530,7 +530,7 @@
   "definitions": {
     "subgraphs": [
       {
-        "id": "f3d5a1a3-50a4-5445-b00f-cc68c6ce4fb9",
+        "id": "280d2749-11be-5e4e-aadb-ec24c70b61d2",
         "version": 1,
         "state": {
           "lastGroupId": 5,
@@ -540,7 +540,7 @@
         },
         "revision": 0,
         "config": {},
-        "name": "pi-H3 1.5 DWD (2 or 4 steps)",
+        "name": "pi-H3 (2 or 4 steps)",
         "inputNode": {
           "id": -10,
           "bounding": [
@@ -561,7 +561,7 @@
         },
         "inputs": [
           {
-            "id": "855614df-4ee5-55f6-b8ab-6e193ee7b035",
+            "id": "b6b6b8b2-014a-594b-a7f8-2cdff56faa68",
             "name": "start_frame",
             "type": "IMAGE",
             "linkIds": [
@@ -575,7 +575,7 @@
             ]
           },
           {
-            "id": "fd20325d-a1a3-50a7-82d9-1d15aa514503",
+            "id": "78069b24-7f0e-5d91-a4fb-0faf36ca0cde",
             "name": "end_frame",
             "type": "IMAGE",
             "linkIds": [
@@ -589,7 +589,7 @@
             ]
           },
           {
-            "id": "c2358400-8eb6-5364-a419-adb70c394ca7",
+            "id": "ef93f535-069f-59a7-9583-e8dbb6570935",
             "name": "prompt",
             "type": "STRING",
             "linkIds": [
@@ -603,7 +603,7 @@
             ]
           },
           {
-            "id": "715f420a-7b12-5194-9896-19fd5a6dc42d",
+            "id": "c7b87cb5-cc76-5351-98f4-cf13b2d35cc5",
             "name": "use_start",
             "type": "BOOLEAN",
             "linkIds": [
@@ -617,7 +617,7 @@
             ]
           },
           {
-            "id": "c546afb9-3e47-5318-acf8-408d6fb2017f",
+            "id": "12479f6a-57a0-5622-bbc5-294849d96c95",
             "name": "use_end",
             "type": "BOOLEAN",
             "linkIds": [
@@ -631,7 +631,7 @@
             ]
           },
           {
-            "id": "40683f07-bd40-5e45-93ec-21ff94a95bb0",
+            "id": "f3b281cc-b052-55b0-a48c-3701f6e1d051",
             "name": "seconds",
             "type": "FLOAT",
             "linkIds": [
@@ -645,7 +645,7 @@
             ]
           },
           {
-            "id": "aacf30eb-a6e5-527b-854e-be19501b132a",
+            "id": "8558c90b-552e-58c2-bba4-59d7cdfe57ba",
             "name": "aspect",
             "type": "COMBO",
             "linkIds": [
@@ -659,7 +659,7 @@
             ]
           },
           {
-            "id": "5b69986c-a778-5d4b-94ca-181d08709ab8",
+            "id": "dc87dfde-6556-5085-a6ac-4d127bc3e733",
             "name": "megapixels",
             "type": "FLOAT",
             "linkIds": [
@@ -673,7 +673,7 @@
             ]
           },
           {
-            "id": "ea1f692e-1984-5568-84ed-5efbc9fddb17",
+            "id": "e7f68224-244e-5439-9293-0ec50e83d8f2",
             "name": "upscale",
             "type": "BOOLEAN",
             "linkIds": [
@@ -687,13 +687,13 @@
             ]
           },
           {
-            "id": "f3628f3c-de0e-5969-bafe-e6f5720a4f13",
+            "id": "2fcca0a8-da6d-597f-873b-9fa0b24f3e2d",
             "name": "steps",
             "type": "INT",
             "linkIds": [
               78
             ],
-            "label": "Steps (2 or 4, must match the 1.5 adapter file)",
+            "label": "Steps (2 or 4, must match the adapter file)",
             "localized_name": "steps",
             "pos": [
               0,
@@ -701,7 +701,7 @@
             ]
           },
           {
-            "id": "7d00032b-4b4c-5b79-9dbf-bc91be799a96",
+            "id": "486fa266-401f-5f11-a627-ae130513381a",
             "name": "sparse",
             "type": "BOOLEAN",
             "linkIds": [
@@ -715,7 +715,7 @@
             ]
           },
           {
-            "id": "8310635e-0bad-555c-afa6-f25aae896e1f",
+            "id": "581b4b5a-dd04-5464-83ab-2b3acd46d5ad",
             "name": "seed",
             "type": "INT",
             "linkIds": [
@@ -729,7 +729,7 @@
             ]
           },
           {
-            "id": "8b8f34d7-d423-57f8-8296-cc7903882ac6",
+            "id": "764ceb66-1033-5ef0-b697-e12703f78a74",
             "name": "model",
             "type": "COMBO",
             "linkIds": [
@@ -743,7 +743,7 @@
             ]
           },
           {
-            "id": "6076122e-df3c-5869-9326-4bd160115915",
+            "id": "856e275a-1f3e-554d-b929-0ab53d2a95e1",
             "name": "adapter",
             "type": "COMBO",
             "linkIds": [
@@ -757,7 +757,7 @@
             ]
           },
           {
-            "id": "2fe99700-800f-521f-b8d7-03f190b5acce",
+            "id": "9a0c7271-7232-59d9-8562-4d7ef82a53c4",
             "name": "text_encoder",
             "type": "COMBO",
             "linkIds": [
@@ -771,7 +771,7 @@
             ]
           },
           {
-            "id": "d72aeb76-d65a-5f00-9ef0-d8c3782f3a46",
+            "id": "3fe8a5ee-9411-5a04-998a-4f5ed1e4c074",
             "name": "video_vae",
             "type": "COMBO",
             "linkIds": [
@@ -785,7 +785,7 @@
             ]
           },
           {
-            "id": "cacbf806-54d0-57c6-82f8-91a6379ebcae",
+            "id": "41ec24db-4e88-5cb0-8a7b-631c797e73c1",
             "name": "audio_vae",
             "type": "COMBO",
             "linkIds": [
@@ -799,7 +799,7 @@
             ]
           },
           {
-            "id": "c242ee9a-7e68-5790-8017-1626b85ef7bf",
+            "id": "f8cdd242-f1e2-5937-9d71-82b68af5a981",
             "name": "vsr_model",
             "type": "COMBO",
             "linkIds": [
@@ -813,7 +813,7 @@
             ]
           },
           {
-            "id": "b44ee3a9-8c10-5688-9231-85eb73c209f4",
+            "id": "bd5e8bc6-7b60-596b-b833-f08f086d74ea",
             "name": "vsr_vae",
             "type": "COMBO",
             "linkIds": [
@@ -829,7 +829,7 @@
         ],
         "outputs": [
           {
-            "id": "a5a3e4c8-b821-5d6e-a7e8-5a57adfd44c2",
+            "id": "1e1f639c-434f-5b2e-968d-f3bb4671f5b4",
             "name": "video",
             "type": "VIDEO",
             "linkIds": [
@@ -1186,7 +1186,7 @@
               "cnr_id": "comfy-core",
               "ver": "0.47.0"
             },
-            "title": "Steps (2 = the 2-step 1.5 adapter; 4 needs the 4-step file)",
+            "title": "Steps (2 = the 2-step adapter; 4 needs the 4-step file)",
             "widgets_values": [
               2,
               "fixed"
@@ -3741,7 +3741,7 @@
           },
           {
             "id": 4,
-            "title": "4 · 2 or 4 steps (pi-H3 1.5) + DWD decode",
+            "title": "4 · 2 or 4 steps + DWD decode",
             "bounding": [
               1480,
               -60,

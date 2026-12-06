@@ -17,8 +17,8 @@ Click a file name to download it. Put it in the folder shown (inside `ComfyUI/mo
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
-| all (Steps 2) | `loras/` | [pi_h3_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_2step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |
-| optional (Steps 4) | `loras/` | [pi_h3_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_4step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |
+| all (Steps 2) | `loras/` | [pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |
+| optional (Steps 4) | `loras/` | [pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |
 
 **[Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR)** (Upscale with RelayVSR 2x; ComfyUI checks these loaders even with the switch off, so download them or point the loaders at any file you have in that folder)
 
@@ -27,6 +27,6 @@ Click a file name to download it. Put it in the folder shown (inside `ComfyUI/mo
 | Upscale | `diffusion_models/` | [relayvsr_x2_lightx2v_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) | 5.2 GB |
 | Upscale | `vae/` | [relayvsr_flash_vae_x2_fp32.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) | 0.13 GB |
 
-Total 47.6 GB without the optional 4-step file. Custom nodes: [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow).
+Total 47.6 GB without the optional 4-step file. **Running v1.1.0 already? You only need the new 2.2 GB adapter** (`pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors`, plus the 4-step 1.5 file for Steps 4); the same goes for MiniMax H3 Ultimate v2.6.0. v1.2.0 uses the pi-H3 1.5 adapters; the 1.0 files (`pi_h3_2step_dwd_adapter_...` without `1_5`) are for v1.1.0 in `source/`. Custom nodes: [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow).
 
-_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (v1.1.0)._
+_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (v1.2.0)._

@@ -1,25 +1,28 @@
-"""Builds pi-H3 1.5 DWD (2 or 4 steps) · 12 GB v1.0.0, from ../../pi-h3-12gb/source/make_v1_1.py (pi-H3 v1.1.0).
-Same one node, same RelayVSR 2x switch and "Megapixels = the size you get" rule; only the pi-H3 1.5 parts differ:
-- the pi-H3 1.5 DWD adapters (Lakonik, 2 Dec 2026): pi_h3_1_5_2step / 4step_dwd_adapter_int8_convrot.safetensors
-- the 1.5 schedule from ComfyUI-piFlow's pi-H3-1_5-DWD workflow (commit f259c78): pi-Flow Scheduler min_raw_t 0,
-  max_raw_t 1.0 and final_step_size_scale 0.5 for both 2 and 4 steps (1.0 used 0.93 / 0.96 and 0.6). Everything else in
-  that workflow is the same as the 1.0 one: euler, MiniMaxH3SigmaShift 12 / 3, BasicGuider (CFG 1), DWD Decode.
-- a default prompt in MiniMax's own prompt format (Lakonik: 1.5 is more sensitive to the prompt).
-Needs the ComfyUI-piFlow node pack (no node changes for 1.5: the pack's commits after 4355cc4 only add workflows).
-  python make_v1.py      (run in this folder; writes ../The_frizzy1_pi-h3-1.5-dwd-12gb_v1.0.0.json)
+"""Builds pi-H3 (2 or 4 steps) · 12 GB v1.2.0 (from make_v1_1.py): MiniMax H3 FL2VA + Lakonik's pi-H3 DWD adapter, text /
+first frame / last frame to video with sound in 2 or 4 steps, the video predicted directly by the DWD head (no VAE decode).
+One node with every setting, the "Upscale with RelayVSR 2x" switch, Megapixels = the size you get. Needs ComfyUI-piFlow.
+v1.2.0: the pi-H3 1.5 DWD adapters (Lakonik, 2 Dec 2026): pi_h3_1_5_2step / 4step_dwd_adapter_int8_convrot.safetensors,
+with the 1.5 schedule from ComfyUI-piFlow's pi-H3-1_5-DWD workflow (commit f259c78): pi-Flow Scheduler min_raw_t 0,
+max_raw_t 1.0 and final_step_size_scale 0.5 for both 2 and 4 steps (1.0 used 0.93 / 0.96 and 0.6, so the max_raw_t math
+node is gone). Everything else as v1.1.0: euler, MiniMaxH3SigmaShift 12 / 3, BasicGuider (CFG 1), DWD Decode. Default
+prompt in MiniMax's own prompt format (Lakonik: 1.5 is more sensitive to the prompt). No piFlow node changes for 1.5.
+Only ONE adapter loader: with both the 2- and 4-step loaders in one graph the 2-step run took 95 s instead of 47 s (RTX 3060).
+  python make_v1_2.py      (run in this folder; writes ../The_frizzy1_pi-h3-12gb_v1.2.0.json)
 """
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UP = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(UP, "..", "pika-h3-flex-i2v-12gb", "source"))
-sys.path.insert(0, os.path.join(UP, "..", "pi-h3-12gb", "source"))   # lib.py + object_info.json (ComfyUI 0.47 + piFlow)
+sys.path.insert(0, HERE)   # lib.py + object_info.json (ComfyUI 0.47 + piFlow)
 import lib
 lib.CORE_VER = "0.47.0"
 from lib import Graph
 from onenode import wrap
 
-VER = "1.0.0"
+VER = "1.2.0"
+MEAS = json.load(open(os.path.join(HERE, "measured_v1_2.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "measured_v1_2.json")) else {}
+M = lambda k, d="(not run yet)": MEAS.get(k, d)
 C = "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/"
 FILES = {
     "unet": ("minimax_h3_fl2va_pruned_int8_convrot.safetensors", C + "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors", "diffusion_models"),
@@ -55,7 +58,7 @@ sec = N("PrimitiveFloat", (x, 550), (420, 80), [5.0], title="Seconds (24 fps; 5 
 mp = N("PrimitiveFloat", (x, 680), (420, 80), [0.4], title="Megapixels = the size you get (0.4 = 864x480, 0.9 = 1280x736)")
 res = N("ResolutionSelector", (x, 810), (420, 130), ["16:9 (Widescreen)", 0.4, 32],
         title="Aspect ratio + megapixels → size (x32)", megapixels=(mp, 0))
-steps = N("PrimitiveInt", (x, 990), (420, 80), [2, "fixed"], title="Steps (2 = the 2-step 1.5 adapter; 4 needs the 4-step file)")
+steps = N("PrimitiveInt", (x, 990), (420, 80), [2, "fixed"], title="Steps (2 = the 2-step adapter; 4 needs the 4-step file)")
 sparse = N("PrimitiveBoolean", (x, 1120), (420, 80), [False], title="Sparse attention (Sol, a few s faster, can lose detail)")
 seed = N("PrimitiveInt", (x, 1250), (420, 80), [42, "fixed"], title="Seed (new number = new video)")
 up = N("PrimitiveBoolean", (x, 1380), (420, 80), [False], title="Upscale with RelayVSR 2x (Megapixels stays the size you get)")
@@ -122,15 +125,15 @@ pick = N("ComfySwitchNode", (x, 1110), (420, 100), [False], title="Frames that g
          on_false=(dwd, 0), on_true=(fit, 0), switch=(up, 0))
 cv = N("CreateVideo", (2000, 280), (420, 160), [24, "auto", "sRGB", "auto", "none"], title="Frames + sound → video (24 fps)",
        images=(pick, 0), audio=(adec, 0))
-save = N("SaveVideo", (720, 0), (700, 640), ["pi-H3-1.5/video", "auto", "auto", "auto"], title="Result (saved to output/pi-H3-1.5)", video=(cv, 0))
+save = N("SaveVideo", (720, 0), (700, 640), ["pi-H3/video", "auto", "auto", "auto"], title="Result (saved to output/pi-H3)", video=(cv, 0))
 
 HOWTO = f"""## How to use · v{VER}
 
-**What it does:** MiniMax H3 video with sound in **2 or 4 steps** with Lakonik's **pi-H3 1.5** DWD adapter: text to video, or from a start frame, an end frame or both. The adapter predicts the video frames directly at the last step, so there is no VAE decode. pi-H3 1.5 (2 Dec 2026) is the update of the adapters in my pi-H3 workflow: Lakonik says it stays closer to the start frame and flickers less, but needs **detailed prompts**.
+**What it does:** MiniMax H3 video with sound in **2 or 4 steps** with Lakonik's **pi-H3 1.5** DWD adapter: text to video, or from a start frame, an end frame or both. The adapter predicts the video frames directly at the last step, so there is no VAE decode. New in v{VER}: the **pi-H3 1.5** adapters (2 Dec 2026). Lakonik says they stay closer to the start frame and flicker less, but need **detailed prompts**.
 
-**Needs the ComfyUI-piFlow node pack** (Lakonik): install it with the ComfyUI Manager or `git clone https://github.com/Lakonik/ComfyUI-piFlow` into `custom_nodes`, then restart ComfyUI. No newer version is needed for 1.5.
+**Needs the ComfyUI-piFlow node pack** (Lakonik): install it with the ComfyUI Manager or `git clone https://github.com/Lakonik/ComfyUI-piFlow` into `custom_nodes`, then restart ComfyUI. No newer version is needed for v{VER}.
 
-**One node.** Every setting is on the big **pi-H3 1.5 DWD** node. The pictures go in on the left, the video comes out on the right.
+**One node.** Every setting is on the big **pi-H3** node. The pictures go in on the left, the video comes out on the right.
 
 1. **Prompt**: write it in MiniMax's own format (the default shows it): `integrated_multimodal_description: [Shot 1] ...` (style, shot, who, what happens, how the camera moves), then `overall_soundscape: ...` and `non_diegetic_music: ...` (or N/A). With a start frame, the first line is `For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.` Guide: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md . Lakonik: short prompts can come out worse than with pi-H3 1.0. English, no negative prompt.
 2. **Use the start frame** (off = text to video) and **Use an end frame**: load the pictures on the left first. The video takes the start frame's shape; the end frame is centre-cropped to the same size.
@@ -140,10 +143,20 @@ HOWTO = f"""## How to use · v{VER}
 6. **Steps** (2): must match the adapter file. 2 = the 2-step 1.5 file (fastest). For 4 steps download `pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors`, pick it in **pi-H3 1.5 adapter** and set Steps to 4. pi-H3 1.5 uses the same schedule for 2 and 4 steps.
 7. **Sparse attention**: ComfyUI's built-in Sol attention. Saves a few seconds; Lakonik says it visibly degrades pi-H3 videos. Off by default.
 8. **Seed**: fixed. Type a new number for another take.
-9. **Model files**: H3 FL2VA model, pi-H3 1.5 adapter, text encoder, video and audio VAE, RelayVSR 2x model + decoder. Point them at your own folders if ComfyUI shows them red. The pi-H3 1.0 adapters do not belong here (other schedule): use my pi-H3 workflow for those.
-10. **Run**. The video lands in `output/pi-H3-1.5/`.
+9. **Model files**: H3 FL2VA model, pi-H3 1.5 adapter, text encoder, video and audio VAE, RelayVSR 2x model + decoder. Point them at your own folders if ComfyUI shows them red. The pi-H3 1.0 adapters (`pi_h3_2step_dwd_...` without 1_5) do not belong here: they need the old schedule, so keep pi-H3 v1.1.0 for those.
+10. **Run**. The video lands in `output/pi-H3/`.
 
-**Speed:** no published times yet: my first test had the models on a slow hard disk. The 1.5 adapters are the same size as 1.0 (2.2 GB, the same tensors) and run the same number of steps. Every test output (864x480 to 2560x1440, 2 and 4 steps, start frame) had 124 frames at 24 fps with sound.
+**My RTX 3060 times** (12 GB, 32 GB RAM, ComfyUI 0.47.0 with --use-ck-attention, 5 s, models on an NVMe SSD). First run = after unloading everything, so it includes loading the models; warm = the same job again straight after (another seed).
+
+| Settings | You get | First run | Warm |
+|---|---|---|---|
+| 2 steps, 0.4 | 864x480 | {M('v2_04')} | {M('v2_04_warm')} |
+| 2 steps, 0.9, RelayVSR 2x | 1280x736 | {M('v2_09_vsr')} | {M('v2_09_vsr_warm')} |
+| 4 steps, 0.9, RelayVSR 2x | 1280x736 | {M('v4_09_vsr')} | {M('v4_09_vsr_warm')} |
+| 4 steps, 3.5, RelayVSR 2x | 2560x1440 | {M('v4_35_vsr')} | {M('v4_35_vsr_warm')} |
+| 4 steps, start frame, 0.9, RelayVSR 2x | 960x960 | {M('v4_start09_vsr')} | {M('v4_start09_vsr_warm')} |
+
+{M('speed_line', '')}
 
 **Tips:** ComfyUI checks every loader before it runs, also the RelayVSR ones with the switch off: download the two RelayVSR files or point those loaders at any file you have in that folder. Load only one adapter: with both the 2- and the 4-step loaders in one graph ComfyUI loads both and a 2-step run takes twice as long. Out of memory or very slow: close other apps, keep 32 GB of RAM and keep the model files on an SSD.
 
@@ -178,7 +191,7 @@ for gr, (t, ids, col, wd) in enumerate([
         ("1 · Settings (shown on the node outside)", [prompt, up], "#3f789e", 460),
         ("2 · Models + the pi-H3 adapter", [unet, msw], "#335", 460),
         ("3 · Frames, size (Megapixels = the size you get) and length", [sc, frames], "#3f5159", 920),
-        ("4 · 2 or 4 steps (pi-H3 1.5) + DWD decode", [i2v, cv], "#a1309b", 960),
+        ("4 · 2 or 4 steps + DWD decode", [i2v, cv], "#a1309b", 960),
         ("5 · Upscale with RelayVSR 2x (only loads and runs when switched on)", [vsr, pick], "#8AA", 460)]):
     x0 = min(n["pos"][0] for n in ids) - 20
     g.group(t, [x0, -60, wd, 1560], col)
@@ -193,7 +206,7 @@ S = [(prompt["id"], 0, "value", "prompt", "Prompt (detailed, MiniMax's format, E
      (res["id"], 0, "aspect_ratio", "aspect", "Aspect ratio (text to video; a start frame keeps its shape)"),
      (mp["id"], 0, "value", "megapixels", "Megapixels = the size you get (0.4 = 864x480, 0.9 = 1280x736; x32)"),
      (up["id"], 0, "value", "upscale", "Upscale with RelayVSR 2x (Megapixels stays the size you get)"),
-     (steps["id"], 0, "value", "steps", "Steps (2 or 4, must match the 1.5 adapter file)"),
+     (steps["id"], 0, "value", "steps", "Steps (2 or 4, must match the adapter file)"),
      (sparse["id"], 0, "value", "sparse", "Sparse attention (Sol, a few s faster)"),
      (seed["id"], 0, "value", "seed", "Seed (new number = new video)"),
      (unet["id"], 0, "unet_name", "model", "H3 FL2VA model"),
@@ -203,13 +216,13 @@ S = [(prompt["id"], 0, "value", "prompt", "Prompt (detailed, MiniMax's format, E
      (avae["id"], 0, "vae_name", "audio_vae", "Audio VAE"),
      (vsr["id"], 0, "unet_name", "vsr_model", "RelayVSR 2x model (Upscale)"),
      (vsrvae["id"], 0, "vae_name", "vsr_vae", "RelayVSR 2x decoder (Upscale)")]
-hosts = [dict(key="main", title="pi-H3 1.5 DWD (2 or 4 steps)", ids=main_ids, settings=S,
+hosts = [dict(key="main", title="pi-H3 (2 or 4 steps)", ids=main_ids, settings=S,
               names={(start["id"], 0): ("start_frame", "Start frame"), (end["id"], 0): ("end_frame", "End frame"),
                      (cv["id"], 0): ("video", "Video with sound")})]
 layout = {start["id"]: [-700, 0, 520, 560], end["id"]: [-700, 620, 520, 560], "main": [0, 0, 620, 1000],
           save["id"]: [700, 0, 700, 640], howto["id"]: [-1500, 0, 700, 1300], dl["id"]: [-1500, 1360, 700, 700]}
 out, hid = wrap(w, hosts, layout, {"inputs": [(start["id"], "image"), (end["id"], "image")] + [("main", s[3]) for s in S[:10]],
-                                   "outputs": [save["id"]]}, "pi-h3-1.5-dwd-12gb-v1")
-dst = os.path.join(UP, f"The_frizzy1_pi-h3-1.5-dwd-12gb_v{VER}.json")
+                                   "outputs": [save["id"]]}, "pi-h3-12gb-v1")
+dst = os.path.join(UP, f"The_frizzy1_pi-h3-12gb_v{VER}.json")
 json.dump(out, open(dst, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
 print("wrote", os.path.basename(dst), hid)

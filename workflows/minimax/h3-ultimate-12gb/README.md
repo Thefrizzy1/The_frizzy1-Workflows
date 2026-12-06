@@ -174,7 +174,7 @@ number in a range is usually the first run, which includes loading the model.
 
 **pi-H3 1.5 (newer than the video):** Lakonik released new pi-H3 1.5 adapters on 2 Dec 2026, the same size as 1.0.
 Lakonik says they drift less from the start frame and flicker less, but need detailed prompts in MiniMax's format.
-They have their own workflow: [pi-H3 1.5 DWD · 12 GB](../pi-h3-1.5-dwd-12gb) (needs ComfyUI-piFlow, like pi-H3).
+My [pi-H3](../pi-h3-12gb) workflow uses them from v1.2.0 on (needs ComfyUI-piFlow); on my RTX 3060 with the models on an NVMe SSD they ran as fast as 1.0.
 
 **What I'd install (from the video):** at 480p stay on H3 turbo (this workflow). From 720p up, pi-H3 at 4 steps. Short
 on disk: w6a8 in this workflow. An 8 GB card: FastH3 Trim.

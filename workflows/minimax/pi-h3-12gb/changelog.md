@@ -1,4 +1,12 @@
 # Changelog - pi-H3 (2 or 4 steps) · 12 GB
+## v1.2.0 (2026-12-06)
+- **pi-H3 1.5** adapters (Lakonik, 2 Dec 2026) replace the 1.0 ones: `pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors` (and `pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors` for Steps 4). Coming from v1.1.0 you only need the new 2.2 GB adapter.
+- The 1.5 schedule from ComfyUI-piFlow's `pi-H3-1_5-DWD` workflow: pi-Flow Scheduler max_raw_t 1.0 and final step 0.5 for both 2 and 4 steps (1.0: 0.93 / 0.96 and 0.6), so the max_raw_t math node is gone. Everything else as v1.1.0: one node, the Upscale with RelayVSR 2x switch, Megapixels = the size you get, text to video, start frame, end frame, both.
+- Default prompt in MiniMax's own prompt format: Lakonik says 1.5 is more sensitive to the prompt and wants detailed prompts. The README explains the format.
+- Replaces the separate pi-H3 1.5 DWD workflow of 5 Dec (removed; same graph).
+- Same speed as 1.0 (RTX 3060, models on an NVMe SSD, the same jobs with both adapters): warm runs −7.8 s to +0.6 s against 1.0, the H3 sampler within 4 s. In the first pass 3 of the 1.5 first runs were 12.0 to 14.3 s slower outside the H3 steps; run again they matched 1.0.
+- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s) through the ComfyUI frontend export, warm: 2 steps 864x480 36.7 s, 2 steps 1280x736 with RelayVSR 41.3 s, 4 steps 1280x736 with RelayVSR 61.1 s, 4 steps start frame 960x960 with RelayVSR 57.8 s, 4 steps 2560x1440 with RelayVSR 270.8 s; end frame and start + end frame at 864x480 / 640x640 once each. Every output 124 frames, 24 fps, with sound.
+- v1.1.0 (1.0 adapters) kept in `source/`.
 ## v1.1.0 (2026-12-05)
 - **Upscale with RelayVSR 2x** is a switch on the node (was a separate bypassed node that doubled the size). **Megapixels stays the size you get**: with the switch on, H3 makes half the width and height (rounded up to its 32 px grid), RelayVSR 2x doubles it and a centre crop of at most 32 px gives your size. 0.9 = 1280x736 from a 640x384 draft, 3.5 = 2560x1440 from 1280x736.
 - With the switch on, the start and end frames go in at the half size H3 makes (centre crop, no stretching).

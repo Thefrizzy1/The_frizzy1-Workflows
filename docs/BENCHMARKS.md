@@ -8,6 +8,60 @@ outputs are in the videos.
 - **Desktop:** RTX 3060 **12 GB** · Ryzen 5 5600X · 32 GB RAM
 - **Server (round 4 only):** RTX PRO 4000 Blackwell **24 GB** · 64 GB RAM
 
+## Round 7 (2026-12-06): pi-H3 1.0 vs 1.5 adapters and pi-H3 v1.2.0 on the RTX 3060, models on the NVMe
+Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention --cache-classic`,
+**every model file read from the NVMe SSD** (every model path resolved to the NVMe copies; Windows' disk counters: 0.03
+GB read from the hard disk over these runs). Every job is the saved workflow file loaded in the ComfyUI frontend and
+exported from there, with only the settings in the row changed; the same prompt and seeds for 1.0 and 1.5. For every
+setting: everything unloaded (ComfyUI's `/free`), an untimed job that loads the text encoder and encodes the prompt,
+then seed 42 (first run: loads H3, the adapter and RelayVSR) and seed 43 straight after (warm); 1.0 first, then 1.5,
+then the v1.2.0 runs, then two repeats per adapter. The 1.0 and 1.5 adapter files hold the same tensors, so a step costs
+the same. Time = ComfyUI execution start to finish; VRAM = whole GPU, highest `nvidia-smi` reading per second; RAM = the
+ComfyUI process. 5 s clips, 24 fps with sound.
+
+| Workflow | Job | Output | Time | Peak VRAM | Peak RAM |
+|---|---|---|---|---|---|
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 2 steps, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 0:46 | 11588 MiB | 20.97 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 2 steps, 0.4, Upscale off, seed 43, warm | 864x480, 124 frames | 0:34 | 11615 MiB | 21.12 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 2 steps, 0.4, Upscale off, repeat, seed 42, first run | 864x480, 124 frames | 0:47 | 11578 MiB | 20.7 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 2 steps, 0.4, Upscale off, repeat, seed 43, warm | 864x480, 124 frames | 0:36 | 11627 MiB | 20.74 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 2 steps, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 0:59 | 11594 MiB | 21.21 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 2 steps, 0.4, Upscale off, seed 43, warm | 864x480, 124 frames | 0:34 | 11637 MiB | 21.23 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 2 steps, 0.4, Upscale off, repeat, seed 42, first run | 864x480, 124 frames | 0:47 | 11627 MiB | 20.91 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 2 steps, 0.4, Upscale off, repeat, seed 43, warm | 864x480, 124 frames | 0:36 | 11628 MiB | 20.84 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 1:14 | 11601 MiB | 20.88 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 0.4, Upscale off, seed 43, warm | 864x480, 124 frames | 1:03 | 11603 MiB | 21.1 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 1:14 | 11633 MiB | 20.93 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 0.4, Upscale off, seed 43, warm | 864x480, 124 frames | 1:04 | 11625 MiB | 21.11 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run (includes loading) | 1280x736, 124 frames | 1:06 | 11609 MiB | 21.13 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 43, warm | 1280x736, 124 frames | 1:04 | 11624 MiB | 21.26 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run (includes loading) | 1280x736, 124 frames | 1:07 | 11633 MiB | 20.79 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 43, warm | 1280x736, 124 frames | 0:56 | 11716 MiB | 22.42 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, start frame, 0.9, RelayVSR 2x, seed 42, first run (includes loading) | 960x960, 124 frames | 1:04 | 11593 MiB | 20.64 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, start frame, 0.9, RelayVSR 2x, seed 43, warm | 960x960, 124 frames | 0:56 | 11619 MiB | 20.56 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, start frame, 0.9, RelayVSR 2x, repeat, seed 42, first run | 960x960, 124 frames | 1:06 | 11601 MiB | 21.33 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, start frame, 0.9, RelayVSR 2x, repeat, seed 43, warm | 960x960, 124 frames | 0:57 | 11620 MiB | 23.13 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, start frame, 0.9, RelayVSR 2x, seed 42, first run (includes loading) | 960x960, 124 frames | 1:16 | 11727 MiB | 20.64 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, start frame, 0.9, RelayVSR 2x, seed 43, warm | 960x960, 124 frames | 0:55 | 11593 MiB | 22.4 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, start frame, 0.9, RelayVSR 2x, repeat, seed 42, first run | 960x960, 124 frames | 1:06 | 11619 MiB | 21.12 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, start frame, 0.9, RelayVSR 2x, repeat, seed 43, warm | 960x960, 124 frames | 0:58 | 11625 MiB | 24.22 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 42, first run (includes loading) | 2560x1440, 124 frames | 4:34 | 11615 MiB | 23.1 GB |
+| minimax/pi-h3-12gb v1.1.0 (pi-H3 1.0) | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 43, warm | 2560x1440, 124 frames | 4:34 | 11619 MiB | 13.08 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 42, first run (includes loading) | 2560x1440, 124 frames | 4:48 | 11620 MiB | 24.63 GB |
+| pi-H3 1.5 adapters (v1.2.0's graph) | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 43, warm | 2560x1440, 124 frames | 4:29 | 11629 MiB | 13.26 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 0:47 | 11614 MiB | 20.84 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, 0.4, Upscale off, seed 43, warm | 864x480, 124 frames | 0:37 | 11625 MiB | 21.87 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run (includes loading) | 1280x736, 124 frames | 0:50 | 11596 MiB | 21.7 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, 0.9, RelayVSR 2x (640x384 draft), seed 43, warm | 1280x736, 124 frames | 0:41 | 11616 MiB | 23.26 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 42, first run (includes loading) | 1280x736, 124 frames | 1:06 | 11605 MiB | 21.42 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, 0.9, RelayVSR 2x (640x384 draft), seed 43, warm | 1280x736, 124 frames | 1:01 | 11655 MiB | 22.78 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, start frame, 0.9, RelayVSR 2x, seed 42, first run (includes loading) | 960x960, 124 frames | 1:05 | 11627 MiB | 21.58 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, start frame, 0.9, RelayVSR 2x, seed 43, warm | 960x960, 124 frames | 0:58 | 11627 MiB | 24.53 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 42, first run (includes loading) | 2560x1440, 124 frames | 4:37 | 11632 MiB | 23.59 GB |
+| minimax/pi-h3-12gb v1.2.0 | 4 steps, 3.5, RelayVSR 2x (1280x736 draft), seed 43, warm | 2560x1440, 124 frames | 4:31 | 11617 MiB | 13.93 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, end frame, 0.4, Upscale off, seed 42, first run (includes loading) | 864x480, 124 frames | 0:49 | 11604 MiB | 20.32 GB |
+| minimax/pi-h3-12gb v1.2.0 | 2 steps, start + end frame, 0.4, Upscale off, seed 42, first run (includes loading) | 640x640, 124 frames | 0:50 | 11617 MiB | 20.67 GB |
+
 ## Round 6 (2026-12-04/05): MiniMax H3 Ultimate v2.6.0 and pi-H3 v1.1.0 on the RTX 3060, ComfyUI 0.47.0
 Desktop: RTX 3060 12 GB, Ryzen 5 5600X, 32 GB RAM, ComfyUI 0.47.0 portable, `--use-ck-attention`, models on the NVMe.
 Every job is the saved workflow file loaded in the ComfyUI frontend and exported from there, with only the input files
