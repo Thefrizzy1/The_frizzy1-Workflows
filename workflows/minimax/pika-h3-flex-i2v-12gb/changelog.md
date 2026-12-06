@@ -1,4 +1,12 @@
-# Changelog - Pika H3 Flex I2V · 12 GB
+# Changelog - Pika H3 Flex · 12 GB
+
+## v3.0.0 (2026-12-06)
+- **One workflow for every H3 mode:** `The_frizzy1_pika-h3-flex-12gb_v3.0.0.json` is my MiniMax H3 Ultimate graph (v2.6.0) with Pika's sampling in place of the MiniMax turbo LoRA: T2V, I2V, last frame, first + last frame, R2V, Multiframe, ControlNet (pose) and Extend, all with sound; Upscale Off / RelayVSR 2x / Full HD, Frame interpolation 2x (RIFE, beta), Sparse attention and your two LoRA slots. Core nodes only.
+- **Speed** dropdown: **Pika Flex (6 steps)** (default): the Flex LoRA for the mode's H3 model (`pika_h3_flex_fl2va_v1` or `pika_h3_flex_ref2va_v1`), Pika's 6-step sigma list, `lcm`, CFG 1. **Pika Flex Turbo (4 steps)**: the Turbo lite LoRAs, 4 steps `simple`, shift 6 (FL2VA) or 12 (Ref2VA) and 3 for the sound, `lcm`. The settings of my v2.1.0 files, and the same nodes as the two Pika choices of MiniMax H3 Ultimate v2.7.0.
+- Opens on T2V at 1280x736 (Megapixels 0.9 + RelayVSR 2x) with Pika Flex.
+- The two v2.1.0 files (I2V and R2V) moved to `source/`; their screenshots are `samples/workflow-i2v.png` and `samples/workflow-r2v.png`.
+- Downloads: 17 files for every mode (~78 GB), 11 for the FL2VA modes (~50 GB). ComfyUI checks every loader in every mode, see the README.
+- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s) through the ComfyUI frontend export: all 8 modes with both Speeds, at Megapixels 0.4 Upscale Off and 0.9 RelayVSR 2x (32 settings). Every output 124 frames, 24 fps, with sound, the expected size. T2V 1280x736 with RelayVSR: Pika Flex 88.7 s / 79.8 s, Pika Flex Turbo 70.8 s / 61.9 s (first run / again). Same video as Ultimate v2.7.0's Pika choices, and in T2V and R2V as the v2.1.0 files, at the same seed.
 
 ## v2.1.0 (2026-12-01)
 - **New file: `The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json`**, references to video: one or two pictures + a prompt → video with sound on H3 Ref2VA with the Pika Flex Ref2VA LoRA (ComfyUI's `video_pika_h3_flex_ref2va` recipe: 6 Pika steps, `lcm`, CFG 1). **Turbo** switch for the Pika Flex Turbo ref2va lite LoRA (4 steps, simple, shift 12 / 3). One node, seconds and megapixel maths, App mode. Defaults: the template's pilot + station pictures and its prompt.

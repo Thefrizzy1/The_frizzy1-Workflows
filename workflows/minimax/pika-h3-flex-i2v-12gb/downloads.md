@@ -1,31 +1,49 @@
-# Downloads - Pika H3 Flex I2V · 12 GB v2.1.0
+# Downloads - Pika H3 Flex · 12 GB v3.0.0
 
-Verified from the workflow JSON. Every file was downloaded on 2026-11-24 and its size and SHA-256 matched the Hugging Face listing (`?blobs=true`, saved with the run).
+Every file name below was read from the workflow `.json`.
 
-| Role | Filename | Folder | Size | Source | Verified? |
-|---|---|---|---|---|---|
-| Video+audio model, MiniMax H3 FL2VA (pruned, int8 convrot) | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` | `diffusion_models/` | 21.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | JSON |
-| Text encoder, Qwen3-VL 32B for H3 (NVFP4 AWQ) | `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | `text_encoders/` | 15.7 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | JSON |
-| H3 video VAE (int8 convrot) | `minimax_h3_video_vae_int8_convrot.safetensors` | `vae/` | 2.8 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) | JSON |
-| H3 audio VAE | `minimax_h3_audio_vae_fp32.safetensors` | `vae/` | 0.6 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | JSON |
-| Pika Flex FL2VA LoRA (official, 6 steps) | `pika_h3_flex_fl2va_v1_bf16.safetensors` | `loras/` | 2.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | JSON |
-| Pika Flex Turbo LoRA, FL2VA 4-step, lite (rank 32) | `pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors` | `loras/` | 0.31 GB | [Pika-Labs/Pika-H3-Flex-Turbo-LoRA](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors) | JSON |
-| 2x node only: RelayVSR x2 model (int8 convrot) | `relayvsr_x2_lightx2v_int8_convrot.safetensors` | `diffusion_models/` | 5.2 GB | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) | JSON (bypassed group) |
-| 2x node only: RelayVSR x2 Flash decoder | `relayvsr_flash_vae_x2_fp32.safetensors` | `vae/` | 0.13 GB | [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) | JSON (bypassed group) |
+Click a file name to download it. Put it in the folder shown (inside `ComfyUI/models/`). ComfyUI checks every loader
+before it runs, also the ones your mode or Speed skips: download the file, or point the loader at any file you have in
+that folder (it is never loaded then).
 
-**What the workflow needs:** the first six files, 42.4 GB. The Turbo LoRA is needed even with Turbo off (ComfyUI checks every loader before it runs). The 2x node is bypassed in the shipped file, and a bypassed node is not sent to ComfyUI, so the two RelayVSR files (5.3 GB) are only needed once you switch it on.
+**[Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)** and the Pika LoRAs
 
-- The Comfy-Org copy of the Flex LoRA (`pika_h3_flex_fl2va_v1_bf16`, the one the template loads) is not byte-identical to Pika's own `comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors` (128 bytes shorter, different SHA-256). Only the Comfy-Org file was run.
-- The full Turbo file `pika_h3_flex_turbo_4step_fl2va.safetensors` (3.9 GB) was run too and gave nearly the same frames as the lite one (same seed, compared at 4.5 s); you can load it instead. The 8-step HD and 2-step draft Turbo files were not run.
-- Other H3 FL2VA files in the Comfy-Org repo (checked 2026-11-24): fp8 scaled (21.0 GB), w6a8 (16.0 GB), pruned bf16 (40.2 GB). Not run here. Core ComfyUI has no GGUF loader.
+| For | Folder | File (click = download) | Size |
+|---|---|---|---|
+| T2V, I2V, last, first + last, Extend (FL2VA) | `diffusion_models/` | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | 21.0 GB |
+| R2V, Multiframe, ControlNet (Ref2VA) | `diffusion_models/` | [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | 21.0 GB |
+| Speed Pika Flex, FL2VA modes | `loras/` | [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | 2.0 GB |
+| Speed Pika Flex, Ref2VA modes | `loras/` | [pika_h3_flex_ref2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors) | 2.0 GB |
+| Speed Pika Flex Turbo, FL2VA modes | `loras/` | [pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors) | 0.31 GB |
+| Speed Pika Flex Turbo, Ref2VA modes | `loras/` | [pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors) | 0.31 GB |
+| all | `text_encoders/` | [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB |
+| all | `vae/` | [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) | 2.8 GB |
+| all | `vae/` | [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GB |
+| ControlNet mode | `model_patches/` | [minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors) | 2.3 GB |
 
+**[Comfy-Org/SDPose](https://huggingface.co/Comfy-Org/SDPose)**
 
-**References-to-video file only** (`The_frizzy1_pika-h3-flex-r2v-12gb_v2.1.0.json`):
+| For | Folder | File (click = download) | Size |
+|---|---|---|---|
+| ControlNet mode | `checkpoints/` | [sdpose_wholebody_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors) | 1.9 GB |
+| ControlNet mode | `diffusion_models/` | [rt_detr_v4-x-hgnet_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors) | 0.1 GB |
 
-| Role | Filename | Folder | Size | Source |
-|---|---|---|---|---|
-| MiniMax H3 Ref2VA (pruned, int8 convrot) | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` | `diffusion_models/` | 21.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) |
-| Pika Flex Ref2VA LoRA (official, 6 steps) | `pika_h3_flex_ref2va_v1_bf16.safetensors` | `loras/` | 2.0 GB | [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors) |
-| Pika Flex Turbo ref2va LoRA, 4-step, lite (rank 32) | `pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors` | `loras/` | 0.31 GB | [Pika-Labs/Pika-H3-Flex-Turbo-LoRA](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors) |
+**Upscale + Frame interpolation**: RelayVSR 2x is the default Upscale.
 
-Plus the text encoder and both VAEs above. The default pictures are ComfyUI's template inputs [ref_pilot_profile.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/ref_pilot_profile.png) and [ref_subject_station.png](https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/input/ref_subject_station.png) (into `ComfyUI/input/`).
+| For | Folder | File (click = download) | Size |
+|---|---|---|---|
+| Upscale: RelayVSR 2x (default) | `diffusion_models/` | [relayvsr_x2_lightx2v_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) | 5.2 GB |
+| Upscale: RelayVSR 2x (default) | `vae/` | [relayvsr_flash_vae_x2_fp32.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) | 0.13 GB |
+| Frame interpolation 2x | `frame_interpolation/` | [rife_v4.25.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors) | 0.02 GB |
+| Full HD: gentle refine | `latent_upscale_models/` | [minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) | 0.7 GB |
+| Full HD: gentle refine | `loras/` | [minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors](https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors) | 2.0 GB |
+
+- The Comfy-Org copy of the Flex LoRA (`pika_h3_flex_fl2va_v1_bf16`, the one ComfyUI's template loads) is not
+  byte-identical to Pika's own `comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors` (128 bytes shorter, different
+  SHA-256). Only the Comfy-Org file was run.
+- The full Turbo file `pika_h3_flex_turbo_4step_fl2va.safetensors` (3.9 GB) gave nearly the same frames as the lite one
+  in my v1.0.0 test; you can pick it in the loader instead.
+- Short on disk: `minimax_h3_fl2va_pruned_w6a8.safetensors` (16.0 GB instead of 21.0) in **FL2VA model** ran like
+  the int8 file in [Ultimate](../h3-ultimate-12gb/downloads.md); not run with the Pika LoRAs.
+
+_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (v3.0.0)._
