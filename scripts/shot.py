@@ -3,7 +3,8 @@
     python scripts/shot.py <workflow.json> <out.png> [--size 2400x1350] [--url http://127.0.0.1:8188]
 
 Starts Chrome headless with a throwaway profile, opens ComfyUI, loads the workflow with the frontend's own
-loader, fits the view, closes any dialog, and saves a PNG. Needs a running ComfyUI and the `websocket-client`
+loader, fits the view, closes any dialog, clears the red "missing model" outlines, hides the issues card and the
+job queue panel, and saves a PNG. Needs a running ComfyUI and the `websocket-client`
 package (pip install websocket-client)."""
 import argparse, base64, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
 
@@ -80,7 +81,18 @@ def main():
         time.sleep(a.wait)
         js("""(() => { document.querySelectorAll('.p-dialog-close-button, .p-dialog-header-close, .p-toast-close-button')
                  .forEach(b => b.click()); })()""")
+        # no red error outlines: a model this PC keeps in a sub-folder counts as "missing" and marks its node red.
+        # Also hide the "N issues found" card and the job queue panel, which sit on top of the canvas.
+        js("""(() => { const walk = g => { for (const n of (g.nodes || g._nodes || [])) { n.has_errors = false;
+                     if (n.subgraph) walk(n.subgraph); } }; walk(window.app.graph);
+                 for (const e of document.querySelectorAll('[class*="pointer-events-auto"]')) {
+                     const t = (e.textContent || '').trim();
+                     if (t.startsWith('Job Queue') || t.includes('issues found') || /^[0-9]+ running/.test(t)) e.style.display = 'none'; }
+                 window.app.canvas.setDirty(true, true); })()""")
         time.sleep(0.8)
+        if js("(() => { let r = 0; const walk = g => { for (const n of (g.nodes || g._nodes || [])) { r += n.has_errors ? 1 : 0;"
+              " if (n.subgraph) walk(n.subgraph); } }; walk(window.app.graph); return r; })()"):
+            sys.exit("a node is still marked red (has_errors): not saving the screenshot")
         # the graph's bounding box on screen (nodes + groups), so the picture shows the canvas only
         box = js("""(() => { const c = window.app.canvas, ds = c.ds, g = window.app.graph; let b = [1e9, 1e9, -1e9, -1e9];
             const add = (x, y, w, h) => { b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x + w), Math.max(b[3], y + h)]; };
