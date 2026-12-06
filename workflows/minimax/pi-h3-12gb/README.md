@@ -16,6 +16,36 @@
 | **Hugging Face** | [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3) · [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) · [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR) |
 | **License** | Workflow: MIT · MiniMax H3 and the pi-H3 adapters: MiniMax H3 Community License (does **not** cover use in the EU, the UK, South Korea or the USA) · RelayVSR: Apache-2.0 |
 
+## Beta: v2.0.0-beta, every H3 mode with pi-H3 (6 Dec 2026)
+
+**[The_frizzy1_pi-h3-12gb_v2.0.0-beta.json](The_frizzy1_pi-h3-12gb_v2.0.0-beta.json)** is my [MiniMax H3 Ultimate](../h3-ultimate-12gb) workflow with pi-H3 as its speed: every mode
+(T2V, I2V, last frame, first + last frame, R2V, Multiframe, ControlNet, Extend), **Upscale** (Off / RelayVSR 2x /
+Full HD), **Frame interpolation 2x** (RIFE, beta), and one **Speed** dropdown in place of Ultimate's Turbo switch:
+**pi-H3 4 steps** (default), pi-H3 2 steps, MiniMax turbo, Pika Flex (6 steps), Pika Flex Turbo (4 steps), none (20
+steps). Each choice sets up its own LoRA or adapter, shift, schedule, sampler and decode, and only its own files load.
+
+- **Beta: not run yet.** It went up before its tests; every mode and choice below is **not tested yet**. The test runs come next,
+  and this table gets the times (or the fixes) as they finish.
+- **Needs ComfyUI-piFlow**, like v1.2.0. Want no custom nodes at all? Use [MiniMax H3 Ultimate](../h3-ultimate-12gb).
+- **pi-H3 on R2V, Multiframe and ControlNet is beta:** those modes run on H3's Ref2VA model, and piFlow's docs say the
+  pi-H3 adapters are made for the FL2VA model.
+- **The stable, tested pi-H3 is v1.2.0** below: [The_frizzy1_pi-h3-12gb_v1.2.0.json](The_frizzy1_pi-h3-12gb_v1.2.0.json).
+- Extra files for the beta (Ref2VA model, turbo and Pika LoRAs, ControlNet, Full HD, RIFE): [downloads.md](downloads.md#beta-v200-beta-the-extra-files).
+
+<p align="center"><img src="samples/workflow-beta.png" width="96%" alt="pi-H3 v2.0.0-beta: How to use, Downloads and Inputs notes, the input boxes, the pi-H3 beta node with the Speed dropdown, Result"></p>
+
+| Mode | pi-H3 4 steps | pi-H3 2 steps | MiniMax turbo | Pika Flex | Pika Flex Turbo |
+|---|---|---|---|---|---|
+| T2V, 0.9, RelayVSR 2x | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| T2V, 0.4, Upscale Off | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| I2V (start frame) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| Last frame | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| First + last frame | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| R2V, 2 pictures (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| Multiframe (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| ControlNet (pi-H3: beta) | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+| Extend | not tested yet | not tested yet | not tested yet | not tested yet | not tested yet |
+
 ## pi-H3 1.5 (new in v1.2.0)
 
 What Lakonik says about 1.5 ([ComfyUI-piFlow docs](https://github.com/Lakonik/ComfyUI-piFlow/blob/main/docs/piH3.md)):

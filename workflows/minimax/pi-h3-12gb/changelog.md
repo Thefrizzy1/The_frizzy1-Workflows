@@ -1,4 +1,9 @@
 # Changelog - pi-H3 (2 or 4 steps) · 12 GB
+## v2.0.0-beta (2026-12-06)
+- New file `The_frizzy1_pi-h3-12gb_v2.0.0-beta.json`, next to the stable v1.2.0: my MiniMax H3 Ultimate v2.6.0 graph (every mode, Upscale Off / RelayVSR 2x / Full HD, Frame interpolation 2x, Sol, your LoRAs) with a **Speed** dropdown in place of its Turbo switch: pi-H3 4 steps (default), pi-H3 2 steps, MiniMax turbo, Pika Flex, Pika Flex Turbo, none.
+- pi-H3: the 1.5 DWD adapter (4-step or 2-step file), shift 12 / 3, pi-Flow schedule (max_raw_t 1.0, final step 0.5), euler, DWD Decode instead of the VAE decode, as in v1.2.0. On the Ref2VA modes (R2V, Multiframe, ControlNet) it is beta: piFlow's docs say the adapters are made for FL2VA.
+- Pika Flex / Pika Flex Turbo: the LoRAs, sigma list or steps, shift and lcm sampler of my Pika H3 Flex v2.1.0 files. MiniMax turbo and none: exactly Ultimate's Turbo on / off.
+- Pushed before its test runs: every mode and choice is "not tested yet" in the README and the node note until the runs finish.
 ## v1.2.0 (2026-12-06)
 - **pi-H3 1.5** adapters (Lakonik, 2 Dec 2026) replace the 1.0 ones: `pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors` (and `pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors` for Steps 4). Coming from v1.1.0 you only need the new 2.2 GB adapter.
 - The 1.5 schedule from ComfyUI-piFlow's `pi-H3-1_5-DWD` workflow: pi-Flow Scheduler max_raw_t 1.0 and final step 0.5 for both 2 and 4 steps (1.0: 0.93 / 0.96 and 0.6), so the max_raw_t math node is gone. Everything else as v1.1.0: one node, the Upscale with RelayVSR 2x switch, Megapixels = the size you get, text to video, start frame, end frame, both.

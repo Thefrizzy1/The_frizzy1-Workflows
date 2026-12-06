@@ -6,7 +6,7 @@ For every workflow folder:
   - every model file the workflow .json loads is in models.json and downloads.md (exact name)
   - models.json lists nothing the .json never loads (unless marked optional / manual)
   - the custom node packs the .json uses (node pack ids saved in the .json) are in models.json "nodes"
-  - version: .json file name = root README table = changelog top entry; README names its .json
+  - version: .json file name = root README table = changelog top entry (or a -beta file's); README names its .json
 And with --links: every models.json download URL answers (401 = gated, needs HF_TOKEN; reported, not an error).
 
     python scripts/check_repo.py            # files, nodes, versions
@@ -63,7 +63,9 @@ for f in folders:
     d = os.path.join(REPO, "workflows", f)
     allow = set(ALLOW.get("*", {})) | set(ALLOW.get(f, {}))
     jsons = sorted(glob.glob(os.path.join(d, "The_frizzy1_*.json")))
-    vers = {re.search(r"_v(\d+\.\d+\.\d+)\.json$", j).group(1) for j in jsons}
+    vers = {m.group(1) for m in (re.search(r"_v(\d+\.\d+\.\d+)\.json$", j) for j in jsons) if m}
+    # a beta file (_vX.Y.Z-beta.json) sits next to the stable one: the stable version stays the folder's version
+    betas = {m.group(1) for m in (re.search(r"_v(\d+\.\d+\.\d+-beta)\.json$", j) for j in jsons) if m}
     ver = max(vers, key=lambda v: tuple(map(int, v.split(".")))) if vers else "?"
     rows = [l for l in root.splitlines() if l.startswith("|") and f"(workflows/{f})" in l]
     if not rows:
@@ -73,8 +75,8 @@ for f in folders:
         if mv and mv.group(1) != ver:
             bad(f, f"root README says v{mv.group(1)}, the .json is v{ver}")
     cl = open(os.path.join(d, "changelog.md"), encoding="utf-8").read() if os.path.exists(os.path.join(d, "changelog.md")) else ""
-    mc = re.search(r"(\d+\.\d+\.\d+)", cl)
-    if not mc or mc.group(1) != ver:
+    mc = re.search(r"(\d+\.\d+\.\d+(?:-beta)?)", cl)
+    if not mc or (mc.group(1) != ver and mc.group(1) not in betas):
         bad(f, f"changelog top version {mc.group(1) if mc else '?'} != .json v{ver}")
     readme = open(os.path.join(d, "README.md"), encoding="utf-8").read()
     for j in jsons:
