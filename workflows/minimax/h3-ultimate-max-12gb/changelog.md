@@ -1,0 +1,6 @@
+# Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.0.0 (2026-12-08)
+- New workflow: **MiniMax H3 Ultimate Max**. It is the pi-H3 v2.0.0-beta graph (`../pi-h3-12gb/The_frizzy1_pi-h3-12gb_v2.0.0-beta.json`) under its own name. It has every MiniMax H3 mode (T2V, I2V, last frame, first + last frame, R2V, Multiframe, ControlNet, Extend), Upscale Off / RelayVSR 2x / Full HD, Frame interpolation 2x, Sparse attention and your LoRAs, with a **Speed** dropdown: pi-H3 4 steps (default), pi-H3 2 steps, MiniMax turbo, Pika Flex, Pika Flex Turbo, None.
+- Needs one node pack, **ComfyUI-piFlow 1.4.3 or newer** (for the pi-H3 1.5 adapters). [MiniMax H3 Ultimate](../h3-ultimate-12gb) stays core nodes only.
+- Renamed the node, the How to use note and the save prefix (`video/H3_Ultimate_Max`). The graph and settings are unchanged from the beta.
+- Tested on 8 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4, `--use-ck-attention`, ComfyUI-piFlow 1.4.3, models on an NVMe SSD, 5 s T2V). pi-H3 4 steps at 1280x736 with RelayVSR: 96.0 s on the first run after starting ComfyUI, 56.0 s on the second. 2 steps: 46.1 s / 45.8 s. At 864x480, Upscale Off: 4 steps 88.4 s, 2 steps 62.1 s (first runs at that size). MiniMax turbo: 198.7 s (first run with that LoRA). Every output had 124 frames at 24 fps, with sound, at the expected size.
