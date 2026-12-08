@@ -1,0 +1,34 @@
+{
+  "workflow": "ideogram/ideogram-4-12gb",
+  "files": [
+    {
+      "name": "ideogram4_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/diffusion_models/ideogram4_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Ideogram 4 (9.3B), int8 by Comfy-Org. 9.58 GB."
+    },
+    {
+      "name": "ideogram4_unconditional_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/diffusion_models/ideogram4_unconditional_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Ideogram 4 unconditional model for the guidance pass (DualModelGuider), int8. 9.58 GB."
+    },
+    {
+      "name": "qwen3vl_8b_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/text_encoders/qwen3vl_8b_fp8_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Qwen3-VL 8B text encoder, loaded with CLIPLoader type ideogram4; also writes the JSON caption. 10.59 GB."
+    },
+    {
+      "name": "flux2-vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Ideogram-4/resolve/main/vae/flux2-vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "FLUX.2 VAE. 0.34 GB."
+    }
+  ],
+  "nodes": []
+}
