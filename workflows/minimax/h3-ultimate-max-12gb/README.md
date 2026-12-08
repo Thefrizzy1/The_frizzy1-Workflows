@@ -118,7 +118,7 @@ first job after starting ComfyUI or after changing size / Speed):
 | pi-H3 2 steps, 0.9, RelayVSR 2x | 1280x736 | 46.1 s · 45.8 s |
 | pi-H3 4 steps, 0.4, Upscale Off | 864x480 | 88.4 s (first at this size) |
 | pi-H3 2 steps, 0.4, Upscale Off | 864x480 | 62.1 s (first at this size) |
-| MiniMax turbo, 0.9, RelayVSR 2x | 1280x736 | 198.7 s (first run with that LoRA) |
+| MiniMax turbo, 0.9, RelayVSR 2x | 1280x736 | 198.7 s (first run with that LoRA) · 98.9 s warm |
 
 Peak VRAM 11.6 GB, peak RAM of ComfyUI 12 to 21 GB. Every output: 124 frames, 24 fps, sound.
 
