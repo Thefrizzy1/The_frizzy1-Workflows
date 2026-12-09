@@ -122,6 +122,19 @@ first job after starting ComfyUI or after changing size / Speed):
 
 Peak VRAM 11.6 GB, peak RAM of ComfyUI 12 to 21 GB. Every output: 124 frames, 24 fps, sound.
 
+**The other modes on ComfyUI 0.47.4 (9 Dec 2026)**, Megapixels 0.9, RelayVSR 2x, 5 s, in this order after a fresh
+start (two times = first run / again with another seed):
+
+| Run | You get | pi-H3 4 steps | pi-H3 2 steps |
+|---|---|---|---|
+| I2V, a 16:9 picture as first frame | 1312x736 | 91.9 s (first job after start) / 65.9 s | 52.6 s |
+| R2V, 2 reference pictures (pi-H3: beta) | 1280x736 | 79.7 s / 56.5 s | 48.5 s |
+| Multiframe, 3 guide frames (pi-H3: beta) | 1280x736 | 66.7 s / 55.5 s | 40.2 s |
+| ControlNet (pose) + 1 reference (pi-H3: beta) | 1280x736 | 193.5 s (pose model loads) / 90.3 s | 67.4 s |
+| Extend a 5 s clip | 1280x736 | 86.5 s / 58.9 s | 47.0 s |
+
+Peak VRAM 11.6 GB, peak RAM of ComfyUI 17 to 24 GB. Last frame and First + last frame were not run again on 0.47.4.
+
 **Every mode, as the beta on ComfyUI 0.47.0 (6 Dec 2026)** (same graph; two times = first run / again with another seed;
 (U) = run on MiniMax H3 Ultimate v2.7.0, same nodes for that Speed):
 
