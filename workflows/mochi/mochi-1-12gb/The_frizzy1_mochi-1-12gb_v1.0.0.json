@@ -1,0 +1,1999 @@
+{
+ "id": "5d0c7c1e-6a3f-4b52-9d6e-101220260301",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 16,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -60,
+    50
+   ],
+   "size": [
+    520,
+    230
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "Prompt",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      2
+     ]
+    }
+   ],
+   "title": "Prompt (describe the clip: subject, motion, camera)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "A red fox trots through deep snow between birch trees at sunset, breath steaming in the cold air, snow kicked up by its paws. The camera tracks alongside it at fox height. Warm orange light through the trees, long blue shadows, shallow depth of field, photorealistic nature documentary footage."
+   ],
+   "widgets_values_named": {
+    "value": "A red fox trots through deep snow between birch trees at sunset, breath steaming in the cold air, snow kicked up by its paws. The camera tracks alongside it at fox height. Warm orange light through the trees, long blue shadows, shallow depth of field, photorealistic nature documentary footage."
+   }
+  },
+  {
+   "id": 2,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -60,
+    330
+   ],
+   "size": [
+    520,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "Things to avoid (optional)",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "STRING",
+     "locked": null,
+     "name": "STRING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      4
+     ]
+    }
+   ],
+   "title": "Things to avoid (optional, can stay empty)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "value": ""
+   }
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    490
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "Frames (37 = 1.2 s)",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "Frames (37 = 1.2 s; go up in steps of 6)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    37,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 37,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    630
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "Steps (30 = default)",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "Steps (30 = the example's value)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    30,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 30,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveFloat",
+   "pos": [
+    -60,
+    770
+   ],
+   "size": [
+    520,
+    60
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "CFG (4.5 = default)",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "FLOAT",
+     "locked": null,
+     "name": "FLOAT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "CFG (4.5 = the example's value)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveFloat"
+   },
+   "widgets_values": [
+    4.5
+   ],
+   "widgets_values_named": {
+    "value": 4.5
+   }
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    880
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": "Seed",
+     "localized_name": "value",
+     "locked": null,
+     "name": "value",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "INT",
+     "locked": null,
+     "name": "INT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Seed (new number = new clip)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    10122026,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 10122026,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 7,
+   "type": "UNETLoader",
+   "pos": [
+    540,
+    50
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "unet_name",
+     "locked": null,
+     "name": "unet_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "weight_dtype",
+     "locked": null,
+     "name": "weight_dtype",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "MODEL",
+     "locked": null,
+     "name": "MODEL",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "Mochi 1 Preview fp8 (10.03 GB)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "mochi_preview_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_fp8_scaled.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "mochi_preview_fp8_scaled.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "mochi_preview_fp8_scaled.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 8,
+   "type": "CLIPLoader",
+   "pos": [
+    540,
+    210
+   ],
+   "size": [
+    440,
+    140
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip_name",
+     "locked": null,
+     "name": "clip_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "type",
+     "locked": null,
+     "name": "type",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "device",
+     "locked": null,
+     "name": "device",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CLIP",
+     "locked": null,
+     "name": "CLIP",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      1,
+      3
+     ]
+    }
+   ],
+   "title": "Text encoder: T5-XXL fp8 (5.16 GB)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "t5xxl_fp8_e4m3fn_scaled.safetensors",
+    "mochi",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+    "type": "mochi",
+    "device": "default"
+   }
+  },
+  {
+   "id": 9,
+   "type": "VAELoader",
+   "pos": [
+    540,
+    400
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae_name",
+     "locked": null,
+     "name": "vae_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VAE",
+     "locked": null,
+     "name": "VAE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      14
+     ]
+    }
+   ],
+   "title": "Mochi VAE (0.92 GB)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "mochi_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/vae/mochi_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "mochi_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "mochi_vae.safetensors"
+   }
+  },
+  {
+   "id": 10,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1060,
+    50
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 1
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text",
+     "locked": null,
+     "name": "text",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONDITIONING",
+     "locked": null,
+     "name": "CONDITIONING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "Prompt → conditioning",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1060,
+    220
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "clip",
+     "locked": null,
+     "name": "clip",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CLIP",
+     "pos": null,
+     "link": 3
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "text",
+     "locked": null,
+     "name": "text",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "CONDITIONING",
+     "locked": null,
+     "name": "CONDITIONING",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      8
+     ]
+    }
+   ],
+   "title": "Things to avoid → conditioning",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "text": ""
+   }
+  },
+  {
+   "id": 12,
+   "type": "EmptyMochiLatentVideo",
+   "pos": [
+    1540,
+    50
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "width",
+     "locked": null,
+     "name": "width",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "height",
+     "locked": null,
+     "name": "height",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "length",
+     "locked": null,
+     "name": "length",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 5
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "batch_size",
+     "locked": null,
+     "name": "batch_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "LATENT",
+     "locked": null,
+     "name": "LATENT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Empty clip, 848x480 (frames from group 1)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "EmptyMochiLatentVideo"
+   },
+   "widgets_values": [
+    848,
+    480,
+    37,
+    1
+   ],
+   "widgets_values_named": {
+    "width": 848,
+    "height": 480,
+    "length": 37,
+    "batch_size": 1
+   }
+  },
+  {
+   "id": 13,
+   "type": "KSampler",
+   "pos": [
+    1540,
+    250
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "model",
+     "locked": null,
+     "name": "model",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "MODEL",
+     "pos": null,
+     "link": 6
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "positive",
+     "locked": null,
+     "name": "positive",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 7
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "negative",
+     "locked": null,
+     "name": "negative",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "CONDITIONING",
+     "pos": null,
+     "link": 8
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "latent_image",
+     "locked": null,
+     "name": "latent_image",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 9
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "seed",
+     "locked": null,
+     "name": "seed",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 10
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "steps",
+     "locked": null,
+     "name": "steps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 11
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "cfg",
+     "locked": null,
+     "name": "cfg",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 12
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "sampler_name",
+     "locked": null,
+     "name": "sampler_name",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "scheduler",
+     "locked": null,
+     "name": "scheduler",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "denoise",
+     "locked": null,
+     "name": "denoise",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "LATENT",
+     "locked": null,
+     "name": "LATENT",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      13
+     ]
+    }
+   ],
+   "title": "Sampling (seed, steps, CFG from group 1)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    10122026,
+    "fixed",
+    30,
+    4.5,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 10122026,
+    "control_after_generate": "fixed",
+    "steps": 30,
+    "cfg": 4.5,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 14,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    2020,
+    50
+   ],
+   "size": [
+    420,
+    170
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "samples",
+     "locked": null,
+     "name": "samples",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "LATENT",
+     "pos": null,
+     "link": 13
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "vae",
+     "locked": null,
+     "name": "vae",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VAE",
+     "pos": null,
+     "link": 14
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "tile_size",
+     "locked": null,
+     "name": "tile_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "tile_size"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "overlap",
+     "locked": null,
+     "name": "overlap",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "overlap"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "temporal_size",
+     "locked": null,
+     "name": "temporal_size",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "temporal_size"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "temporal_overlap",
+     "locked": null,
+     "name": "temporal_overlap",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "INT",
+     "widget": {
+      "name": "temporal_overlap"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "IMAGE",
+     "locked": null,
+     "name": "IMAGE",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      15
+     ]
+    }
+   ],
+   "title": "Latent → frames, decoded in tiles",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "VAEDecodeTiled"
+   },
+   "widgets_values": [
+    512,
+    64,
+    64,
+    8
+   ],
+   "widgets_values_named": {
+    "tile_size": 512,
+    "overlap": 64,
+    "temporal_size": 64,
+    "temporal_overlap": 8
+   }
+  },
+  {
+   "id": 15,
+   "type": "CreateVideo",
+   "pos": [
+    2020,
+    270
+   ],
+   "size": [
+    420,
+    180
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "images",
+     "locked": null,
+     "name": "images",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "IMAGE",
+     "pos": null,
+     "link": 15
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "audio",
+     "locked": null,
+     "name": "audio",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "AUDIO",
+     "pos": null,
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "fps",
+     "locked": null,
+     "name": "fps",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "bit_depth",
+     "locked": null,
+     "name": "bit_depth",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "bit_depth"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "color_space",
+     "locked": null,
+     "name": "color_space",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "color_space"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "chroma_subsampling",
+     "locked": null,
+     "name": "chroma_subsampling",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "chroma_subsampling"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "codec",
+     "locked": null,
+     "name": "codec",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "VIDEO",
+     "locked": null,
+     "name": "VIDEO",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VIDEO",
+     "pos": null,
+     "slot_index": null,
+     "links": [
+      16
+     ]
+    }
+   ],
+   "title": "Frames → video, 30 fps",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    30,
+    8,
+    "sRGB",
+    "auto",
+    "none"
+   ],
+   "widgets_values_named": {
+    "fps": 30,
+    "bit_depth": 8,
+    "color_space": "sRGB",
+    "chroma_subsampling": "auto",
+    "codec": "none"
+   }
+  },
+  {
+   "id": 16,
+   "type": "SaveVideo",
+   "pos": [
+    2020,
+    500
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "video",
+     "locked": null,
+     "name": "video",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VIDEO",
+     "pos": null,
+     "link": 16
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "filename_prefix",
+     "locked": null,
+     "name": "filename_prefix",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "format",
+     "locked": null,
+     "name": "format",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "codec",
+     "locked": null,
+     "name": "format.codec",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format.codec"
+     },
+     "link": null
+    },
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "codec",
+     "locked": null,
+     "name": "codec",
+     "nameLocked": null,
+     "removable": null,
+     "shape": 7,
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "color_off": null,
+     "color_on": null,
+     "dir": null,
+     "label": null,
+     "localized_name": "video",
+     "locked": null,
+     "name": "video",
+     "nameLocked": null,
+     "removable": null,
+     "shape": null,
+     "type": "VIDEO",
+     "pos": null,
+     "slot_index": null,
+     "links": null
+    }
+   ],
+   "title": "Result (saved to output/Mochi)",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "Mochi/mochi",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Mochi/mochi",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    1540,
+    620
+   ],
+   "size": [
+    400,
+    230
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": "Why: tiled decode",
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "**Why decode in tiles?**\n\nThe plain **VAE Decode** node ran out of memory on the 24 GB test card at 61 frames; ComfyUI then fell back to tiles by itself and the decode took 37 s. This node took 22 s for the same frames.\n\nLeave `temporal_size` at 64: at 32 the clip jumped where the time tiles meet (frame-to-frame change doubled there in my test)."
+   ],
+   "widgets_values_named": {
+    "text": "**Why decode in tiles?**\n\nThe plain **VAE Decode** node ran out of memory on the 24 GB test card at 61 frames; ComfyUI then fell back to tiles by itself and the decode took 37 s. This node took 22 s for the same frames.\n\nLeave `temporal_size` at 64: at 32 the clip jumped where the time tiles meet (frame-to-frame change doubled there in my test)."
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 18,
+   "type": "MarkdownNote",
+   "pos": [
+    -800,
+    -30
+   ],
+   "size": [
+    640,
+    560
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use · v1.0.0",
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## How to use · v1.0.0\n\n**What it does:** Mochi 1 Preview (Genmo, 10B parameters) text to video: 848x480, 37 frames = 1.2 s at 30 fps, no sound. Core ComfyUI nodes only.\n\n1. **Your inputs** (green group):\n   - **Prompt**: describe the clip in full sentences: the subject, how it moves, what the camera does, the light. Photo-real scenes work best; the authors say cartoon styles do not.\n   - **Things to avoid**: optional. Empty in the example graph and in my runs.\n   - **Frames** (37): 37 frames = 1.2 s took 3 min 16 s on the test card, 61 frames = 2 s took 5 min 58 s. Valid counts go up in steps of 6 (25, 31, 37 … 61); a number in between is rounded down. More than 61 frames was not tested (the authors' limit is 163 = 5.4 s).\n   - **Steps** (30) and **CFG** (4.5): the values of the ComfyUI example graph. Other values were not tested.\n   - **Seed**: fixed at 10122026, so the first Run gives the README clip. Type a new number (or set \"control after generate\" to randomize) for a new clip; Run with nothing changed does nothing.\n2. **Models**: the three loaders must show the three files from the Downloads note. Nothing to change.\n3. **Prompt**: nothing to change; both texts come from group 1.\n4. **Sampling**: euler / simple, from the example graph. The size is on the **Empty clip** node: 848x480 is the only size the model was trained on, other sizes were not tested.\n5. **Save**: press **Run**. The clip is saved by the **Result** node to `output/Mochi/` as an H.264 MP4, 30 fps (the authors' frame rate; the example graph saved an animated WebP at 24).\n\n**What to expect:** An 848x480 MP4 at 30 fps without sound. On the 24 GB test card: 37 frames in 3 min 16 s (first run, models loading included), 61 frames in 5 min 58 s. The clips are short; the authors say fast motion can warp.\n\n**Tested on:** RTX PRO 4000 Blackwell 24 GB, 64 GB RAM, ComfyUI 0.45.3, on 2026-12-10. Both README clips were also run on a second ComfyUI started with `--reserve-vram 11.42` (a 12 GiB budget on this card): the same clips pixel for pixel, in 3 min 21 s and 6 min 07 s.\n"
+   ],
+   "widgets_values_named": {
+    "text": "## How to use · v1.0.0\n\n**What it does:** Mochi 1 Preview (Genmo, 10B parameters) text to video: 848x480, 37 frames = 1.2 s at 30 fps, no sound. Core ComfyUI nodes only.\n\n1. **Your inputs** (green group):\n   - **Prompt**: describe the clip in full sentences: the subject, how it moves, what the camera does, the light. Photo-real scenes work best; the authors say cartoon styles do not.\n   - **Things to avoid**: optional. Empty in the example graph and in my runs.\n   - **Frames** (37): 37 frames = 1.2 s took 3 min 16 s on the test card, 61 frames = 2 s took 5 min 58 s. Valid counts go up in steps of 6 (25, 31, 37 … 61); a number in between is rounded down. More than 61 frames was not tested (the authors' limit is 163 = 5.4 s).\n   - **Steps** (30) and **CFG** (4.5): the values of the ComfyUI example graph. Other values were not tested.\n   - **Seed**: fixed at 10122026, so the first Run gives the README clip. Type a new number (or set \"control after generate\" to randomize) for a new clip; Run with nothing changed does nothing.\n2. **Models**: the three loaders must show the three files from the Downloads note. Nothing to change.\n3. **Prompt**: nothing to change; both texts come from group 1.\n4. **Sampling**: euler / simple, from the example graph. The size is on the **Empty clip** node: 848x480 is the only size the model was trained on, other sizes were not tested.\n5. **Save**: press **Run**. The clip is saved by the **Result** node to `output/Mochi/` as an H.264 MP4, 30 fps (the authors' frame rate; the example graph saved an animated WebP at 24).\n\n**What to expect:** An 848x480 MP4 at 30 fps without sound. On the 24 GB test card: 37 frames in 3 min 16 s (first run, models loading included), 61 frames in 5 min 58 s. The clips are short; the authors say fast motion can warp.\n\n**Tested on:** RTX PRO 4000 Blackwell 24 GB, 64 GB RAM, ComfyUI 0.45.3, on 2026-12-10. Both README clips were also run on a second ComfyUI started with `--reserve-vram 11.42` (a 12 GiB budget on this card): the same clips pixel for pixel, in 3 min 21 s and 6 min 07 s.\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    -800,
+    590
+   ],
+   "size": [
+    640,
+    520
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "showAdvanced": null,
+   "inputs": [],
+   "outputs": [],
+   "title": "Downloads + requirements",
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## Downloads + requirements\n\nClick the file name to download it. Put it in the folder shown (inside `ComfyUI/models/`).\n\n**Needed (16.11 GB):**\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [mochi_preview_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_fp8_scaled.safetensors) | 10.03 GB |\n| `text_encoders/` | [t5xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors) | 5.16 GB |\n| `vae/` | [mochi_vae.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/vae/mochi_vae.safetensors) | 0.92 GB |\n\nIf you already run FLUX.1 or SD 3.5 with the fp8 T5-XXL, you have the second file.\n\n**Optional, not needed and not tested here:** the full-precision files the example graph loads. Pick them in the loaders of group 2.\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [mochi_preview_bf16.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_bf16.safetensors) | 20.06 GB |\n| `text_encoders/` | [t5xxl_fp16.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp16.safetensors) | 9.79 GB |\n\n**VRAM:** 12 GB is the target, **not verified on a 12 GB card**. With no limit the card filled to 19.3 GiB (37 frames) and 21.2 GiB (61 frames). In the 12 GiB budget the whole GPU peaked at 13.0 GiB for 37 frames and, for about one second in the decode, at 17.7 GiB for 61 frames (1.1 to 1.3 GiB of each reading was other programs on the card). So 37 frames is the safer length on 12 GB.\n\n**RAM:** the ComfyUI process held 4.0 to 4.3 GiB of system RAM in the four runs.\n\n**Run on ComfyUI 0.45.3** (older versions were not tested). **No custom nodes.**\n\nLicence: Mochi 1 Preview is Apache-2.0 (Genmo); the Comfy-Org repackage is tagged Apache-2.0.\n"
+   ],
+   "widgets_values_named": {
+    "text": "## Downloads + requirements\n\nClick the file name to download it. Put it in the folder shown (inside `ComfyUI/models/`).\n\n**Needed (16.11 GB):**\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [mochi_preview_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_fp8_scaled.safetensors) | 10.03 GB |\n| `text_encoders/` | [t5xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors) | 5.16 GB |\n| `vae/` | [mochi_vae.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/vae/mochi_vae.safetensors) | 0.92 GB |\n\nIf you already run FLUX.1 or SD 3.5 with the fp8 T5-XXL, you have the second file.\n\n**Optional, not needed and not tested here:** the full-precision files the example graph loads. Pick them in the loaders of group 2.\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [mochi_preview_bf16.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_bf16.safetensors) | 20.06 GB |\n| `text_encoders/` | [t5xxl_fp16.safetensors](https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp16.safetensors) | 9.79 GB |\n\n**VRAM:** 12 GB is the target, **not verified on a 12 GB card**. With no limit the card filled to 19.3 GiB (37 frames) and 21.2 GiB (61 frames). In the 12 GiB budget the whole GPU peaked at 13.0 GiB for 37 frames and, for about one second in the decode, at 17.7 GiB for 61 frames (1.1 to 1.3 GiB of each reading was other programs on the card). So 37 frames is the safer length on 12 GB.\n\n**RAM:** the ComfyUI process held 4.0 to 4.3 GiB of system RAM in the four runs.\n\n**Run on ComfyUI 0.45.3** (older versions were not tested). **No custom nodes.**\n\nLicence: Mochi 1 Preview is Apache-2.0 (Genmo); the Comfy-Org repackage is tagged Apache-2.0.\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   8,
+   0,
+   10,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   0,
+   10,
+   1,
+   "STRING"
+  ],
+  [
+   3,
+   8,
+   0,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   2,
+   0,
+   11,
+   1,
+   "STRING"
+  ],
+  [
+   5,
+   3,
+   0,
+   12,
+   2,
+   "INT"
+  ],
+  [
+   6,
+   7,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   10,
+   0,
+   13,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   11,
+   0,
+   13,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   12,
+   0,
+   13,
+   3,
+   "LATENT"
+  ],
+  [
+   10,
+   6,
+   0,
+   13,
+   4,
+   "INT"
+  ],
+  [
+   11,
+   4,
+   0,
+   13,
+   5,
+   "INT"
+  ],
+  [
+   12,
+   5,
+   0,
+   13,
+   6,
+   "FLOAT"
+  ],
+  [
+   13,
+   13,
+   0,
+   14,
+   0,
+   "LATENT"
+  ],
+  [
+   14,
+   9,
+   0,
+   14,
+   1,
+   "VAE"
+  ],
+  [
+   15,
+   14,
+   0,
+   15,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "floatingLinks": null,
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Your inputs (App mode shows these)",
+   "bounding": [
+    -80,
+    -30,
+    560,
+    1030
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Models (loaded once)",
+   "bounding": [
+    520,
+    -30,
+    480,
+    550
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Prompt",
+   "bounding": [
+    1040,
+    -30,
+    440,
+    420
+   ],
+   "color": "#a1309b",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Sampling",
+   "bounding": [
+    1520,
+    -30,
+    440,
+    600
+   ],
+   "color": "#b06634",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Save",
+   "bounding": [
+    2000,
+    -30,
+    460,
+    1010
+   ],
+   "color": "#b58b2a",
+   "flags": {}
+  }
+ ],
+ "definitions": null,
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    760,
+    120
+   ]
+  },
+  "linearData": {
+   "inputs": [
+    [
+     1,
+     "value"
+    ],
+    [
+     2,
+     "value"
+    ],
+    [
+     3,
+     "value"
+    ],
+    [
+     4,
+     "value"
+    ],
+    [
+     5,
+     "value"
+    ],
+    [
+     6,
+     "value"
+    ]
+   ],
+   "outputs": [
+    16
+   ]
+  },
+  "reroutes": null
+ },
+ "version": 0.4
+}
