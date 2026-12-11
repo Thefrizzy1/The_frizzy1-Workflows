@@ -9,7 +9,7 @@ Click a file name to download it. Put it in the folder shown (inside `ComfyUI/mo
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
-| Pixal3D mode (12 GB tested) | `diffusion_models/` | [pixal3d_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors) | 5.6 GB |
+| Pixal3D mode | `diffusion_models/` | [pixal3d_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/diffusion_models/pixal3d_int8_convrot.safetensors) | 5.6 GB |
 | all | `clip_vision/` | [dino_v3_L_naf_fp32.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors) | 1.2 GB |
 | all | `vae/` | [trellis_2_shape_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors) | 1.1 GB |
 | all | `vae/` | [trellis_2_texture_vae_bf16.safetensors](https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_texture_vae_bf16.safetensors) | 0.9 GB |
@@ -18,7 +18,7 @@ Click a file name to download it. Put it in the folder shown (inside `ComfyUI/mo
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
-| TRELLIS.2 mode (12 GB tested) | `diffusion_models/` | [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) | 5.3 GB |
+| TRELLIS.2 mode | `diffusion_models/` | [trellis_2_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors) | 5.3 GB |
 
 **[Comfy-Org/BiRefNet](https://huggingface.co/Comfy-Org/BiRefNet)**
 
@@ -32,4 +32,4 @@ Click a file name to download it. Put it in the folder shown (inside `ComfyUI/mo
 |---|---|---|---|
 | all | `geometry_estimation/` | [moge_2_vitl_normal_fp16.safetensors](https://huggingface.co/Comfy-Org/MoGe/resolve/main/geometry_estimation/moge_2_vitl_normal_fp16.safetensors) | 0.7 GB |
 
-_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.37.4._
+_v2.0.2: RTX PRO 4000 24 GB · ComfyUI 0.45.3, 12 GiB budget run. Earlier versions: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.37.4._
