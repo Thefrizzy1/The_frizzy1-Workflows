@@ -78,6 +78,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
 | Newer **LTX video** (audio-aware) | [LTX-2](workflows/ltx/ltx2) · [LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate) | 4–12 GB |
 | **Every MiniMax H3 mode** (T2V · I2V · R2V · multiframe · pose · extend) in one workflow, with sound, RelayVSR 2x upscale and RIFE | [MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb) | 12 GB |
+| **Every MiniMax H3 mode, fastest**: Ultimate with the pi-H3 1.5 adapter (4 or 2 steps), one node pack (ComfyUI-piFlow) | [MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb) | 12 GB (ran on an RTX 3060) |
 | **H3 video with sound in 2 or 4 steps** (pi-H3, now with Lakonik's pi-H3 1.5 adapters: detailed prompts): text, start and/or end frame, about a minute for 5 s at 864x480 on an RTX 3060 | [pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb) | 12 GB (ran on an RTX 3060) |
 | **Every local H3 mode with sound, with Pika's Flex LoRAs** (6 steps, or Turbo in 4): text, pictures, references, multiframe, pose, extend; RelayVSR 2x | [Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb) | 12 GB (ran on an RTX 3060) |
 | **LTX 2.5** text / image / first+last / pose-driven video in one workflow | [LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
@@ -121,6 +122,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[LTX-2 GGUF](workflows/ltx/ltx2)** | v2.0.1 | 4 GB | T2V · I2V · audio | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX2-GGUF-workflow) · [▶](https://www.youtube.com/watch?v=nnHUBMgdJac&list=PLQ3PcJNbU2Ls) |
 | **[LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate)** | v3.0.1 | 12 GB | T2V · I2V · FFLF · audio · ID | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX23-Ultimate) · [▶](https://www.youtube.com/watch?v=im4wolfHvMk&list=PLQ3PcJNbU2Ls) |
 | **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v2.7.0 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · Speed: MiniMax turbo, Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 110 s on an RTX 3060) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
+| **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.0.0 | 12 GB | every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend) with audio · Speed: pi-H3 4 / 2 steps (default, ComfyUI-piFlow 1.4.3+), MiniMax turbo, Pika Flex, Pika Flex Turbo · RelayVSR 2x / Full HD · RIFE 2x (beta) · default 1280x736 in 56.0 s warm on an RTX 3060 | — |
 | **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.0-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | — |
 | **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.0 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | — |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |
@@ -278,7 +280,7 @@ The_frizzy1-Workflows/
 ├── docs/                  downloads · compatibility · wan-lineage · naming · audit
 ├── models/                model-family reference
 ├── workflows/
-│   ├── minimax/           h3-ultimate-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb
+│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
 │   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid
 │   ├── wan2.1/            gguf-lowvram · flf2v
