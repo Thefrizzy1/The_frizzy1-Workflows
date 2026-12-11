@@ -169,7 +169,7 @@ templated `.json`. Model names are verified from the workflow file.
 
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|---|---|---|---|
-| **[Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb)** | v2.0.1 | 12 GB | image → textured mesh (Pixal3D · TRELLIS.2) | — |
+| **[Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb)** | v2.0.2 | 12 GB | image → textured mesh (Pixal3D · TRELLIS.2) | — |
 | **[Hunyuan3D 2.1 · 12 GB](workflows/hunyuan/hunyuan3d-2.1-12gb)** | v1.0.0 | 12 GB (RTX 3060) | image → 3D shape (.glb, untextured) · background removal · face count | — |
 
 ### 🔊 Audio
