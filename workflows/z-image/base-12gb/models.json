@@ -1,0 +1,27 @@
+{
+  "workflow": "z-image/base-12gb",
+  "files": [
+    {
+      "name": "z_image_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image/resolve/main/split_files/diffusion_models/z_image_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Z-Image base diffusion model, int8 (Comfy-Org repackage). 6.20 GB."
+    },
+    {
+      "name": "qwen_3_4b_fp8_mixed.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Qwen3 4B text encoder, fp8 mixed. 5.63 GB."
+    },
+    {
+      "name": "ae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image/resolve/main/split_files/vae/ae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "VAE (same file as for Z-Image Turbo). 0.34 GB."
+    }
+  ],
+  "nodes": []
+}
