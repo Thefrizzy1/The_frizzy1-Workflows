@@ -1,0 +1,34 @@
+{
+  "workflow": "qwen/image-edit-2511",
+  "files": [
+    {
+      "name": "qwen_image_edit_2511_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Qwen-Image-Edit 2511, int8 convrot (Comfy-Org repackage). 20.5 GB."
+    },
+    {
+      "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Text encoder, the same file Qwen Image uses. 9.4 GB."
+    },
+    {
+      "name": "qwen_image_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Qwen Image VAE. 0.25 GB."
+    },
+    {
+      "name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "Lightning LoRA, 4 steps (the one the ComfyUI template loads). Needed even with Lightning off (ComfyUI checks the file). 0.85 GB."
+    }
+  ],
+  "nodes": []
+}
