@@ -1,0 +1,6 @@
+# Changelog - Z-Image Turbo ControlNet · 12 GB
+## v1.0.0 (2026-12-14)
+- Initial release: built from the ComfyUI template `image_z_image_turbo_fun_union_controlnet` and restructured into six numbered groups with the inputs in group 1. Core nodes only.
+- Kept from the template: res_multistep / simple, 8 steps, CFG 1, flow shift 3, the Canny thresholds 0.1 / 0.32, an empty negative.
+- Changes to the template: the int8 model and fp8 text encoder instead of the bf16 / full files; the ControlNet is `Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps` (2.02 GB) instead of the first Union file, applied with `ZImageFunControlnet`; control strength 0.8 instead of 1 and a group 1 input; a "Find edges" switch so a pose, depth or line picture can be used as it is; the picture is resized to 1 megapixel in steps of 16 px (the template's bypassed 1024 px limit is gone) and the result takes its shape; seed and steps are group 1 inputs.
+- Run on ComfyUI 0.45.3, RTX PRO 4000 Blackwell 24 GB: 7.4 to 8.0 s per picture at 1 megapixel, 18.6 s at 2 megapixels. In a 12 GiB / 10 GiB `--reserve-vram` budget: 8.6 to 10.2 s, 12.8 to 13.0 / 10.8 to 11.1 GiB whole-GPU peak, identical pictures. Not verified on a 12 GB card.
