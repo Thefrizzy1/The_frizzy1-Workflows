@@ -1,9 +1,9 @@
 ## Downloads - put each file in the ComfyUI folder shown
 
-**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). Install them with the ComfyUI Manager, then restart ComfyUI once:
+**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:
 1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search "piFlow")
-2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe")
-3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode (search "WepeNerd")
+2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe", it is called Steppe Latent Upscaler)
+3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)
 
 **To run it the way it opens** you need the rows marked *all*, the pi-H3 4-step adapter and Steppe 2x: six files, 42.8 GB.
 

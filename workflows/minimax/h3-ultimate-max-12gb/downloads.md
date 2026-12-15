@@ -2,10 +2,10 @@
 
 Every file name below was read from the workflow `.json`. Click a file name to download it, and put it in the folder shown (inside `ComfyUI/models/`).
 
-**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). Install them with the ComfyUI Manager, then restart ComfyUI once:
+**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:
 1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search "piFlow")
-2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe")
-3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode (search "WepeNerd")
+2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe", it is called Steppe Latent Upscaler)
+3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)
 
 **You don't need every file.** Text to video with the default Speed (pi-H3 4 steps) and Upscale Steppe 2x needs the rows marked *all*, plus the pi-H3 4-step adapter and the Steppe model (six files, 42.8 GB). Download the rest only for the Mode, Speed, Upscale or Frame interpolation that uses it. ComfyUI still checks every loader, so point a red loader at any file you have in that folder. It never loads unless your settings use it.
 

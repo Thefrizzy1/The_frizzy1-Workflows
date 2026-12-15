@@ -32,13 +32,13 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 ## Quick start
 
 1. **Update ComfyUI** to 0.47 or newer (tested on 0.47.4). Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
-2. **Install the three node packs**: Manager → Custom Nodes Manager → search and install each one, then restart ComfyUI once.
+2. **Install the three node packs**: the first two are in the Manager (Extensions button → search → Install), the third one isn't. Then restart ComfyUI once.
    All three are needed, also if you never use Ripple: ComfyUI won't run a workflow with a missing node.
    - "piFlow": [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer** (older versions don't have the pi-H3 1.5 adapters)
-   - "Steppe": [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**
-   - "WepeNerd": [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd)
+   - "Steppe": [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer** (the Manager calls it Steppe Latent Upscaler)
+   - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → unzip it into `ComfyUI/custom_nodes/`. It needs nothing that ComfyUI 0.47 doesn't already have.
 
-   Without the Manager: `git clone` each link into `ComfyUI/custom_nodes`.
+   Or `git clone` each link into `ComfyUI/custom_nodes`.
 3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB; the other modes, speeds and
    upscalers need more. Put them on an SSD if you can.
 4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.1.0.json` and press **Run**: it makes a T2V with the default prompt,

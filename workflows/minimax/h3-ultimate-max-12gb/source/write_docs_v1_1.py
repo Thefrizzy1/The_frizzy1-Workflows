@@ -7,10 +7,10 @@ def rep(s, *rs):
     for a, b in rs:
         assert a in s, a[:80]; s = s.replace(a, b)
     return s
-PACKS = """**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). Install them with the ComfyUI Manager, then restart ComfyUI once:
+PACKS = """**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:
 1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search "piFlow")
-2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe")
-3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode (search "WepeNerd")"""
+2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe", it is called Steppe Latent Upscaler)
+3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)"""
 ST = "| %s | `latent_upscale_models/` | [steppe_h3_video_259M_4step.safetensors](https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors) | 0.52 GB |\n"
 RI = "| Ripple mode (+ the Pika Flex fl2va LoRA) | `loras/` | [minimax_H3_Ripple-v1.safetensors](https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors) | 0.30 GB |\n"
 def table(s):
