@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.1.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.2.0
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -41,7 +41,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    Or `git clone` each link into `ComfyUI/custom_nodes`.
 3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB, and runs with only those; the other modes, speeds and
    upscalers need more. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.1.0.json` and press **Run**: it makes a T2V with the default prompt,
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.2.0.json` and press **Run**: it makes a T2V with the default prompt,
    1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
@@ -69,6 +69,7 @@ If you want something else:
 | Length (s) | 5 | rounded up to H3's frame steps (5 s = 124 frames at 24 fps) |
 | Aspect ratio | 16:9 | the shape, unless a First frame sets it |
 | Megapixels | 0.9 | the size you get: 0.9 = 1280x736, 0.4 = 864x480 |
+| Model | Auto | which H3 file is loaded: Auto (the Mode picks), FL2VA or Ref2VA. Only that file is loaded |
 | Speed | pi-H3 4 steps | sets the LoRA or adapter, steps, schedule, sampler and decode by itself |
 | Seed | 42 | same seed, same clip |
 | Guide 1-3 at (s) | 1.5 / 3 / 5 | Multiframe: when the video passes through each guide frame |
@@ -78,8 +79,10 @@ If you want something else:
 | Model files | | pick your own file names here |
 | Your LoRA 1 / 2 | strength 0 | your own LoRAs; strength 0 = off |
 
-pi-H3 on **R2V, Multiframe and ControlNet is beta**: those modes run on H3's Ref2VA model, and piFlow's docs say the
-pi-H3 adapters are made for FL2VA.
+pi-H3 **on the Ref2VA model is beta** (Auto uses it for R2V, Multiframe and ControlNet): piFlow's docs say the pi-H3
+adapters are made for FL2VA.
+
+**Which Model?** For a first or last frame I recommend FL2VA. Ref2VA runs in the other modes too: try both with the same seed.
 
 ## Inputs and modes
 
@@ -162,6 +165,28 @@ again with another seed. "First run" is the first job after starting ComfyUI or 
 | Extend a 5 s clip, Steppe 2x | 1280x736 | 117.9 s |
 | **Ripple**, 0.25 MP, 107 frames | 658x378 | 147.6 s / 111.4 s |
 | **Ripple**, 0.25 MP + Steppe 2x, 107 frames | 1316x756 | 188.3 s |
+
+**Every mode on both models (v1.2.0's Model dropdown)**, same PC and day, pi-H3 4 steps (Ripple: Pika Flex), Steppe 2x, seed 42, one run each in this order. The mode changes every time, so nothing is a warm second run:
+
+| Mode | FL2VA | Ref2VA |
+|---|---|---|
+| T2V | 112.1 s | 110.3 s |
+| I2V | 118.5 s | 109.0 s |
+| Last frame | 107.0 s | 109.1 s |
+| First + last frame | 110.6 s | 123.6 s |
+| Extend a 5 s clip | 117.5 s | 117.7 s |
+| Ripple, 0.25 MP, 107 frames | 184.3 s | 149.4 s |
+| R2V, 1 reference picture | 107.1 s | 106.8 s |
+| Multiframe, 3 guide frames | 108.6 s | 106.5 s |
+| ControlNet (pose) + 1 reference | 230.0 s | 226.9 s |
+
+**MiniMax turbo with v1.2.0's sampler (euler)**, same PC and day, 5 s, Megapixels 0.9, seed 42, one run each:
+
+| Run | You get | Time |
+|---|---|---|
+| R2V, 1 reference picture, 4 steps, Steppe 2x | 1280x736 | 96.7 s |
+| R2V, 1 reference picture, 4 steps, Upscale Off | 1280x736 | 229.2 s |
+| T2V, 8 steps, Steppe 2x | 1280x736 | 126.3 s and 125.7 s (two prompts) |
 
 Peak VRAM 11.6 to 11.9 GB, peak RAM of ComfyUI 14 to 22 GB. Speed None (20 steps) and Sparse attention were not run again on v1.1.0.
 Full HD was only run with a 1 s clip on v1.1.0; a 5 s clip took 783.5 s on v1.0.0.

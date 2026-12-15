@@ -1,4 +1,12 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.2.0 (2026-12-15)
+- New **Model** dropdown: **Auto**, **FL2VA** or **Ref2VA**. Auto picks by Mode, as before. Only the model you choose is loaded, in every mode.
+- You only need the model file you use. The FL2VA file had to be there before, even when it wasn't used. Both model file names are text boxes now.
+- **Fixed: MiniMax turbo used the wrong sampler.** It now runs on `euler`, as its makers do, instead of `res_multistep`. In R2V (4 steps) the old sampler gave a grey haze and things that don't belong in the shot. In T2V (8 steps) both samplers gave a clean picture in my two test shots.
+- pi-H3 (the default), Pika Flex, Pika Flex Turbo and None work as before. No new files or node packs.
+- v1.1.0 moved to `source/`.
+- Tested on 15 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4): all nine modes on both models, and MiniMax turbo in R2V and T2V. Times are in the README.
+
 ## v1.1.0 (2026-12-15)
 - **Steppe 2x** is built in as an Upscale choice and is now the default: H3 at half size, Steppe doubles it before the decode. Hair and signs are sharper than with RelayVSR 2x; RelayVSR 2x is still there and is the fastest. **Steppe 2x on top** gives 2560x1472.
 - New mode **Ripple (edit a clip)**: edit one frame of a clip and Ripple carries the edit through the whole shot (WepeNerd's Ripple LoRA + Pika Flex, 6 steps). The clip keeps its sound.
