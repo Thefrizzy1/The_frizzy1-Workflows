@@ -44,18 +44,25 @@
       "note": "Speed pi-H3 4 steps (the default): the pi-H3 1.5 4-step adapter. 2.2 GB"
     },
     {
+      "name": "steppe_h3_video_259M_4step.safetensors",
+      "url": "https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors",
+      "dest": "latent_upscale_models",
+      "required": true,
+      "note": "Upscale Steppe 2x (the default). 0.52 GB"
+    },
+    {
       "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
       "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
       "dest": "diffusion_models",
-      "required": true,
-      "note": "Upscale with RelayVSR 2x: RelayVSR x2 model (loader checked even with Upscale Off). 5.2 GB"
+      "required": false,
+      "note": "Upscale with RelayVSR 2x: RelayVSR x2 model. 5.2 GB"
     },
     {
       "name": "relayvsr_flash_vae_x2_fp32.safetensors",
       "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
       "dest": "vae",
-      "required": true,
-      "note": "Upscale with RelayVSR 2x: RelayVSR x2 Flash decoder (loader checked even with Upscale Off). 0.13 GB"
+      "required": false,
+      "note": "Upscale with RelayVSR 2x: RelayVSR x2 Flash decoder. 0.13 GB"
     },
     {
       "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
@@ -147,6 +154,13 @@
       "dest": "frame_interpolation",
       "required": false,
       "note": "Frame interpolation 2x (RIFE 4.25). 0.02 GB"
+    },
+    {
+      "name": "minimax_H3_Ripple-v1.safetensors",
+      "url": "https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Ripple mode (also needs the Pika Flex FL2VA LoRA). 0.30 GB"
     }
   ],
   "nodes": [
@@ -154,6 +168,16 @@
       "name": "ComfyUI-piFlow",
       "git": "https://github.com/Lakonik/ComfyUI-piFlow",
       "min_version": "1.4.3"
+    },
+    {
+      "name": "ComfyUI-Steppe",
+      "git": "https://github.com/TensorForger/ComfyUI-Steppe",
+      "min_version": "1.4.1"
+    },
+    {
+      "name": "ComfyUI-WepeNerd",
+      "git": "https://github.com/WepeNerd/ComfyUI-WepeNerd",
+      "min_version": "0.2.0"
     }
   ]
 }

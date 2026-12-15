@@ -1,19 +1,21 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.0.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.1.0
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
-> Every MiniMax H3 mode in one workflow, with Lakonik's **pi-H3 1.5** adapter as the default speed: a 5 s clip with
-> sound in 4 (or 2) steps. **Max uses one node pack, ComfyUI-piFlow.** Want no custom nodes at all? Use
-> [MiniMax H3 Ultimate](../h3-ultimate-12gb).
+> Every MiniMax H3 mode in one workflow, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip
+> you already have). It opens on the settings I use: Lakonik's **pi-H3 1.5** in 4 steps + Steppe 2x, a 5 s clip with sound at
+> 1280x736. **Max uses three node packs: ComfyUI-piFlow, ComfyUI-Steppe and ComfyUI-WepeNerd.** Want no custom nodes at all?
+> Use [MiniMax H3 Ultimate](../h3-ultimate-12gb).
 
 | | |
 |---|---|
-| **Model family** | MiniMax H3 FL2VA + Ref2VA (pruned int8) · pi-H3 1.5 4-step / 2-step DWD adapters (Lakonik) · LightX2V turbo · Pika Flex / Flex Turbo LoRAs · RelayVSR 2x · RIFE 4.25 |
-| **Modes** | T2V · I2V (first frame) · last frame · first + last frame · R2V (references, + sound reference) · Multiframe · ControlNet (pose) · Extend · all with sound |
+| **Model family** | MiniMax H3 FL2VA + Ref2VA (pruned int8) · pi-H3 1.5 4-step / 2-step DWD adapters (Lakonik) · LightX2V turbo · Pika Flex / Flex Turbo LoRAs · Steppe H3 video upscaler 2x · Ripple LoRA (WepeNerd) · RelayVSR 2x · RIFE 4.25 |
+| **Modes** | T2V · I2V (first frame) · last frame · first + last frame · R2V (references, + sound reference) · Multiframe · ControlNet (pose) · Extend · **Ripple (edit a clip)** · all with sound |
 | **Speed** | pi-H3 4 steps (default) · pi-H3 2 steps · MiniMax turbo LoRA (8 steps; 4 on Ref2VA) · Pika Flex (6) · Pika Flex Turbo (4) · None (20) |
-| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · **ComfyUI-piFlow 1.4.3+** · 47.6 GB disk for the default T2V, more per mode ([downloads.md](downloads.md)) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · ComfyUI-piFlow 1.4.3 · models on an NVMe SSD · Windows 11 · 8 Dec 2026 |
-| **License** | Workflow: MIT · MiniMax H3 and the pi-H3 adapters: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (see below) · RelayVSR: Apache-2.0 |
+| **Upscale** | Steppe 2x (default) · RelayVSR 2x (fastest) · Steppe 2x on top (2560x1472) · Full HD · Off |
+| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · **ComfyUI-piFlow 1.4.3+, ComfyUI-Steppe 1.4.1+, ComfyUI-WepeNerd** · 42.8 GB disk for the default T2V, more per mode ([downloads.md](downloads.md)) |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · ComfyUI-piFlow 1.4.3 · ComfyUI-Steppe 1.4.1 · ComfyUI-WepeNerd 0.2.0 · models on an NVMe SSD · Windows 11 · 15 Dec 2026 |
+| **License** | Workflow: MIT · MiniMax H3, the pi-H3 adapters and the Steppe H3 video weights: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (see below) · RelayVSR: Apache-2.0 · the ComfyUI-Steppe and ComfyUI-WepeNerd code: MIT |
 
 ## The licence (read this first)
 
@@ -30,19 +32,36 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 ## Quick start
 
 1. **Update ComfyUI** to 0.47 or newer (tested on 0.47.4). Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
-2. **Install ComfyUI-piFlow 1.4.3 or newer**: Manager → Custom Nodes Manager → search "piFlow" → Install (or
-   `git clone https://github.com/Lakonik/ComfyUI-piFlow` into `ComfyUI/custom_nodes`). Restart ComfyUI. Older piFlow versions
-   don't have the pi-H3 1.5 adapters.
-3. **Download** the files in [downloads.md](downloads.md). The default T2V needs 47.6 GB; the other modes and speeds need more.
-   Put them on an SSD if you can.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.0.0.json` and press **Run**: it makes a T2V with the default prompt,
+2. **Install the three node packs**: Manager → Custom Nodes Manager → search and install each one, then restart ComfyUI once.
+   All three are needed, also if you never use Ripple: ComfyUI won't run a workflow with a missing node.
+   - "piFlow": [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer** (older versions don't have the pi-H3 1.5 adapters)
+   - "Steppe": [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**
+   - "WepeNerd": [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd)
+
+   Without the Manager: `git clone` each link into `ComfyUI/custom_nodes`.
+3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB; the other modes, speeds and
+   upscalers need more. Put them on an SSD if you can.
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.1.0.json` and press **Run**: it makes a T2V with the default prompt,
    1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
+
+## The best way to run it
+
+**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 0.9.** 122 s on the first run, 94 s on the second. If you want something else:
+
+| You want | Set |
+|---|---|
+| the fastest good clip (under a minute) | Upscale: RelayVSR 2x (softer hair and signs) |
+| to test a prompt | Speed: pi-H3 2 steps + RelayVSR 2x (people in the background smear) |
+| a big clip, 2560x1472 | Upscale: Steppe 2x on top |
+| H3 without an upscaler | Upscale: Off |
+| the look of normal Ultimate | Speed: MiniMax turbo + RelayVSR 2x |
+| a change in a clip you have | Mode: Ripple + the Ripple Clip box |
 
 ## Settings (on the Max node)
 
 | Setting | Default | What it does |
 |---|---|---|
-| Mode | T2V | which of the 8 modes runs (see below) |
+| Mode | T2V | which of the 9 modes runs (see below) |
 | Prompt | rainy-street prompt in MiniMax's format | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
 | Length (s) | 5 | rounded up to H3's frame steps (5 s = 124 frames at 24 fps) |
 | Aspect ratio | 16:9 | the shape, unless a First frame sets it |
@@ -50,7 +69,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 | Speed | pi-H3 4 steps | sets the LoRA or adapter, steps, schedule, sampler and decode by itself |
 | Seed | 42 | same seed, same clip |
 | Guide 1-3 at (s) | 1.5 / 3 / 5 | Multiframe: when the video passes through each guide frame |
-| Upscale | RelayVSR 2x | Off = H3 at full size · RelayVSR 2x = H3 at half size, then 2x to your size · Full HD = short side 1088 (gentle H3 refine, slow) |
+| Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Steppe 2x on top = H3 at your size, then twice as big · Full HD = short side 1088 (gentle H3 refine, slow) · Off = H3 at your size |
 | Frame interpolation 2x | off | RIFE 4.25, 24 → 48 fps (beta) |
 | Sparse attention | off | ComfyUI's built-in Sol attention |
 | Model files | | pick your own file names here |
@@ -61,7 +80,7 @@ pi-H3 adapters are made for FL2VA.
 
 ## Inputs and modes
 
-**The 9 boxes on the right of this note are the inputs.** They start **bypassed** (see-through purple), so a T2V runs right away.
+**The purple boxes are the inputs.** They start **bypassed** (see-through purple), so a T2V runs right away.
 
 **To use one:** click it, press **Ctrl+B** (it turns solid), then load your picture or video into it. Ctrl+B again switches it back off.
 
@@ -75,6 +94,7 @@ pi-H3 adapters are made for FL2VA.
 5. **Video**: ControlNet reads the pose of the person in it; Extend continues it.
 6. **Guide frame 1, 2, 3**: Multiframe only. Pictures the video passes through, at the times set by **Guide 1-3 at (s)** on the node (1.5, 3 and 5 s to start with).
 7. **Reference sound**: a voice or sound for H3 to take after (R2V, Multiframe, ControlNet). Write `<Audio 1>` in the prompt, e.g. `<Picture 1> says "..." in the voice of <Audio 1>`. It is a reference, not a soundtrack: H3 makes new sound that sounds like it. Optional.
+8. **Ripple Clip**: Ripple only. Load a clip, pick the shot, **Download frame**, edit that frame in any image editor or model, put it back with the button beside it. It has its own size and length (0.25 MP, up to 107 frames to start with).
 
 **The modes** (Mode dropdown on the node)
 
@@ -88,19 +108,22 @@ pi-H3 adapters are made for FL2VA.
 | Multiframe | references plus pictures it passes through at set times | Guide frames (+ references) |
 | ControlNet (pose) | the moves of the person in your video, in your prompt's look | Video (+ references) |
 | Extend (continue a clip) | your clip, continued | Video |
+| Ripple (edit a clip) | your clip with the change from your edited frame in the whole shot | Ripple Clip |
 
 **Extend:** the last 22 frames (~0.9 s) of your clip **and their sound** start the new clip, so the join doesn't jump. Set Aspect ratio to your clip's shape, and trim the first ~0.9 s when you join the clips. For a long video, load the result back in and extend again. **Extend: keep the clip's sound** off = the new clip starts silent.
 
+**Ripple:** the Prompt, Speed, Length, Megapixels and Aspect ratio on the node are not used: Ripple runs its own 6 steps and takes size and length from the Ripple Clip. The clip keeps its own sound. Upscale RelayVSR 2x or Steppe 2x doubles the Ripple Clip's size; Full HD is treated as Off.
+
 **The output**
 - **Result** (right of the node) plays the video and saves it as `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4` (the number counts up).
-- **Size:** your **Megapixels** (sides on a 32 px grid) in the **Aspect ratio** shape, or in the First frame's shape. Upscale RelayVSR 2x gives the same size, faster. Full HD gives short side 1088.
+- **Size:** your **Megapixels** (sides on a 32 px grid) in the **Aspect ratio** shape, or in the First frame's shape. Upscale Steppe 2x and RelayVSR 2x give that size, faster than Off. Steppe 2x on top gives twice that size (0.9 = 2560x1472). Full HD gives short side 1088.
 - **24 fps with sound** (48 fps with Frame interpolation). Length: **Length (s)** rounded up to H3's frame steps (5 s = 124 frames).
 
 ## Errors you might get
 
 | You see | Fix |
 |---|---|
-| Missing node types when you load the workflow | ComfyUI-piFlow isn't installed, or ComfyUI wasn't restarted after installing it |
+| Missing node types when you load the workflow | one of the three node packs isn't installed, or ComfyUI wasn't restarted after installing it (View details names the pack) |
 | A red loader (missing model) | you don't have that file. ComfyUI checks every loader, even unused ones: point it at any file you have in the same folder; it never loads unless your settings use it |
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
 | An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
@@ -109,12 +132,42 @@ pi-H3 adapters are made for FL2VA.
 
 ## My RTX 3060 times
 
+**Max v1.1.0 on ComfyUI 0.47.4 (15 Dec 2026)**, 5 s, Megapixels 0.9, pi-H3 4 steps, models on an NVMe SSD. Two times = first run /
+again with another seed. "First run" is the first job after starting ComfyUI or after changing the mode, size or Speed.
+
+| Run | You get | Time |
+|---|---|---|
+| **T2V, Steppe 2x (how it opens)** | 1280x736 | **122.2 s / 94.0 s** |
+| T2V, RelayVSR 2x | 1280x736 | 79.6 s / 53.4 s |
+| I2V, pi-H3 **2 steps**, RelayVSR 2x | 1280x736 | 70.0 s (first run) |
+| I2V, **MiniMax turbo**, RelayVSR 2x | 1280x736 | 101.4 s (first run) |
+| I2V, **Pika Flex**, RelayVSR 2x | 1280x736 | 106.5 s (first run) |
+| I2V, **Pika Flex Turbo**, RelayVSR 2x | 1280x736 | 83.6 s (first run) |
+| I2V, Steppe 2x | 1280x736 | 104.4 s / 91.9 s |
+| I2V, RelayVSR 2x | 1280x736 | 76.2 s / 55.1 s |
+| I2V, Upscale Off | 1280x736 | 210.4 s / 196.8 s |
+| I2V, **Steppe 2x on top** | 2560x1472 | 441.8 s |
+| I2V, Steppe 2x + Frame interpolation | 1280x736, 48 fps | 125.5 s |
+| Last frame, Steppe 2x | 1280x736 | 109.4 s |
+| First + last frame, Steppe 2x | 1312x736 | 117.3 s |
+| R2V, 2 reference pictures, Steppe 2x (pi-H3: beta) | 1280x736 | 121.6 s / 99.7 s |
+| Multiframe, 3 guide frames, Steppe 2x (pi-H3: beta) | 1280x736 | 107.8 s |
+| ControlNet (pose) + 1 reference, Steppe 2x (pi-H3: beta) | 1280x736 | 239.1 s / 123.8 s |
+| Extend a 5 s clip, Steppe 2x | 1280x736 | 117.9 s |
+| **Ripple**, 0.25 MP, 107 frames | 658x378 | 147.6 s / 111.4 s |
+| **Ripple**, 0.25 MP + Steppe 2x, 107 frames | 1316x756 | 188.3 s |
+
+Peak VRAM 11.6 to 11.9 GB, peak RAM of ComfyUI 14 to 22 GB. Speed None (20 steps) and Sparse attention were not run again on v1.1.0.
+Full HD was only run with a 1 s clip on v1.1.0; a 5 s clip took 783.5 s on v1.0.0.
+
+<details><summary>Older times (v1.0.0, all with RelayVSR 2x or Off)</summary>
+
 **Max v1.0.0 on ComfyUI 0.47.4 (8 Dec 2026)**, 5 s T2V, models on an NVMe SSD, in the order they ran (first run =
 first job after starting ComfyUI or after changing size / Speed):
 
 | Run | You get | Time |
 |---|---|---|
-| pi-H3 4 steps, 0.9, RelayVSR 2x (the default) | 1280x736 | 96.0 s first run · 56.0 s second run |
+| pi-H3 4 steps, 0.9, RelayVSR 2x (v1.0.0's default) | 1280x736 | 96.0 s first run · 56.0 s second run |
 | pi-H3 2 steps, 0.9, RelayVSR 2x | 1280x736 | 46.1 s · 45.8 s |
 | pi-H3 4 steps, 0.4, Upscale Off | 864x480 | 88.4 s (first at this size) |
 | pi-H3 2 steps, 0.4, Upscale Off | 864x480 | 62.1 s (first at this size) |
@@ -140,7 +193,7 @@ Peak VRAM 11.6 GB, peak RAM of ComfyUI 17 to 24 GB. Last frame and First + last 
 
 | Run | You get | pi-H3 4 steps | pi-H3 2 steps | MiniMax turbo | Pika Flex | Pika Flex Turbo |
 |---|---|---|---|---|---|---|
-| T2V, Megapixels 0.9, RelayVSR 2x (the default) | 1280x736 | 79.4 s / 58.8 s | 62.1 s / 39.4 s | 113.3 s | 79.9 s | 62.4 s |
+| T2V, Megapixels 0.9, RelayVSR 2x (v1.0.0's default) | 1280x736 | 79.4 s / 58.8 s | 62.1 s / 39.4 s | 113.3 s | 79.9 s | 62.4 s |
 | T2V, Megapixels 0.4, Upscale Off | 864x480 | 82.5 s / 61.1 s | 45.6 s / 33.8 s | 154.1 s | 113.0 s | 81.6 s |
 | I2V, a square picture as first frame, 0.9, RelayVSR 2x | 960x960 | 88.4 s / 57.9 s | 68.6 s / 43.6 s | 112.3 s | 81.0 s | 63.7 s |
 | I2V, a square picture as first frame, 0.4, Upscale Off | 640x640 | 78.1 s | 38.1 s | 144.7 s | 110.0 s | 76.5 s |
@@ -150,3 +203,6 @@ Peak VRAM 11.6 GB, peak RAM of ComfyUI 17 to 24 GB. Last frame and First + last 
 | Multiframe, 3 guide frames, 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 67.9 s / 59.6 s | 43.3 s | 79.8 s / 67.1 s (U) | 84.9 s (U) | 65.6 s (U) |
 | ControlNet (pose), 0.9, RelayVSR 2x (pi-H3: beta) | 1280x736 | 205.7 s / 81.4 s | 70.5 s | 203.9 s / 90.9 s (U) | 110.2 s (U) | 89.2 s (U) |
 | Extend a 5 s clip, 0.9, RelayVSR 2x | 1280x736 | 76.7 s / 62.4 s | 57.5 s | 145.1 s / 111.3 s (U) | 89.8 s (U) | 68.8 s (U) |
+
+</details>
+
