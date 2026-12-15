@@ -5,9 +5,9 @@ Every file name below was read from the workflow `.json`. Click a file name to d
 **Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:
 1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search "piFlow")
 2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe", it is called Steppe Latent Upscaler)
-3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)
+3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, right click the zip → **Extract all**, open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (or `git clone` it there). With the outer folder ComfyUI says IMPORT FAILED
 
-**You don't need every file.** Text to video with the default Speed (pi-H3 4 steps) and Upscale Steppe 2x needs the rows marked *all*, plus the pi-H3 4-step adapter and the Steppe model (six files, 42.8 GB). Download the rest only for the Mode, Speed, Upscale or Frame interpolation that uses it. ComfyUI still checks every loader, so point a red loader at any file you have in that folder. It never loads unless your settings use it.
+**You don't need every file.** Text to video with the default Speed (pi-H3 4 steps) and Upscale Steppe 2x needs the rows marked *all*, plus the pi-H3 4-step adapter and the Steppe model (six files, 42.8 GB). Download the rest only for the Mode, Speed, Upscale or Frame interpolation that uses it. ComfyUI only asks for a file when your settings use it. If it is in a subfolder, or has another name, type that in the box on the node (`subfolder\name.safetensors`).
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
@@ -37,4 +37,4 @@ Every file name below was read from the workflow `.json`. Click a file name to d
 
 **Put the models on an SSD.** These files are 15 to 21 GB each, and every run reads them. My times were measured with every model on an NVMe SSD.
 
-_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.4 · ComfyUI-piFlow 1.4.3 · ComfyUI-Steppe 1.4.1 · ComfyUI-WepeNerd 0.2.0._
+_Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.4 and 0.49.1 · ComfyUI-piFlow 1.4.3 · ComfyUI-Steppe 1.4.1 · ComfyUI-WepeNerd 0.2.0._

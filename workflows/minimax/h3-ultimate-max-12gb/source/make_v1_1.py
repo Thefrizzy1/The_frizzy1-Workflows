@@ -213,9 +213,49 @@ for n in w["nodes"]:
         f = os.path.join(NOTES, {95: "how_to_use.md", 96: "downloads.md", 98: "inputs.md"}[n["id"]])
         if os.path.exists(f): n["widgets_values"] = [open(f, encoding="utf-8").read().strip()]
         if n["id"] == 95: n["title"] = "How to use · v1.1.0"
-w["last_node_id"] = CLIP; w["last_link_id"] = lid[0]
+w["last_node_id"] = CLIP
 w["extra"]["linearData"]["inputs"] = [x for x in w["extra"]["linearData"]["inputs"]]
 
+# ---- only the files a mode uses have to exist --------------------------------------------------------------------
+# ComfyUI checks every file name in a dropdown before a run, also in the parts that never run. A name that comes in through a link is not
+# checked, so these optional files come in as text -> Get Item From List (its output fits any input) -> loader.
+FX, FY = 4400, 6480
+S["groups"].append({"id": 23, "title": "File names of the optional models (a file in a subfolder? write subfolder\\\\name here)", "bounding": [FX - 30, FY - 60, 880, 17 * 130 + 90], "color": "#3f789e", "font_size": 24, "flags": {}})
+by_name = {}; row = 0
+def by_link(i, inp, host_input=None):
+    """Loader i gets its file name through a link instead of a checked dropdown."""
+    global row
+    k = [x["name"] for x in N[i]["inputs"] if "widget" in x].index(inp); f = N[i]["widgets_values"][k]
+    if f not in by_name:
+        y = FY + row * 130; row += 1
+        t = node("PrimitiveString", f.split(".safetensors")[0], (FX, y), (480, 60), [("value", "STRING", 1, 0)], [("STRING", "STRING")], [f])
+        by_name[f] = node("GetItemFromList", "File name -> loader", (FX + 520, y), (300, 80), [("list", "*", 0, 0), ("index", "INT", 1, 0)], [("*", "*")], [0])
+        link(t, 0, by_name[f], "list")
+        if host_input:                      # it is a text box on the node now
+            link(-10, host_input, t, "value")
+            for x in [x for x in S["inputs"] + host["inputs"] if x["name"] == host_input]: x["type"] = "STRING"
+            for l in S["links"]:
+                if l["origin_id"] == -10 and S["inputs"][l["origin_slot"]]["name"] == host_input: l["type"] = "STRING"
+    link(by_name[f], 0, i, inp); N[i]["properties"].pop("models", None)
+for i in (19, 20, 157, 159, 162, 165): by_link(i, "lora_name")
+for i in (150, 153): by_link(i, "adapter_name")
+by_link(30, "ckpt_name"); by_link(31, "unet_name"); by_link(35, "name")
+def feeds(i, inp):
+    l = L[next(x for x in N[i]["inputs"] if x["name"] == inp)["link"]]; assert l["origin_id"] == -10; return S["inputs"][l["origin_slot"]]["name"]
+for i, inp in ((18, "unet_name"), (106, "model_name"), (107, "lora_name"), (125, "unet_name"), (126, "vae_name"), (134, "model_name"), (200, "lora_name")): by_link(i, inp, feeds(i, inp))
+keep = {N[i]["widgets_values"][0] for i in (17, 24, 25, 26, 143, 190)}   # the six files it needs the way it opens
+for n in [host, *(n for n in S["nodes"])]:
+    if n["properties"].get("models"): n["properties"]["models"] = [m for m in n["properties"]["models"] if m["name"] in keep]
+PI4 = N[143]["widgets_values"][0]           # "Your LoRA" (strength 0) opens on a file everybody has
+for i in (38, 39):
+    N[i]["widgets_values"][0] = PI4
+    host["widgets_values"][[x["name"] for x in host["inputs"] if "widget" in x].index(feeds(i, "lora_name"))] = PI4
+for s_ in w["definitions"]["subgraphs"]:     # ComfyUI reads this second copy of the settings first, and it still had v1.0.0's LoRA names
+    for n in s_["nodes"]:
+        if n["type"] != "CustomCombo": n.pop("widgets_values_named", None)
+S["state"].update(lastGroupId=23, lastNodeId=max(nid[0], S["state"]["lastNodeId"]), lastLinkId=lid[0])
+
+w["last_link_id"] = lid[0]
 # ---- check every link both ways, then save ----------------------------------------------------------------------
 for l in S["links"]:
     if l["target_id"] != -20: assert N[l["target_id"]]["inputs"][l["target_slot"]]["link"] == l["id"], l

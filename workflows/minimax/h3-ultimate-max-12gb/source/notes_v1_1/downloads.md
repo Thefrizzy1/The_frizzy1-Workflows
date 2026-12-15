@@ -3,9 +3,9 @@
 **Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:
 1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search "piFlow")
 2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search "Steppe", it is called Steppe Latent Upscaler)
-3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)
+3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, right click the zip → **Extract all**, open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (or `git clone` it there). With the outer folder ComfyUI says IMPORT FAILED
 
-**To run it the way it opens** you need the rows marked *all*, the pi-H3 4-step adapter and Steppe 2x: six files, 42.8 GB.
+**To run it the way it opens** you need the rows marked *all*, the pi-H3 4-step adapter and Steppe 2x: six files, 42.8 GB. ComfyUI only asks for the other files when your settings use them.
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
@@ -33,4 +33,4 @@
 | Upscale: Full HD | `loras/` | [minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors](https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors) | 2.0 GB |
 | Frame interpolation | `frame_interpolation/` | [rife_v4.25.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors) | 0.02 GB |
 
-_Tested on: RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.4, ComfyUI-piFlow 1.4.3, ComfyUI-Steppe 1.4.1, ComfyUI-WepeNerd 0.2.0._
+_Tested on: RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.4 and 0.49.1, ComfyUI-piFlow 1.4.3, ComfyUI-Steppe 1.4.1, ComfyUI-WepeNerd 0.2.0._

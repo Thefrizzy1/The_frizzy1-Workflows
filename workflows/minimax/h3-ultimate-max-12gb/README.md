@@ -31,22 +31,25 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
 ## Quick start
 
-1. **Update ComfyUI** to 0.47 or newer (tested on 0.47.4). Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
+1. **Update ComfyUI** to 0.47 or newer (tested on 0.47.4 and 0.49.1). Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
 2. **Install the three node packs**: the first two are in the Manager (Extensions button → search → Install), the third one isn't. Then restart ComfyUI once.
    All three are needed, also if you never use Ripple: ComfyUI won't run a workflow with a missing node.
    - "piFlow": [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer** (older versions don't have the pi-H3 1.5 adapters)
    - "Steppe": [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer** (the Manager calls it Steppe Latent Upscaler)
-   - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → unzip it into `ComfyUI/custom_nodes/`. It needs nothing that ComfyUI 0.47 doesn't already have.
+   - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → right click the zip → **Extract all** → open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (with the outer folder ComfyUI says IMPORT FAILED). It needs nothing that ComfyUI 0.47 doesn't already have.
 
    Or `git clone` each link into `ComfyUI/custom_nodes`.
-3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB; the other modes, speeds and
-   upscalers need more. Put them on an SSD if you can.
+3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB, and runs with only those; the other modes, speeds and
+   upscalers need more. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
 4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.1.0.json` and press **Run**: it makes a T2V with the default prompt,
    1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
 
-**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 0.9.** 122 s on the first run, 94 s on the second. If you want something else:
+**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 0.9.** 122 s on the first run, 94 s on the second. 
+**12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). On my RTX 3060 the second run went from 107 s to 95 s. My times are with it on.
+
+If you want something else:
 
 | You want | Set |
 |---|---|
@@ -124,8 +127,11 @@ pi-H3 adapters are made for FL2VA.
 | You see | Fix |
 |---|---|
 | Missing node types when you load the workflow | one of the three node packs isn't installed, or ComfyUI wasn't restarted after installing it (View details names the pack) |
-| A red loader (missing model) | you don't have that file. ComfyUI checks every loader, even unused ones: point it at any file you have in the same folder; it never loads unless your settings use it |
+| "IMPORT FAILED" behind ComfyUI-WepeNerd-main | you moved the outer folder of the zip: the one that has to be in `custom_nodes` is the folder inside it |
+| A red box (missing model) | one of the six files isn't in its folder yet: see [downloads.md](downloads.md), then press **R** |
+| The run stops with "Model in folder ... not found" | your Mode, Speed or Upscale needs a file you don't have yet: the error names it, [downloads.md](downloads.md) has the link |
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
+| Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
 | An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
 | Out of memory | Megapixels 0.4, close other apps (the browser too), 32 GB RAM |
 | Very slow first run | the first run loads 40+ GB of models; from a hard disk that takes much longer. Use an SSD |

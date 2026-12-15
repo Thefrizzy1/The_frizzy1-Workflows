@@ -7,6 +7,8 @@ Every MiniMax H3 mode in one node, plus **Steppe 2x** (a sharper upscaler) and *
 ### The best way to run it = how it opens
 **Speed: pi-H3 4 steps · Upscale: Steppe 2x · Megapixels 0.9.** Write your prompt and press **Run**. On my RTX 3060 (12 GB): 122 s on the first run, 94 s on the second, for 5 s at 1280x736 with sound.
 
+**12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). On my RTX 3060 the second run went from 107 s to 95 s. My times are with it on.
+
 ### If you want something else
 | You want | Set | RTX 3060, second run |
 |---|---|---|

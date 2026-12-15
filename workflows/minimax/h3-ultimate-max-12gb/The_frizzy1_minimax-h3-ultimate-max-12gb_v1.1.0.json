@@ -2,7 +2,7 @@
   "id": "00000000-0000-0000-0000-000000000000",
   "revision": 0,
   "last_node_id": 300,
-  "last_link_id": 642,
+  "last_link_id": 684,
   "nodes": [
     {
       "id": 13,
@@ -841,7 +841,7 @@
         {
           "label": "Ref2VA model",
           "name": "ref_file",
-          "type": "COMBO",
+          "type": "STRING",
           "widget": {
             "name": "ref_file"
           },
@@ -859,7 +859,7 @@
         {
           "label": "Latent upscaler (Full HD)",
           "name": "latent_upscaler",
-          "type": "COMBO",
+          "type": "STRING",
           "widget": {
             "name": "latent_upscaler"
           },
@@ -868,7 +868,7 @@
         {
           "label": "Regenerate-2K LoRA (Full HD)",
           "name": "refine_lora",
-          "type": "COMBO",
+          "type": "STRING",
           "widget": {
             "name": "refine_lora"
           },
@@ -878,7 +878,7 @@
           "label": "RelayVSR 2x model (Upscale)",
           "localized_name": "vsr_file",
           "name": "vsr_file",
-          "type": "COMBO",
+          "type": "STRING",
           "link": null,
           "widget": {
             "name": "vsr_file"
@@ -888,7 +888,7 @@
           "label": "RelayVSR 2x decoder (Upscale)",
           "localized_name": "vsr_vae",
           "name": "vsr_vae",
-          "type": "COMBO",
+          "type": "STRING",
           "link": null,
           "widget": {
             "name": "vsr_vae"
@@ -906,7 +906,7 @@
         {
           "label": "Ripple LoRA (Ripple mode)",
           "name": "ripple_lora",
-          "type": "COMBO",
+          "type": "STRING",
           "link": null,
           "widget": {
             "name": "ripple_lora"
@@ -916,7 +916,7 @@
           "label": "RIFE model (frame interpolation)",
           "localized_name": "interp_file",
           "name": "interp_file",
-          "type": "COMBO",
+          "type": "STRING",
           "link": null,
           "widget": {
             "name": "interp_file"
@@ -979,49 +979,9 @@
             "directory": "diffusion_models"
           },
           {
-            "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-            "directory": "diffusion_models"
-          },
-          {
             "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
             "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
             "directory": "text_encoders"
-          },
-          {
-            "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-            "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-            "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-            "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-            "directory": "latent_upscale_models"
-          },
-          {
-            "name": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-            "url": "https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
-            "directory": "diffusion_models"
-          },
-          {
-            "name": "relayvsr_flash_vae_x2_fp32.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
-            "directory": "vae"
-          },
-          {
-            "name": "rife_v4.25.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
-            "directory": "frame_interpolation"
           },
           {
             "name": "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
@@ -1029,39 +989,9 @@
             "directory": "loras"
           },
           {
-            "name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "pika_h3_flex_ref2va_v1_bf16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
-            "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
-            "directory": "loras"
-          },
-          {
-            "name": "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
-            "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
-            "directory": "loras"
-          },
-          {
             "name": "steppe_h3_video_259M_4step.safetensors",
             "url": "https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors",
             "directory": "latent_upscale_models"
-          },
-          {
-            "name": "minimax_H3_Ripple-v1.safetensors",
-            "url": "https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors",
-            "directory": "loras"
           }
         ],
         "previewExposures": []
@@ -1092,9 +1022,9 @@
         "steppe_h3_video_259M_4step.safetensors",
         "minimax_H3_Ripple-v1.safetensors",
         "rife_v4.25.safetensors",
-        "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+        "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
         0,
-        "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+        "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
         0
       ],
       "color": "#223",
@@ -1119,7 +1049,7 @@
       "title": "How to use · v1.1.0",
       "properties": {},
       "widgets_values": [
-        "## How to use - MiniMax H3 Ultimate Max v1.1.0\n\nEvery MiniMax H3 mode in one node, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip you already have). Want no custom nodes at all? Use **MiniMax H3 Ultimate**.\n\n**First time:** install the three node packs and the six files in the **Downloads** note, restart ComfyUI.\n\n### The best way to run it = how it opens\n**Speed: pi-H3 4 steps · Upscale: Steppe 2x · Megapixels 0.9.** Write your prompt and press **Run**. On my RTX 3060 (12 GB): 122 s on the first run, 94 s on the second, for 5 s at 1280x736 with sound.\n\n### If you want something else\n| You want | Set | RTX 3060, second run |\n|---|---|---|\n| the fastest good clip | Upscale: **RelayVSR 2x** (softer hair and signs) | 53 s |\n| to test a prompt | Speed: **pi-H3 2 steps** + RelayVSR 2x (people in the background smear) | 46 s |\n| a big clip, 2560x1472 | Upscale: **Steppe 2x on top** | about 7 and a half min |\n| H3 without an upscaler | Upscale: **Off** | 197 s (I2V) |\n| the look of normal Ultimate | Speed: **MiniMax turbo** + RelayVSR 2x | 99 s |\n| a change in a clip you have | Mode: **Ripple** + the **Ripple Clip** box | 111 s (658x378) |\n\n**Modes:** the **Inputs, modes and output** note says which purple box each mode needs. Click a box and press **Ctrl+B** to switch it on.\n\n**Speed** sets the LoRA or adapter, steps and schedule by itself:\n- **pi-H3 4 steps** (default) / **2 steps**: Lakonik's pi-H3 1.5. Made for the FL2VA model; on R2V, Multiframe and ControlNet it is **beta**.\n- **MiniMax turbo** (8 steps; 4 in R2V, Multiframe, ControlNet) · **Pika Flex** (6) · **Pika Flex Turbo** (4) · **None** (20 steps, slow).\n\n**Upscale** (Megapixels stays the size you get, except for \"on top\" and Full HD):\n- **Steppe 2x** (default): H3 at half size, Steppe doubles it before the decode.\n- **RelayVSR 2x**: H3 at half size, RelayVSR doubles the frames. The fastest.\n- **Steppe 2x on top**: H3 at your size, then twice as big.\n- **Full HD 1088p**: a gentle second H3 pass, over 13 minutes on my card. **Off**: H3 at your size.\n\n**The rest:** Frame interpolation 2x (RIFE, 48 fps, beta), Sparse attention, the model files, and **Your LoRA 1 / 2** (strength 0 = off).\n\n**Tips**\n- A red model box you don't need: point it at any file you have in that folder. It never loads unless your settings use it.\n- Out of memory: close the browser and other apps, then Megapixels 0.4. Keep 32 GB of RAM.\n- Every time I measured is in the README. Double-click the node to see every step."
+        "## How to use - MiniMax H3 Ultimate Max v1.1.0\n\nEvery MiniMax H3 mode in one node, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip you already have). Want no custom nodes at all? Use **MiniMax H3 Ultimate**.\n\n**First time:** install the three node packs and the six files in the **Downloads** note, restart ComfyUI.\n\n### The best way to run it = how it opens\n**Speed: pi-H3 4 steps · Upscale: Steppe 2x · Megapixels 0.9.** Write your prompt and press **Run**. On my RTX 3060 (12 GB): 122 s on the first run, 94 s on the second, for 5 s at 1280x736 with sound.\n\n**12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). On my RTX 3060 the second run went from 107 s to 95 s. My times are with it on.\n\n### If you want something else\n| You want | Set | RTX 3060, second run |\n|---|---|---|\n| the fastest good clip | Upscale: **RelayVSR 2x** (softer hair and signs) | 53 s |\n| to test a prompt | Speed: **pi-H3 2 steps** + RelayVSR 2x (people in the background smear) | 46 s |\n| a big clip, 2560x1472 | Upscale: **Steppe 2x on top** | about 7 and a half min |\n| H3 without an upscaler | Upscale: **Off** | 197 s (I2V) |\n| the look of normal Ultimate | Speed: **MiniMax turbo** + RelayVSR 2x | 99 s |\n| a change in a clip you have | Mode: **Ripple** + the **Ripple Clip** box | 111 s (658x378) |\n\n**Modes:** the **Inputs, modes and output** note says which purple box each mode needs. Click a box and press **Ctrl+B** to switch it on.\n\n**Speed** sets the LoRA or adapter, steps and schedule by itself:\n- **pi-H3 4 steps** (default) / **2 steps**: Lakonik's pi-H3 1.5. Made for the FL2VA model; on R2V, Multiframe and ControlNet it is **beta**.\n- **MiniMax turbo** (8 steps; 4 in R2V, Multiframe, ControlNet) · **Pika Flex** (6) · **Pika Flex Turbo** (4) · **None** (20 steps, slow).\n\n**Upscale** (Megapixels stays the size you get, except for \"on top\" and Full HD):\n- **Steppe 2x** (default): H3 at half size, Steppe doubles it before the decode.\n- **RelayVSR 2x**: H3 at half size, RelayVSR doubles the frames. The fastest.\n- **Steppe 2x on top**: H3 at your size, then twice as big.\n- **Full HD 1088p**: a gentle second H3 pass, over 13 minutes on my card. **Off**: H3 at your size.\n\n**The rest:** Frame interpolation 2x (RIFE, 48 fps, beta), Sparse attention, the model files, and **Your LoRA 1 / 2** (strength 0 = off).\n\n**Tips**\n- A red model box you don't need: point it at any file you have in that folder. It never loads unless your settings use it.\n- Out of memory: close the browser and other apps, then Megapixels 0.4. Keep 32 GB of RAM.\n- Every time I measured is in the README. Double-click the node to see every step."
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -1143,7 +1073,7 @@
       "title": "Downloads",
       "properties": {},
       "widgets_values": [
-        "## Downloads - put each file in the ComfyUI folder shown\n\n**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:\n1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search \"piFlow\")\n2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search \"Steppe\", it is called Steppe Latent Upscaler)\n3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, and unzip it into `ComfyUI/custom_nodes/` (or `git clone` it there)\n\n**To run it the way it opens** you need the rows marked *all*, the pi-H3 4-step adapter and Steppe 2x: six files, 42.8 GB.\n\n| For | Folder | File (click = download) | Size |\n|---|---|---|---|\n| all | `diffusion_models/` | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | 21.0 GB |\n| R2V, Multiframe, ControlNet | `diffusion_models/` | [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | 21.0 GB |\n| all | `text_encoders/` | [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB |\n| all | `vae/` | [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) | 2.8 GB |\n| all | `vae/` | [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GB |\n| pi-H3 4 steps | `loras/` | [pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |\n| Upscale: Steppe 2x (the default) | `latent_upscale_models/` | [steppe_h3_video_259M_4step.safetensors](https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors) | 0.52 GB |\n| pi-H3 2 steps | `loras/` | [pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |\n| MiniMax turbo | `loras/` | [minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors) | 2.1 GB |\n| MiniMax turbo | `loras/` | [minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors) | 2.0 GB |\n| Pika Flex | `loras/` | [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | 2.0 GB |\n| Pika Flex | `loras/` | [pika_h3_flex_ref2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors) | 2.0 GB |\n| Pika Flex Turbo | `loras/` | [pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors) | 0.31 GB |\n| Pika Flex Turbo | `loras/` | [pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors) | 0.31 GB |\n| ControlNet mode | `model_patches/` | [minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors) | 2.3 GB |\n| ControlNet mode | `checkpoints/` | [sdpose_wholebody_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors) | 1.9 GB |\n| ControlNet mode | `diffusion_models/` | [rt_detr_v4-x-hgnet_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors) | 0.1 GB |\n| Ripple mode (+ the Pika Flex fl2va LoRA) | `loras/` | [minimax_H3_Ripple-v1.safetensors](https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors) | 0.30 GB |\n| Upscale: RelayVSR 2x | `diffusion_models/` | [relayvsr_x2_lightx2v_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) | 5.2 GB |\n| Upscale: RelayVSR 2x | `vae/` | [relayvsr_flash_vae_x2_fp32.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) | 0.13 GB |\n| Upscale: Full HD | `latent_upscale_models/` | [minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) | 0.7 GB |\n| Upscale: Full HD | `loras/` | [minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors](https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors) | 2.0 GB |\n| Frame interpolation | `frame_interpolation/` | [rife_v4.25.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors) | 0.02 GB |\n\n_Tested on: RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.4, ComfyUI-piFlow 1.4.3, ComfyUI-Steppe 1.4.1, ComfyUI-WepeNerd 0.2.0._"
+        "## Downloads - put each file in the ComfyUI folder shown\n\n**Three node packs** (all three are needed, ComfyUI won't run a workflow with a missing node). The first two are in the ComfyUI Manager, the third one isn't. Restart ComfyUI once when you have all three:\n1. [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer**: the pi-H3 speeds (search \"piFlow\")\n2. [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer**: Upscale Steppe 2x (search \"Steppe\", it is called Steppe Latent Upscaler)\n3. [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd): the Ripple mode. **Not in the Manager:** open the link, **Code → Download ZIP**, right click the zip → **Extract all**, open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (or `git clone` it there). With the outer folder ComfyUI says IMPORT FAILED\n\n**To run it the way it opens** you need the rows marked *all*, the pi-H3 4-step adapter and Steppe 2x: six files, 42.8 GB. ComfyUI only asks for the other files when your settings use them.\n\n| For | Folder | File (click = download) | Size |\n|---|---|---|---|\n| all | `diffusion_models/` | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) | 21.0 GB |\n| R2V, Multiframe, ControlNet | `diffusion_models/` | [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) | 21.0 GB |\n| all | `text_encoders/` | [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB |\n| all | `vae/` | [minimax_h3_video_vae_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors) | 2.8 GB |\n| all | `vae/` | [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GB |\n| pi-H3 4 steps | `loras/` | [pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |\n| Upscale: Steppe 2x (the default) | `latent_upscale_models/` | [steppe_h3_video_259M_4step.safetensors](https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors) | 0.52 GB |\n| pi-H3 2 steps | `loras/` | [pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors](https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors) | 2.2 GB |\n| MiniMax turbo | `loras/` | [minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors) | 2.1 GB |\n| MiniMax turbo | `loras/` | [minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors](https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors) | 2.0 GB |\n| Pika Flex | `loras/` | [pika_h3_flex_fl2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors) | 2.0 GB |\n| Pika Flex | `loras/` | [pika_h3_flex_ref2va_v1_bf16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors) | 2.0 GB |\n| Pika Flex Turbo | `loras/` | [pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors) | 0.31 GB |\n| Pika Flex Turbo | `loras/` | [pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors) | 0.31 GB |\n| ControlNet mode | `model_patches/` | [minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors) | 2.3 GB |\n| ControlNet mode | `checkpoints/` | [sdpose_wholebody_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors) | 1.9 GB |\n| ControlNet mode | `diffusion_models/` | [rt_detr_v4-x-hgnet_fp16.safetensors](https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors) | 0.1 GB |\n| Ripple mode (+ the Pika Flex fl2va LoRA) | `loras/` | [minimax_H3_Ripple-v1.safetensors](https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors) | 0.30 GB |\n| Upscale: RelayVSR 2x | `diffusion_models/` | [relayvsr_x2_lightx2v_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) | 5.2 GB |\n| Upscale: RelayVSR 2x | `vae/` | [relayvsr_flash_vae_x2_fp32.safetensors](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) | 0.13 GB |\n| Upscale: Full HD | `latent_upscale_models/` | [minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors](https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors) | 0.7 GB |\n| Upscale: Full HD | `loras/` | [minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors](https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors) | 2.0 GB |\n| Frame interpolation | `frame_interpolation/` | [rife_v4.25.safetensors](https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors) | 0.02 GB |\n\n_Tested on: RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.4 and 0.49.1, ComfyUI-piFlow 1.4.3, ComfyUI-Steppe 1.4.1, ComfyUI-WepeNerd 0.2.0._"
       ],
       "color": "#432",
       "bgcolor": "#653"
@@ -1702,10 +1632,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 41,
@@ -1754,10 +1681,7 @@
             },
             "widgets_values": [
               1
-            ],
-            "widgets_values_named": {
-              "amount": 1
-            }
+            ]
           },
           {
             "id": 42,
@@ -1814,10 +1738,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 43,
@@ -1866,10 +1787,7 @@
             },
             "widgets_values": [
               1
-            ],
-            "widgets_values_named": {
-              "amount": 1
-            }
+            ]
           },
           {
             "id": 44,
@@ -1925,10 +1843,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 45,
@@ -1984,10 +1899,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 46,
@@ -2097,13 +2009,7 @@
               1344,
               768,
               124
-            ],
-            "widgets_values_named": {
-              "prompt": "",
-              "width": 1344,
-              "height": 768,
-              "length": 124
-            }
+            ]
           },
           {
             "id": 7,
@@ -2170,10 +2076,7 @@
             },
             "widgets_values": [
               "a == 7"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 7"
-            }
+            ]
           },
           {
             "id": 47,
@@ -2355,10 +2258,7 @@
             },
             "widgets_values": [
               "max(0, a - 22)"
-            ],
-            "widgets_values_named": {
-              "expression": "max(0, a - 22)"
-            }
+            ]
           },
           {
             "id": 50,
@@ -2417,11 +2317,7 @@
             "widgets_values": [
               0,
               22
-            ],
-            "widgets_values_named": {
-              "batch_index": 0,
-              "length": 22
-            }
+            ]
           },
           {
             "id": 51,
@@ -2504,10 +2400,7 @@
             },
             "widgets_values": [
               0
-            ],
-            "widgets_values_named": {
-              "frame_idx": 0
-            }
+            ]
           },
           {
             "id": 52,
@@ -2563,10 +2456,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 86,
@@ -2633,10 +2523,7 @@
             },
             "widgets_values": [
               "22 / a"
-            ],
-            "widgets_values_named": {
-              "expression": "22 / a"
-            }
+            ]
           },
           {
             "id": 87,
@@ -2703,10 +2590,7 @@
             },
             "widgets_values": [
               "-22 / a"
-            ],
-            "widgets_values_named": {
-              "expression": "-22 / a"
-            }
+            ]
           },
           {
             "id": 88,
@@ -2765,11 +2649,7 @@
             "widgets_values": [
               0,
               60
-            ],
-            "widgets_values_named": {
-              "start_index": 0,
-              "duration": 60
-            }
+            ]
           },
           {
             "id": 89,
@@ -2852,10 +2732,7 @@
             },
             "widgets_values": [
               0
-            ],
-            "widgets_values_named": {
-              "frame_idx": 0
-            }
+            ]
           },
           {
             "id": 90,
@@ -2911,10 +2788,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           }
         ],
         "groups": [
@@ -3786,14 +3660,7 @@
               768,
               124,
               "match"
-            ],
-            "widgets_values_named": {
-              "prompt": "",
-              "width": 1344,
-              "height": 768,
-              "length": 124,
-              "ref_image_size": "match"
-            }
+            ]
           },
           {
             "id": 56,
@@ -3860,10 +3727,7 @@
             },
             "widgets_values": [
               "round(a * 24)"
-            ],
-            "widgets_values_named": {
-              "expression": "round(a * 24)"
-            }
+            ]
           },
           {
             "id": 60,
@@ -3930,10 +3794,7 @@
             },
             "widgets_values": [
               "round(a * 24)"
-            ],
-            "widgets_values_named": {
-              "expression": "round(a * 24)"
-            }
+            ]
           },
           {
             "id": 64,
@@ -4000,10 +3861,7 @@
             },
             "widgets_values": [
               "round(a * 24)"
-            ],
-            "widgets_values_named": {
-              "expression": "round(a * 24)"
-            }
+            ]
           },
           {
             "id": 57,
@@ -4085,10 +3943,7 @@
             },
             "widgets_values": [
               0
-            ],
-            "widgets_values_named": {
-              "frame_idx": 0
-            }
+            ]
           },
           {
             "id": 61,
@@ -4170,10 +4025,7 @@
             },
             "widgets_values": [
               0
-            ],
-            "widgets_values_named": {
-              "frame_idx": 0
-            }
+            ]
           },
           {
             "id": 65,
@@ -4255,10 +4107,7 @@
             },
             "widgets_values": [
               0
-            ],
-            "widgets_values_named": {
-              "frame_idx": 0
-            }
+            ]
           },
           {
             "id": 66,
@@ -4314,10 +4163,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           }
         ],
         "groups": [
@@ -4906,12 +4752,7 @@
               "scale longer dimension",
               1024,
               "lanczos"
-            ],
-            "widgets_values_named": {
-              "resize_type": "scale longer dimension",
-              "resize_type.longer_size": 1024,
-              "scale_method": "lanczos"
-            }
+            ]
           },
           {
             "id": 32,
@@ -4985,12 +4826,7 @@
               0.5,
               "person",
               2
-            ],
-            "widgets_values_named": {
-              "threshold": 0.5,
-              "class_name": "person",
-              "max_detections": 2
-            }
+            ]
           },
           {
             "id": 33,
@@ -5057,10 +4893,7 @@
             },
             "widgets_values": [
               16
-            ],
-            "widgets_values_named": {
-              "batch_size": 16
-            }
+            ]
           },
           {
             "id": 34,
@@ -5178,17 +5011,7 @@
               2,
               0.51,
               true
-            ],
-            "widgets_values_named": {
-              "draw_body": true,
-              "draw_hands": true,
-              "draw_face": true,
-              "draw_feet": true,
-              "stick_width": 4,
-              "face_point_size": 2,
-              "score_threshold": 0.51,
-              "draw_head": true
-            }
+            ]
           },
           {
             "id": 36,
@@ -5289,12 +5112,7 @@
               1,
               0,
               1
-            ],
-            "widgets_values_named": {
-              "strength": 1,
-              "start_percent": 0,
-              "end_percent": 1
-            }
+            ]
           }
         ],
         "groups": [
@@ -5443,9 +5261,9 @@
         "id": "b034b5b7-22f3-4988-ae4a-5de547c7ae08",
         "version": 1,
         "state": {
-          "lastGroupId": 22,
-          "lastNodeId": 216,
-          "lastLinkId": 639,
+          "lastGroupId": 23,
+          "lastNodeId": 250,
+          "lastLinkId": 684,
           "lastRerouteId": 0
         },
         "revision": 0,
@@ -5861,9 +5679,9 @@
           {
             "id": "689c9c09-815b-4456-8df6-a4e1e3ce2f98",
             "name": "ref_file",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              352
+              665
             ],
             "label": "Ref2VA model",
             "pos": [
@@ -5887,9 +5705,9 @@
           {
             "id": "5a1d0000-0000-4000-8000-001579763169",
             "name": "latent_upscaler",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              383
+              668
             ],
             "label": "Latent upscaler (Full HD)",
             "pos": [
@@ -5900,9 +5718,9 @@
           {
             "id": "5a1d0000-0000-4000-8000-001194990425",
             "name": "refine_lora",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              384
+              671
             ],
             "label": "Regenerate-2K LoRA (Full HD)",
             "pos": [
@@ -5913,9 +5731,9 @@
           {
             "id": "61c6c8ae-b777-5a8b-a970-c53664369e72",
             "name": "vsr_file",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              454
+              674
             ],
             "label": "RelayVSR 2x model (Upscale)",
             "localized_name": "vsr_file",
@@ -5927,9 +5745,9 @@
           {
             "id": "5116146e-b129-54b2-8276-a5ba40d608ea",
             "name": "vsr_vae",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              455
+              677
             ],
             "label": "RelayVSR 2x decoder (Upscale)",
             "localized_name": "vsr_vae",
@@ -5955,9 +5773,9 @@
           {
             "id": "1e259a66-7405-5de2-8571-942b180d1e43",
             "name": "ripple_lora",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              592
+              683
             ],
             "label": "Ripple LoRA (Ripple mode)",
             "localized_name": "ripple_lora",
@@ -5969,9 +5787,9 @@
           {
             "id": "ab56082e-e438-5a2c-9808-2f09a0f8bca6",
             "name": "interp_file",
-            "type": "COMBO",
+            "type": "STRING",
             "linkIds": [
-              471
+              680
             ],
             "label": "RIFE model (frame interpolation)",
             "localized_name": "interp_file",
@@ -6177,10 +5995,7 @@
             },
             "widgets_values": [
               "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium tracking shot at night frames a young woman in a bright yellow raincoat walking along a rainy city street, pink and blue neon signs reflecting on the wet pavement. The camera tracks beside her at slow speed as her boots splash through shallow puddles. She stops, tilts her head back to look up at the falling rain, and a slow smile spreads across her face. The camera pushes in with small amplitude at slow speed toward her face as raindrops land on her hood.\n\noverall_soundscape: Steady rain patters on the pavement and on her hood while distant city traffic hums. Her footsteps splash through the puddles and stop.\n\nnon_diegetic_music: N/A"
-            ],
-            "widgets_values_named": {
-              "value": "A cinematic shot."
-            }
+            ]
           },
           {
             "id": 10,
@@ -6223,10 +6038,7 @@
             },
             "widgets_values": [
               5
-            ],
-            "widgets_values_named": {
-              "value": 5
-            }
+            ]
           },
           {
             "id": 12,
@@ -6307,12 +6119,7 @@
               "16:9 (Widescreen)",
               0.4,
               32
-            ],
-            "widgets_values_named": {
-              "aspect_ratio": "16:9 (Widescreen)",
-              "megapixels": 0.4,
-              "multiple": 32
-            }
+            ]
           },
           {
             "id": 55,
@@ -6355,10 +6162,7 @@
             },
             "widgets_values": [
               1.5
-            ],
-            "widgets_values_named": {
-              "value": 1.5
-            }
+            ]
           },
           {
             "id": 59,
@@ -6401,10 +6205,7 @@
             },
             "widgets_values": [
               3
-            ],
-            "widgets_values_named": {
-              "value": 3
-            }
+            ]
           },
           {
             "id": 63,
@@ -6447,10 +6248,7 @@
             },
             "widgets_values": [
               5
-            ],
-            "widgets_values_named": {
-              "value": 5
-            }
+            ]
           },
           {
             "id": 85,
@@ -6493,10 +6291,7 @@
             },
             "widgets_values": [
               true
-            ],
-            "widgets_values_named": {
-              "value": true
-            }
+            ]
           },
           {
             "id": 17,
@@ -6562,11 +6357,7 @@
             "widgets_values": [
               "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
               "default"
-            ],
-            "widgets_values_named": {
-              "unet_name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
-              "weight_dtype": "default"
-            }
+            ]
           },
           {
             "id": 18,
@@ -6590,7 +6381,7 @@
                 "widget": {
                   "name": "unet_name"
                 },
-                "link": 352
+                "link": 666
               },
               {
                 "localized_name": "weight_dtype",
@@ -6619,23 +6410,12 @@
             ],
             "title": "H3 Ref2VA",
             "properties": {
-              "Node name for S&R": "UNETLoader",
-              "models": [
-                {
-                  "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-                  "directory": "diffusion_models"
-                }
-              ]
+              "Node name for S&R": "UNETLoader"
             },
             "widgets_values": [
               "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
               "default"
-            ],
-            "widgets_values_named": {
-              "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
-              "weight_dtype": "default"
-            }
+            ]
           },
           {
             "id": 24,
@@ -6709,12 +6489,7 @@
               "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
               "minimax",
               "default"
-            ],
-            "widgets_values_named": {
-              "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
-              "type": "minimax",
-              "device": "default"
-            }
+            ]
           },
           {
             "id": 25,
@@ -6770,10 +6545,7 @@
             },
             "widgets_values": [
               "minimax_h3_video_vae_int8_convrot.safetensors"
-            ],
-            "widgets_values_named": {
-              "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
-            }
+            ]
           },
           {
             "id": 26,
@@ -6825,10 +6597,7 @@
             },
             "widgets_values": [
               "minimax_h3_audio_vae_fp32.safetensors"
-            ],
-            "widgets_values_named": {
-              "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
-            }
+            ]
           },
           {
             "id": 30,
@@ -6852,7 +6621,7 @@
                 "widget": {
                   "name": "ckpt_name"
                 },
-                "link": null
+                "link": 659
               }
             ],
             "outputs": [
@@ -6880,21 +6649,11 @@
               }
             ],
             "properties": {
-              "Node name for S&R": "CheckpointLoaderSimple",
-              "models": [
-                {
-                  "name": "sdpose_wholebody_fp16.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors",
-                  "directory": "checkpoints"
-                }
-              ]
+              "Node name for S&R": "CheckpointLoaderSimple"
             },
             "widgets_values": [
               "sdpose_wholebody_fp16.safetensors"
-            ],
-            "widgets_values_named": {
-              "ckpt_name": "sdpose_wholebody_fp16.safetensors"
-            }
+            ]
           },
           {
             "id": 31,
@@ -6918,7 +6677,7 @@
                 "widget": {
                   "name": "unet_name"
                 },
-                "link": null
+                "link": 661
               },
               {
                 "localized_name": "weight_dtype",
@@ -6941,23 +6700,12 @@
               }
             ],
             "properties": {
-              "Node name for S&R": "UNETLoader",
-              "models": [
-                {
-                  "name": "rt_detr_v4-x-hgnet_fp16.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
-                  "directory": "diffusion_models"
-                }
-              ]
+              "Node name for S&R": "UNETLoader"
             },
             "widgets_values": [
               "rt_detr_v4-x-hgnet_fp16.safetensors",
               "default"
-            ],
-            "widgets_values_named": {
-              "unet_name": "rt_detr_v4-x-hgnet_fp16.safetensors",
-              "weight_dtype": "default"
-            }
+            ]
           },
           {
             "id": 35,
@@ -6981,7 +6729,7 @@
                 "widget": {
                   "name": "name"
                 },
-                "link": null
+                "link": 663
               }
             ],
             "outputs": [
@@ -6996,21 +6744,11 @@
             ],
             "title": "Fun ControlNet Union",
             "properties": {
-              "Node name for S&R": "ModelPatchLoader",
-              "models": [
-                {
-                  "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
-                  "directory": "model_patches"
-                }
-              ]
+              "Node name for S&R": "ModelPatchLoader"
             },
             "widgets_values": [
               "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
-            ],
-            "widgets_values_named": {
-              "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
-            }
+            ]
           },
           {
             "id": 2,
@@ -7080,10 +6818,7 @@
             },
             "widgets_values": [
               "a >= 4 and a <= 6"
-            ],
-            "widgets_values_named": {
-              "expression": "a >= 4 and a <= 6"
-            }
+            ]
           },
           {
             "id": 3,
@@ -7153,10 +6888,7 @@
             },
             "widgets_values": [
               "a == 1 or a == 3"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 1 or a == 3"
-            }
+            ]
           },
           {
             "id": 4,
@@ -7223,10 +6955,7 @@
             },
             "widgets_values": [
               "a == 2 or a == 3"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 2 or a == 3"
-            }
+            ]
           },
           {
             "id": 5,
@@ -7293,10 +7022,7 @@
             },
             "widgets_values": [
               "a == 5"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 5"
-            }
+            ]
           },
           {
             "id": 6,
@@ -7363,10 +7089,7 @@
             },
             "widgets_values": [
               "a == 6"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 6"
-            }
+            ]
           },
           {
             "id": 11,
@@ -7435,10 +7158,7 @@
             },
             "widgets_values": [
               "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
-            ],
-            "widgets_values_named": {
-              "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17"
-            }
+            ]
           },
           {
             "id": 19,
@@ -7468,7 +7188,7 @@
                 "widget": {
                   "name": "lora_name"
                 },
-                "link": null
+                "link": 644
               },
               {
                 "localized_name": "strength_model",
@@ -7491,23 +7211,12 @@
               }
             ],
             "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly",
-              "models": [
-                {
-                  "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "Node name for S&R": "LoraLoaderModelOnly"
             },
             "widgets_values": [
               "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
               1
-            ],
-            "widgets_values_named": {
-              "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
-              "strength_model": 1
-            }
+            ]
           },
           {
             "id": 20,
@@ -7537,7 +7246,7 @@
                 "widget": {
                   "name": "lora_name"
                 },
-                "link": null
+                "link": 646
               },
               {
                 "localized_name": "strength_model",
@@ -7560,23 +7269,12 @@
               }
             ],
             "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly",
-              "models": [
-                {
-                  "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
-                  "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "Node name for S&R": "LoraLoaderModelOnly"
             },
             "widgets_values": [
               "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
               1
-            ],
-            "widgets_values_named": {
-              "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
-              "strength_model": 1
-            }
+            ]
           },
           {
             "id": 21,
@@ -7633,9 +7331,6 @@
             "widgets_values": [
               false
             ],
-            "widgets_values_named": {
-              "switch": false
-            },
             "title": "FL2VA: MiniMax turbo LoRA or none"
           },
           {
@@ -7693,9 +7388,6 @@
             "widgets_values": [
               false
             ],
-            "widgets_values_named": {
-              "switch": false
-            },
             "title": "Ref2VA: MiniMax turbo LoRA or none"
           },
           {
@@ -7752,10 +7444,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 37,
@@ -7817,10 +7506,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 38,
@@ -7875,22 +7561,12 @@
             "title": "Your LoRA 1 (strength 0 = off)",
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
-              "models": [
-                {
-                  "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "models": []
             },
             "widgets_values": [
-              "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+              "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
               0
-            ],
-            "widgets_values_named": {
-              "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
-              "strength_model": 0
-            }
+            ]
           },
           {
             "id": 39,
@@ -7946,22 +7622,12 @@
             "title": "Your LoRA 2 (strength 0 = off)",
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
-              "models": [
-                {
-                  "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "models": []
             },
             "widgets_values": [
-              "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+              "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
               0
-            ],
-            "widgets_values_named": {
-              "lora_name": "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
-              "strength_model": 0
-            }
+            ]
           },
           {
             "id": 67,
@@ -8017,10 +7683,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 68,
@@ -8076,10 +7739,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 69,
@@ -8122,11 +7782,7 @@
             "widgets_values": [
               4,
               "fixed"
-            ],
-            "widgets_values_named": {
-              "value": 4,
-              "fixed": "fixed"
-            }
+            ]
           },
           {
             "id": 70,
@@ -8169,11 +7825,7 @@
             "widgets_values": [
               8,
               "fixed"
-            ],
-            "widgets_values_named": {
-              "value": 8,
-              "fixed": "fixed"
-            }
+            ]
           },
           {
             "id": 71,
@@ -8229,10 +7881,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 72,
@@ -8275,11 +7924,7 @@
             "widgets_values": [
               20,
               "fixed"
-            ],
-            "widgets_values_named": {
-              "value": 20,
-              "fixed": "fixed"
-            }
+            ]
           },
           {
             "id": 73,
@@ -8335,10 +7980,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 74,
@@ -8382,11 +8024,7 @@
             "widgets_values": [
               42,
               "randomize"
-            ],
-            "widgets_values_named": {
-              "noise_seed": 42,
-              "control_after_generate": "randomize"
-            }
+            ]
           },
           {
             "id": 75,
@@ -8428,10 +8066,7 @@
             },
             "widgets_values": [
               "res_multistep"
-            ],
-            "widgets_values_named": {
-              "sampler_name": "res_multistep"
-            }
+            ]
           },
           {
             "id": 76,
@@ -8499,12 +8134,7 @@
               "simple",
               20,
               1
-            ],
-            "widgets_values_named": {
-              "scheduler": "simple",
-              "steps": 20,
-              "denoise": 1
-            }
+            ]
           },
           {
             "id": 77,
@@ -8868,10 +8498,7 @@
             },
             "widgets_values": [
               "a == 6 or a == 7"
-            ],
-            "widgets_values_named": {
-              "expression": "a == 6 or a == 7"
-            }
+            ]
           },
           {
             "id": 84,
@@ -8929,10 +8556,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 91,
@@ -9089,15 +8713,6 @@
               124,
               false
             ],
-            "widgets_values_named": {
-              "switch": false,
-              "switch_1": false,
-              "prompt": "",
-              "width": 1344,
-              "height": 768,
-              "length": 124,
-              "switch_2": false
-            },
             "color": "#653",
             "bgcolor": "#864"
           },
@@ -9270,13 +8885,6 @@
               124,
               false
             ],
-            "widgets_values_named": {
-              "prompt": "",
-              "width": 1344,
-              "height": 768,
-              "length": 124,
-              "switch": false
-            },
             "color": "#653",
             "bgcolor": "#864"
           },
@@ -9468,10 +9076,7 @@
             },
             "widgets_values": [
               "0.55, 0.4, 0.2, 0.0"
-            ],
-            "widgets_values_named": {
-              "value": "0.55, 0.4, 0.2, 0.0"
-            }
+            ]
           },
           {
             "id": 106,
@@ -9495,7 +9100,7 @@
                 "widget": {
                   "name": "model_name"
                 },
-                "link": 383
+                "link": 669
               }
             ],
             "outputs": [
@@ -9510,21 +9115,11 @@
             ],
             "title": "H3 latent upscaler",
             "properties": {
-              "Node name for S&R": "LatentUpscaleModelLoader",
-              "models": [
-                {
-                  "name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-                  "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-                  "directory": "latent_upscale_models"
-                }
-              ]
+              "Node name for S&R": "LatentUpscaleModelLoader"
             },
             "widgets_values": [
               "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors"
-            ],
-            "widgets_values_named": {
-              "model_name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors"
-            }
+            ]
           },
           {
             "id": 107,
@@ -9554,7 +9149,7 @@
                 "widget": {
                   "name": "lora_name"
                 },
-                "link": 384
+                "link": 672
               },
               {
                 "localized_name": "strength_model",
@@ -9578,23 +9173,12 @@
             ],
             "title": "Regenerate-2K refiner LoRA (on the H3 FL2VA model above)",
             "properties": {
-              "Node name for S&R": "LoraLoaderModelOnly",
-              "models": [
-                {
-                  "name": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-                  "url": "https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "Node name for S&R": "LoraLoaderModelOnly"
             },
             "widgets_values": [
               "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
               1
-            ],
-            "widgets_values_named": {
-              "lora_name": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-              "strength_model": 1
-            }
+            ]
           },
           {
             "id": 108,
@@ -9643,10 +9227,7 @@
             },
             "widgets_values": [
               "comfy kitchen attention"
-            ],
-            "widgets_values_named": {
-              "attention": "comfy kitchen attention"
-            }
+            ]
           },
           {
             "id": 111,
@@ -9689,10 +9270,7 @@
             },
             "widgets_values": [
               "euler"
-            ],
-            "widgets_values_named": {
-              "sampler_name": "euler"
-            }
+            ]
           },
           {
             "id": 109,
@@ -9760,10 +9338,7 @@
             },
             "widgets_values": [
               "max(32, round(a * 1088 / min(a, b) / 32) * 32)"
-            ],
-            "widgets_values_named": {
-              "expression": "max(32, round(a * 1088 / min(a, b) / 32) * 32)"
-            }
+            ]
           },
           {
             "id": 110,
@@ -9831,10 +9406,7 @@
             },
             "widgets_values": [
               "max(32, round(b * 1088 / min(a, b) / 32) * 32)"
-            ],
-            "widgets_values_named": {
-              "expression": "max(32, round(b * 1088 / min(a, b) / 32) * 32)"
-            }
+            ]
           },
           {
             "id": 114,
@@ -9892,10 +9464,7 @@
             },
             "widgets_values": [
               false
-            ],
-            "widgets_values_named": {
-              "switch": false
-            }
+            ]
           },
           {
             "id": 113,
@@ -10040,13 +9609,6 @@
               124,
               "1, 0.5"
             ],
-            "widgets_values_named": {
-              "width": 2560,
-              "height": 1440,
-              "prompt": "",
-              "length": 124,
-              "sigmas": "1, 0.5"
-            },
             "color": "#653",
             "bgcolor": "#864",
             "title": "Full HD: gentle H3 refine"
@@ -10759,7 +10321,7 @@
                 "localized_name": "unet_name",
                 "name": "unet_name",
                 "type": "COMBO",
-                "link": 454,
+                "link": 675,
                 "widget": {
                   "name": "unet_name"
                 }
@@ -10788,14 +10350,7 @@
             "properties": {
               "Node name for S&R": "UNETLoader",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
-                  "directory": "diffusion_models"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "RelayVSR 2x model (int8)",
             "widgets_values": [
@@ -10822,7 +10377,7 @@
                 "localized_name": "vae_name",
                 "name": "vae_name",
                 "type": "COMBO",
-                "link": 455,
+                "link": 678,
                 "widget": {
                   "name": "vae_name"
                 }
@@ -10841,14 +10396,7 @@
             "properties": {
               "Node name for S&R": "VAELoader",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "relayvsr_flash_vae_x2_fp32.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
-                  "directory": "vae"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "RelayVSR 2x decoder",
             "widgets_values": [
@@ -11361,7 +10909,7 @@
                 "localized_name": "model_name",
                 "name": "model_name",
                 "type": "COMBO",
-                "link": 471,
+                "link": 681,
                 "widget": {
                   "name": "model_name"
                 }
@@ -11380,14 +10928,7 @@
             "properties": {
               "Node name for S&R": "FrameInterpolationModelLoader",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "rife_v4.25.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
-                  "directory": "frame_interpolation"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "RIFE 4.25 (frame interpolation)",
             "widgets_values": [
@@ -12474,7 +12015,7 @@
                 "localized_name": "adapter_name",
                 "name": "adapter_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 656,
                 "widget": {
                   "name": "adapter_name"
                 }
@@ -12501,14 +12042,7 @@
             ],
             "properties": {
               "Node name for S&R": "Load LakonLab Adapter",
-              "aux_id": "Lakonik/ComfyUI-piFlow",
-              "models": [
-                {
-                  "name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-                  "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "aux_id": "Lakonik/ComfyUI-piFlow"
             },
             "title": "FL2VA: pi-H3 2 steps adapter (1.5 DWD)",
             "widgets_values": [
@@ -12661,7 +12195,7 @@
                 "localized_name": "adapter_name",
                 "name": "adapter_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 657,
                 "widget": {
                   "name": "adapter_name"
                 }
@@ -12688,14 +12222,7 @@
             ],
             "properties": {
               "Node name for S&R": "Load LakonLab Adapter",
-              "aux_id": "Lakonik/ComfyUI-piFlow",
-              "models": [
-                {
-                  "name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-                  "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "aux_id": "Lakonik/ComfyUI-piFlow"
             },
             "title": "Ref2VA: pi-H3 2 steps adapter (1.5 DWD)",
             "widgets_values": [
@@ -12934,7 +12461,7 @@
                 "localized_name": "lora_name",
                 "name": "lora_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 648,
                 "widget": {
                   "name": "lora_name"
                 }
@@ -12963,14 +12490,7 @@
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "FL2VA: Pika Flex (6 steps) LoRA",
             "widgets_values": [
@@ -13062,7 +12582,7 @@
                 "localized_name": "lora_name",
                 "name": "lora_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 650,
                 "widget": {
                   "name": "lora_name"
                 }
@@ -13090,14 +12610,7 @@
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "pika_h3_flex_ref2va_v1_bf16.safetensors",
-                  "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "Ref2VA: Pika Flex (6 steps) LoRA",
             "widgets_values": [
@@ -13275,7 +12788,7 @@
                 "localized_name": "lora_name",
                 "name": "lora_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 652,
                 "widget": {
                   "name": "lora_name"
                 }
@@ -13303,14 +12816,7 @@
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
-                  "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "FL2VA: Pika Flex Turbo (4 steps) LoRA",
             "widgets_values": [
@@ -13463,7 +12969,7 @@
                 "localized_name": "lora_name",
                 "name": "lora_name",
                 "type": "COMBO",
-                "link": null,
+                "link": 654,
                 "widget": {
                   "name": "lora_name"
                 }
@@ -13491,14 +12997,7 @@
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
-                  "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "title": "Ref2VA: Pika Flex Turbo (4 steps) LoRA",
             "widgets_values": [
@@ -15806,7 +15305,7 @@
                 "localized_name": "lora_name",
                 "name": "lora_name",
                 "type": "COMBO",
-                "link": 592,
+                "link": 684,
                 "widget": {
                   "name": "lora_name"
                 }
@@ -15835,14 +15334,7 @@
             "properties": {
               "Node name for S&R": "LoraLoaderModelOnly",
               "cnr_id": "comfy-core",
-              "ver": "0.47.0",
-              "models": [
-                {
-                  "name": "minimax_H3_Ripple-v1.safetensors",
-                  "url": "https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors",
-                  "directory": "loras"
-                }
-              ]
+              "ver": "0.47.0"
             },
             "widgets_values": [
               "minimax_H3_Ripple-v1.safetensors",
@@ -16906,6 +16398,1639 @@
             "widgets_values": [
               false
             ]
+          },
+          {
+            "id": 217,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              6480
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  643
+                ]
+              }
+            ],
+            "title": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 218,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              6480
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 643
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  644
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 219,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              6610
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  645
+                ]
+              }
+            ],
+            "title": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 220,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              6610
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 645
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  646
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 221,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              6740
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  647
+                ]
+              }
+            ],
+            "title": "pika_h3_flex_fl2va_v1_bf16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "pika_h3_flex_fl2va_v1_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 222,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              6740
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 647
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  648
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 223,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              6870
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  649
+                ]
+              }
+            ],
+            "title": "pika_h3_flex_ref2va_v1_bf16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "pika_h3_flex_ref2va_v1_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 224,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              6870
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 649
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  650
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 225,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7000
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  651
+                ]
+              }
+            ],
+            "title": "pika_h3_flex_turbo_4step_fl2va_lite_r32",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors"
+            ]
+          },
+          {
+            "id": 226,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7000
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 651
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  652
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 227,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7130
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  653
+                ]
+              }
+            ],
+            "title": "pika_h3_flex_turbo_4step_ref2va_lite_r32",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors"
+            ]
+          },
+          {
+            "id": 228,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7130
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 653
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  654
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 229,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7260
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  655
+                ]
+              }
+            ],
+            "title": "pi_h3_1_5_2step_dwd_adapter_int8_convrot",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors"
+            ]
+          },
+          {
+            "id": 230,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7260
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 655
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  656,
+                  657
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 231,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7390
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  658
+                ]
+              }
+            ],
+            "title": "sdpose_wholebody_fp16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "sdpose_wholebody_fp16.safetensors"
+            ]
+          },
+          {
+            "id": 232,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7390
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 658
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  659
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 233,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7520
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  660
+                ]
+              }
+            ],
+            "title": "rt_detr_v4-x-hgnet_fp16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "rt_detr_v4-x-hgnet_fp16.safetensors"
+            ]
+          },
+          {
+            "id": 234,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7520
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 660
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  661
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 235,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7650
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  662
+                ]
+              }
+            ],
+            "title": "minimax_h3_fun_controlnet_union_pruned_int8_convrot",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors"
+            ]
+          },
+          {
+            "id": 236,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7650
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 662
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  663
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 237,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7780
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 665,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  664
+                ]
+              }
+            ],
+            "title": "minimax_h3_ref2va_pruned_int8_convrot",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+            ]
+          },
+          {
+            "id": 238,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7780
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 664
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  666
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 239,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              7910
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 668,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  667
+                ]
+              }
+            ],
+            "title": "minimax_h3_latent_upscaler_3d_conv_v1_bf16",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors"
+            ]
+          },
+          {
+            "id": 240,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              7910
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 667
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  669
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 241,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              8040
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 671,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  670
+                ]
+              }
+            ],
+            "title": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors"
+            ]
+          },
+          {
+            "id": 242,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              8040
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 670
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  672
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 243,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              8170
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 674,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  673
+                ]
+              }
+            ],
+            "title": "relayvsr_x2_lightx2v_int8_convrot",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "relayvsr_x2_lightx2v_int8_convrot.safetensors"
+            ]
+          },
+          {
+            "id": 244,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              8170
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 673
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  675
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 245,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              8300
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 677,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  676
+                ]
+              }
+            ],
+            "title": "relayvsr_flash_vae_x2_fp32",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "relayvsr_flash_vae_x2_fp32.safetensors"
+            ]
+          },
+          {
+            "id": 246,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              8300
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 676
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  678
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 247,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              8430
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 680,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  679
+                ]
+              }
+            ],
+            "title": "rife_v4.25",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "rife_v4.25.safetensors"
+            ]
+          },
+          {
+            "id": 248,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              8430
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 679
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  681
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
+          },
+          {
+            "id": 249,
+            "type": "PrimitiveString",
+            "pos": [
+              4400,
+              8560
+            ],
+            "size": [
+              480,
+              60
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "STRING",
+                "link": 683,
+                "widget": {
+                  "name": "value"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "STRING",
+                "name": "STRING",
+                "type": "STRING",
+                "links": [
+                  682
+                ]
+              }
+            ],
+            "title": "minimax_H3_Ripple-v1",
+            "properties": {
+              "Node name for S&R": "PrimitiveString",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              "minimax_H3_Ripple-v1.safetensors"
+            ]
+          },
+          {
+            "id": 250,
+            "type": "GetItemFromList",
+            "pos": [
+              4920,
+              8560
+            ],
+            "size": [
+              300,
+              80
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "list",
+                "name": "list",
+                "type": "*",
+                "link": 682
+              },
+              {
+                "localized_name": "index",
+                "name": "index",
+                "type": "INT",
+                "link": null,
+                "widget": {
+                  "name": "index"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "*",
+                "name": "*",
+                "type": "*",
+                "links": [
+                  684
+                ]
+              }
+            ],
+            "title": "File name -> loader",
+            "properties": {
+              "Node name for S&R": "GetItemFromList",
+              "cnr_id": "comfy-core",
+              "ver": "0.47.0"
+            },
+            "widgets_values": [
+              0
+            ]
           }
         ],
         "groups": [
@@ -17093,6 +18218,19 @@
               560
             ],
             "color": "#8A8",
+            "font_size": 24,
+            "flags": {}
+          },
+          {
+            "id": 23,
+            "title": "File names of the optional models (a file in a subfolder? write subfolder\\\\name here)",
+            "bounding": [
+              4370,
+              6420,
+              880,
+              2300
+            ],
+            "color": "#3f789e",
             "font_size": 24,
             "flags": {}
           }
@@ -17755,14 +18893,6 @@
             "type": "COMBO"
           },
           {
-            "id": 352,
-            "origin_id": -10,
-            "origin_slot": 28,
-            "target_id": 18,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
             "id": 353,
             "origin_id": -10,
             "origin_slot": 29,
@@ -17817,22 +18947,6 @@
             "target_id": 105,
             "target_slot": 0,
             "type": "STRING"
-          },
-          {
-            "id": 383,
-            "origin_id": -10,
-            "origin_slot": 30,
-            "target_id": 106,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 384,
-            "origin_id": -10,
-            "origin_slot": 31,
-            "target_id": 107,
-            "target_slot": 1,
-            "type": "COMBO"
           },
           {
             "id": 385,
@@ -18291,22 +19405,6 @@
             "type": "BOOLEAN"
           },
           {
-            "id": 454,
-            "origin_id": -10,
-            "origin_slot": 32,
-            "target_id": 125,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
-            "id": 455,
-            "origin_id": -10,
-            "origin_slot": 33,
-            "target_id": 126,
-            "target_slot": 0,
-            "type": "COMBO"
-          },
-          {
             "id": 456,
             "origin_id": 37,
             "origin_slot": 0,
@@ -18425,14 +19523,6 @@
             "target_id": 139,
             "target_slot": 2,
             "type": "BOOLEAN"
-          },
-          {
-            "id": 471,
-            "origin_id": -10,
-            "origin_slot": 36,
-            "target_id": 134,
-            "target_slot": 0,
-            "type": "COMBO"
           },
           {
             "id": 474,
@@ -19347,14 +20437,6 @@
             "type": "MODEL"
           },
           {
-            "id": 592,
-            "origin_id": -10,
-            "origin_slot": 35,
-            "target_id": 200,
-            "target_slot": 1,
-            "type": "COMBO"
-          },
-          {
             "id": 593,
             "origin_id": 23,
             "origin_slot": 0,
@@ -19729,6 +20811,342 @@
             "target_id": 81,
             "target_slot": 1,
             "type": "*"
+          },
+          {
+            "id": 643,
+            "origin_id": 217,
+            "origin_slot": 0,
+            "target_id": 218,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 644,
+            "origin_id": 218,
+            "origin_slot": 0,
+            "target_id": 19,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 645,
+            "origin_id": 219,
+            "origin_slot": 0,
+            "target_id": 220,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 646,
+            "origin_id": 220,
+            "origin_slot": 0,
+            "target_id": 20,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 647,
+            "origin_id": 221,
+            "origin_slot": 0,
+            "target_id": 222,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 648,
+            "origin_id": 222,
+            "origin_slot": 0,
+            "target_id": 157,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 649,
+            "origin_id": 223,
+            "origin_slot": 0,
+            "target_id": 224,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 650,
+            "origin_id": 224,
+            "origin_slot": 0,
+            "target_id": 159,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 651,
+            "origin_id": 225,
+            "origin_slot": 0,
+            "target_id": 226,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 652,
+            "origin_id": 226,
+            "origin_slot": 0,
+            "target_id": 162,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 653,
+            "origin_id": 227,
+            "origin_slot": 0,
+            "target_id": 228,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 654,
+            "origin_id": 228,
+            "origin_slot": 0,
+            "target_id": 165,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 655,
+            "origin_id": 229,
+            "origin_slot": 0,
+            "target_id": 230,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 656,
+            "origin_id": 230,
+            "origin_slot": 0,
+            "target_id": 150,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 657,
+            "origin_id": 230,
+            "origin_slot": 0,
+            "target_id": 153,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 658,
+            "origin_id": 231,
+            "origin_slot": 0,
+            "target_id": 232,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 659,
+            "origin_id": 232,
+            "origin_slot": 0,
+            "target_id": 30,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 660,
+            "origin_id": 233,
+            "origin_slot": 0,
+            "target_id": 234,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 661,
+            "origin_id": 234,
+            "origin_slot": 0,
+            "target_id": 31,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 662,
+            "origin_id": 235,
+            "origin_slot": 0,
+            "target_id": 236,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 663,
+            "origin_id": 236,
+            "origin_slot": 0,
+            "target_id": 35,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 664,
+            "origin_id": 237,
+            "origin_slot": 0,
+            "target_id": 238,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 665,
+            "origin_id": -10,
+            "origin_slot": 28,
+            "target_id": 237,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 666,
+            "origin_id": 238,
+            "origin_slot": 0,
+            "target_id": 18,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 667,
+            "origin_id": 239,
+            "origin_slot": 0,
+            "target_id": 240,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 668,
+            "origin_id": -10,
+            "origin_slot": 30,
+            "target_id": 239,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 669,
+            "origin_id": 240,
+            "origin_slot": 0,
+            "target_id": 106,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 670,
+            "origin_id": 241,
+            "origin_slot": 0,
+            "target_id": 242,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 671,
+            "origin_id": -10,
+            "origin_slot": 31,
+            "target_id": 241,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 672,
+            "origin_id": 242,
+            "origin_slot": 0,
+            "target_id": 107,
+            "target_slot": 1,
+            "type": "*"
+          },
+          {
+            "id": 673,
+            "origin_id": 243,
+            "origin_slot": 0,
+            "target_id": 244,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 674,
+            "origin_id": -10,
+            "origin_slot": 32,
+            "target_id": 243,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 675,
+            "origin_id": 244,
+            "origin_slot": 0,
+            "target_id": 125,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 676,
+            "origin_id": 245,
+            "origin_slot": 0,
+            "target_id": 246,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 677,
+            "origin_id": -10,
+            "origin_slot": 33,
+            "target_id": 245,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 678,
+            "origin_id": 246,
+            "origin_slot": 0,
+            "target_id": 126,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 679,
+            "origin_id": 247,
+            "origin_slot": 0,
+            "target_id": 248,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 680,
+            "origin_id": -10,
+            "origin_slot": 36,
+            "target_id": 247,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 681,
+            "origin_id": 248,
+            "origin_slot": 0,
+            "target_id": 134,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 682,
+            "origin_id": 249,
+            "origin_slot": 0,
+            "target_id": 250,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 683,
+            "origin_id": -10,
+            "origin_slot": 35,
+            "target_id": 249,
+            "target_slot": 0,
+            "type": "STRING"
+          },
+          {
+            "id": 684,
+            "origin_id": 250,
+            "origin_slot": 0,
+            "target_id": 200,
+            "target_slot": 1,
+            "type": "*"
           }
         ],
         "extra": {}
@@ -20031,11 +21449,7 @@
             "widgets_values": [
               2560,
               1440
-            ],
-            "widgets_values_named": {
-              "width": 2560,
-              "height": 1440
-            }
+            ]
           },
           {
             "id": 98,
@@ -20140,13 +21554,7 @@
               1344,
               768,
               124
-            ],
-            "widgets_values_named": {
-              "prompt": "",
-              "width": 1344,
-              "height": 768,
-              "length": 124
-            }
+            ]
           },
           {
             "id": 99,
@@ -20232,10 +21640,7 @@
             },
             "widgets_values": [
               "1, 0.5"
-            ],
-            "widgets_values_named": {
-              "sigmas": "1, 0.5"
-            }
+            ]
           },
           {
             "id": 101,
@@ -20445,14 +21850,7 @@
               "sRGB",
               "auto",
               "none"
-            ],
-            "widgets_values_named": {
-              "fps": 24,
-              "bit_depth": "auto",
-              "color_space": "sRGB",
-              "chroma_subsampling": "auto",
-              "codec": "none"
-            }
+            ]
           }
         ],
         "groups": [
