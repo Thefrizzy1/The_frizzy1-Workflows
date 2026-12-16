@@ -53,7 +53,7 @@ Not in the total.
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
-| smaller FL2VA file, instead of the 21.0 GB one (type its name at **FL2VA model**) | `diffusion_models/` | [minimax_h3_fl2va_pruned_w6a8.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors) | 16.0 GB |
+| smaller FL2VA file, instead of the 21.0 GB one (pick it at **FL2VA model**) | `diffusion_models/` | [minimax_h3_fl2va_pruned_w6a8.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_w6a8.safetensors) | 16.0 GB |
 
 **Put the models on an SSD.** These files are 15 to 21 GB each, and every run reads them. My times were measured with every model on an NVMe SSD.
 

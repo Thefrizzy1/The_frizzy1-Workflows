@@ -1,4 +1,9 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.3.1 (2026-12-16)
+- **Fixed: the model files are dropdowns now.** FL2VA, Ref2VA, RelayVSR (2), Ripple and RIFE were text boxes, so you had to type the file name. Now you pick it from a list, and the RIFE list only shows RIFE files.
+- You still only need the files you use. ComfyUI can warn about the others when you open the workflow: press Run anyway.
+- Nothing else changed: same settings, same nodes in the run. v1.3.0 moved to `source/`.
+
 ## v1.3.0 (2026-12-16)
 - New switch **Better sound**, on by default. The speed LoRAs and adapters can make the sound metallic. Now normal H3 redoes the sound after the clip is made, while it looks at the finished clip, so the words stay on the lips. The picture is exactly the same with it on or off. About half a minute extra per 5 s clip. Quiet scenes like rain can come out softer with it on. Not used in Ripple (keeps your clip's own sound) and Speed None (already normal H3).
 - **Megapixels is now always the size you get**, with every Upscale choice: 0.9 = 1280x736, 2.0 = 1920x1088, 3.5 = 2560x1440.

@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.1
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -40,7 +40,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
    Or `git clone` each link into `ComfyUI/custom_nodes`.
 3. **Download** the files in [downloads.md](downloads.md). Six files are needed, 42.8 GB: that runs the way it opens. Then get the LoRAs, 11.1 GB. The second model, ControlNet, RelayVSR and frame interpolation are optional: everything together is 84.5 GB. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.0.json` and press **Run**: it makes a T2V with the default prompt,
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.1.json` and press **Run**: it makes a T2V with the default prompt,
    1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
@@ -80,7 +80,7 @@ If you want something else:
 | Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Off = H3 makes the full size itself. All three give the size you set in Megapixels |
 | Frame interpolation 2x | off | RIFE 4.25, 24 → 48 fps (beta) |
 | Sparse attention | off | ComfyUI's built-in Sol attention |
-| Model files | | pick your own file names here |
+| Model files | | pick your own files from the list. ComfyUI also warns about files you don't have: that's fine if your Mode, Speed and Upscale don't use them, just press Run |
 | Your LoRA 1 / 2 | strength 0 | your own LoRAs; strength 0 = off |
 
 pi-H3 **on the Ref2VA model is beta** (Auto uses it for R2V, Multiframe and ControlNet): piFlow's docs say the pi-H3
