@@ -1,5 +1,7 @@
 # the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.1
 
+<a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
+
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > Every MiniMax H3 mode in one workflow, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip
