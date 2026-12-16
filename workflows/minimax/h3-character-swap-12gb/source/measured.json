@@ -20,5 +20,17 @@
    "comfyui": "0.47.0",
    "argv": "--use-ck-attention"
   }
+ ],
+ "rtx3060_v1.3.0": [
+  {
+   "label": "charswap v1.3.0 dance->raccoon whole clip (2 passes), 0.4 MP + Steppe 2x, turbo 8 steps euler, seed 42",
+   "status": "success",
+   "run_s": 1094.0,
+   "comfyui": "0.49.1",
+   "argv": "--use-ck-attention",
+   "peak_gpu_mib": 11653,
+   "peak_comfy_ram_gib": 21.31,
+   "output": "960x1664, 226 frames"
+  }
  ]
 }

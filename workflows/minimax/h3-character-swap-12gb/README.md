@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.2.0
+# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.3.0
 
 <a href="https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/zkhLZUGIIfE/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -6,23 +6,23 @@
 
 > Your video + one picture of a character → the same clip with the person swapped: same moves, same timing, the clip's
 > own sound. Higgsfield's Genjutsu idea, run on your own PC: nothing is uploaded and nothing blocks the clip.
-> The whole clip in 5 s passes with ComfyUI's built-in loop nodes. Core ComfyUI nodes only, tested on an RTX 3060.
+> The whole clip in 5 s passes with ComfyUI's built-in loop nodes. Then Steppe doubles the size. Tested on an RTX 3060.
 
 | | |
 |---|---|
-| **Model family** | MiniMax H3 (Ref2VA) + the Character Swap LoRA v1.5 + the LightX2V ref2v turbo LoRA v1.0 |
+| **Model family** | MiniMax H3 (Ref2VA) + the Character Swap LoRA v1.5 + the LightX2V 8-step ref2v turbo LoRA v1.1 + Steppe 2x |
 | **Task** | Character swap, video → video, with the original sound |
-| **Needs** | 12 GB VRAM (peaked at 11892 MiB) · 32 GB system RAM (peaked at 23.1 GB) · ComfyUI **0.39+** |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.39.2; v1.2.0 on ComfyUI 0.47.0 · also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
+| **Needs** | 12 GB VRAM (peaked at 11,653 MiB) · 32 GB system RAM (peaked at 21.3 GB) · an up to date ComfyUI · one node pack: ComfyUI-Steppe |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.49.1 · older versions also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [▶ I Replaced Higgsfield Genjutsu With My RTX 3060 (Free, Local)](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3 + the LoRA: MiniMax H3 Community License (read it before commercial use) |
 
 ## Quick start
-1. Update ComfyUI to **0.39 or newer** (MiniMax H3 + the Start Loop / End Loop nodes; no custom nodes).
+1. Update ComfyUI (tested on 0.49.1) and install **ComfyUI-Steppe 1.4.1 or newer**: ComfyUI Manager, search "Steppe" (it is called Steppe Latent Upscaler). Restart ComfyUI.
 2. Download the files in [downloads.md](downloads.md).
-3. Load `The_frizzy1_h3-character-swap-12gb_v1.2.0.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
+3. Load `The_frizzy1_h3-character-swap-12gb_v1.3.0.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
 4. **Who to replace**: one sentence, e.g. `big man in the black and gold patterned outfit`.
-5. **Model files**: all six loaders are on the main node. If your files sit in a subfolder (like `MiniMax-H3/`), pick them there once. **Run**.
+5. **Model files**: all seven loaders are on the main node. If your files sit in a subfolder (like `MiniMax-H3/`), pick them there once. **Run**.
 
 ## Preview
 
@@ -36,7 +36,16 @@
 
 <p align="center"><img src="samples/workflow.png" width="96%" alt="The main node: every setting and every model file"></p>
 
-<sub>v1.2.0 in ComfyUI 0.47: your inputs, the settings, and all six model files (test clip and character loaded).</sub>
+<sub>Screenshot of v1.2.0. v1.3.0 has two more fields: Upscale 2x and the Steppe model.</sub>
+
+## v1.3.0 on the RTX 3060 (ComfyUI 0.49.1)
+
+| Clip | Output | Time | Peak VRAM (whole GPU) | Peak RAM (ComfyUI process) |
+|---|---|---|---|---|
+| dance → raccoon, the whole 9.4 s (2 passes) | 960x1664, 226 frames | 18 min 14 s (1094.0 s) | 11,653 MiB | 21.3 GB |
+
+One run with the settings it opens with, the first one after starting ComfyUI (`--use-ck-attention`). It is slower than v1.2.0:
+8 steps instead of 4, plus the upscale. The times further down are from older versions.
 
 ## v1.2.0 on the RTX 3060 (ComfyUI 0.47.0)
 v1.2.0 loads the newer LoRAs: **Character Swap v1.5** (the LoRA card's recommended file, replaces `pro4500_1000`) and the
@@ -57,11 +66,12 @@ already in RAM from earlier jobs (not a cold start). Sage was not used (ComfyUI 
 |---|---|
 | Who to replace | one sentence, goes into the Character Swap LoRA card's prompt |
 | Seconds | 0 = the whole clip (5.2 s passes, every pass continues from the last 22 frames of the one before); a number = only the start |
-| Megapixels | the time knob: 0.4 MP fits 12 GB, more spills into system RAM |
-| Turbo | on = 4 steps (Ref2V turbo LoRA), off = 20 steps |
+| Megapixels for H3 | the time knob: 0.4 MP fits 12 GB, more spills into system RAM |
+| Upscale 2x (Steppe) | on = width and height doubled (0.4 MP comes out as 1728x960), off = H3's own size |
+| Turbo | on = 8 steps (Ref2V turbo LoRA), off = 20 steps |
 | Keep the original sound | puts the clip's own audio back on |
 
-## Times on the RTX 3060 (0.4 MP, Turbo, whole clip)
+## Times of v1.0.0 and v1.1.0 on the RTX 3060 (0.4 MP, 4 steps, no upscale, whole clip)
 
 | Clip | Length | Passes | Time |
 |---|---|---|---|
@@ -79,21 +89,16 @@ already in RAM from earlier jobs (not a cold start). Sage was not used (ComfyUI 
 From the LoRA's model card: shots of 4–5 s work best (that's why the loop works in 5 s passes), one person at a time,
 hard cuts in the clip confuse it. Swap in characters, not real people's faces.
 
-No Full HD option (yet): H3 Relight's Full HD works on one pass (its gentle refine upscales that pass's latent) and is
-switched off for its long-clip mode. This workflow always runs in 5.2 s passes and joins decoded frames, so that option
-does not port over as it is.
-
 ## Required models
 See [downloads.md](downloads.md) - every file was read from the workflow `.json`.
 
 ## Required custom nodes
-None - core ComfyUI **0.39+**.
-
-Checked on ComfyUI 0.45.3: v1.1.1 converts and validates there (same nodes and settings as v1.1.0, only the in-graph notes changed).
+[ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) 1.4.1 or newer, also with the upscale off. Without node packs: v1.2.0 in [`source/`](source).
 
 ## Faster attention
 Start ComfyUI with `--use-sage-attention` (less VRAM). `--use-ck-attention` changes the image for the same seed.
 
 ## Troubleshooting
 - **It swaps the wrong person / nobody:** make the "who to replace" sentence describe what that person wears.
-- **Very slow, RAM full:** lower Megapixels; 0.4 MP is what fits 12 GB.
+- **SteppeLoadUpscaler missing:** install ComfyUI-Steppe and restart ComfyUI.
+- **Very slow, RAM full:** turn Upscale 2x off (long clips need a lot of RAM at double size), then lower Megapixels; 0.4 MP is what fits 12 GB.

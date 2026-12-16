@@ -9,7 +9,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-55-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-56-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -127,7 +127,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.0 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | — |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |
 | **[Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3)** | v2.1.0 | 12 GB | character replacement (V2V) | — |
-| **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.2.0 | 12 GB | character swap (V2V) · whole clip in loop passes · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
+| **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.3.0 | 12 GB | character swap (V2V) · whole clip in loop passes · Steppe 2x · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **[H3 Singularity Swap · 12 GB](workflows/minimax/h3-singularity-swap-12gb)** | v2.0.0 | 12 GB | person-to-person swap (V2V) · Singularity V2 · one pass up to 15 s · original sound · App mode | — |
 | **[H3 Relight · 12 GB](workflows/minimax/h3-relight-12gb)** | v1.1.0 | 12 GB | relight (V2V) · light sphere + preset text · original sound · Full HD (gentle H3 refine / RealESRGAN x2) · long clip up to 60 s | [▶](https://www.youtube.com/watch?v=G_TqJKXJ1aw) |
 | **[AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb)** | v2.0.0 | 12 GB | create a character (T2I) · same face, new scene (reference image) · reference sheet · video keyframe · MiniMax H3 Image · App mode | — |

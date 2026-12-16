@@ -1,4 +1,10 @@
 # Changelog - MiniMax H3 Character Swap · 12 GB
+## v1.3.0 (2026-12-16)
+- **Turbo now runs 8 steps on the euler sampler**, with LightX2V's 8-step ref2v LoRA v1.1. Before: the 4-step LoRA on `res_multistep`, which is not the sampler its makers use.
+- New switch **Upscale 2x (Steppe)**, on by default: H3 still works at 0.4 MP, then Steppe doubles width and height. A vertical clip comes out at 960x1664 instead of 480x832.
+- Needs one node pack now: **ComfyUI-Steppe 1.4.1+**. Two new files: the 8-step LoRA (2.0 GB) and the Steppe model (0.5 GB).
+- Tested on 16 Dec 2026 on the RTX 3060 12 GB with ComfyUI **0.49.1** (`--use-ck-attention`): dance -> raccoon, the whole 9.4 s clip in 2 passes, 1094.0 s (18 min 14 s), first run after starting ComfyUI. Peak VRAM 11,653 MiB, ComfyUI RAM 21.3 GB. It takes longer than v1.2.0: twice the steps, plus the upscale.
+- v1.2.0 moved to `source/` (core nodes only, no node pack).
 ## v1.2.0 (2026-12-01)
 - Newer LoRAs: Character Swap **v1.5** (akatz-ai, the card's recommended file) instead of pro4500_1000, and the LightX2V **ref2v turbo 4-step v1.0** (lightx2v/Minimax-h3-Turbo) instead of the Comfy-Org v0.1.
 - App mode: video, character, who, seconds, megapixels, turbo, keep sound, seed. Clearer labels for the seconds and megapixel maths.
