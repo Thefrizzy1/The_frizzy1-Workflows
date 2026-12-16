@@ -79,8 +79,8 @@
       "note": "Speed MiniMax turbo: LightX2V FL2VA turbo LoRA. 2.1 GB"
     },
     {
-      "name": "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
-      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
       "dest": "loras",
       "required": false,
       "note": "Speed MiniMax turbo: LightX2V Ref2VA turbo LoRA. 2.0 GB"
@@ -133,20 +133,6 @@
       "dest": "diffusion_models",
       "required": false,
       "note": "ControlNet mode (RT-DETR person finder). 0.1 GB"
-    },
-    {
-      "name": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-      "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K/resolve/main/latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
-      "dest": "latent_upscale_models",
-      "required": false,
-      "note": "Upscale Full HD (H3 latent upscaler). 0.7 GB"
-    },
-    {
-      "name": "minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-      "url": "https://huggingface.co/DrakenZA/Open-H3-Regenerate-2K-ComfyUI/resolve/main/minimax_h3_open_regenerate_2k_r128_comfyui_bf16_swiglu_fixed.safetensors",
-      "dest": "loras",
-      "required": false,
-      "note": "Upscale Full HD (Regenerate-2K LoRA). 2.0 GB"
     },
     {
       "name": "rife_v4.25.safetensors",

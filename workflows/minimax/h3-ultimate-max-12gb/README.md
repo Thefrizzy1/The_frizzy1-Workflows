@@ -1,19 +1,19 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.2.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.0
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > Every MiniMax H3 mode in one workflow, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip
 > you already have). It opens on the settings I use: Lakonik's **pi-H3 1.5** in 4 steps + Steppe 2x, a 5 s clip with sound at
-> 1280x736. **Max uses three node packs: ComfyUI-piFlow, ComfyUI-Steppe and ComfyUI-WepeNerd.** Want no custom nodes at all?
+> 1920x1088. **Max uses three node packs: ComfyUI-piFlow, ComfyUI-Steppe and ComfyUI-WepeNerd.** Want no custom nodes at all?
 > Use [MiniMax H3 Ultimate](../h3-ultimate-12gb).
 
 | | |
 |---|---|
 | **Model family** | MiniMax H3 FL2VA + Ref2VA (pruned int8) · pi-H3 1.5 4-step / 2-step DWD adapters (Lakonik) · LightX2V turbo · Pika Flex / Flex Turbo LoRAs · Steppe H3 video upscaler 2x · Ripple LoRA (WepeNerd) · RelayVSR 2x · RIFE 4.25 |
 | **Modes** | T2V · I2V (first frame) · last frame · first + last frame · R2V (references, + sound reference) · Multiframe · ControlNet (pose) · Extend · **Ripple (edit a clip)** · all with sound |
-| **Speed** | pi-H3 4 steps (default) · pi-H3 2 steps · MiniMax turbo LoRA (8 steps; 4 on Ref2VA) · Pika Flex (6) · Pika Flex Turbo (4) · None (20) |
-| **Upscale** | Steppe 2x (default) · RelayVSR 2x (fastest) · Steppe 2x on top (2560x1472) · Full HD · Off |
-| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · **ComfyUI-piFlow 1.4.3+, ComfyUI-Steppe 1.4.1+, ComfyUI-WepeNerd** · 42.8 GB disk for the default T2V, more per mode ([downloads.md](downloads.md)) |
+| **Speed** | pi-H3 4 steps (default) · pi-H3 2 steps · MiniMax turbo LoRA (8 steps) · Pika Flex (6) · Pika Flex Turbo (4) · None (20) |
+| **Upscale** | Steppe 2x (default) · RelayVSR 2x (fastest) · Off. Megapixels is always the size you get |
+| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · **ComfyUI-piFlow 1.4.3+, ComfyUI-Steppe 1.4.1+, ComfyUI-WepeNerd** · 42.8 GB disk for the six needed files, 84.5 GB for everything ([downloads.md](downloads.md)) |
 | **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · ComfyUI-piFlow 1.4.3 · ComfyUI-Steppe 1.4.1 · ComfyUI-WepeNerd 0.2.0 · models on an NVMe SSD · Windows 11 · 15 Dec 2026 |
 | **License** | Workflow: MIT · MiniMax H3, the pi-H3 adapters and the Steppe H3 video weights: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (see below) · RelayVSR: Apache-2.0 · the ComfyUI-Steppe and ComfyUI-WepeNerd code: MIT |
 
@@ -39,23 +39,26 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → right click the zip → **Extract all** → open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (with the outer folder ComfyUI says IMPORT FAILED). It needs nothing that ComfyUI 0.47 doesn't already have.
 
    Or `git clone` each link into `ComfyUI/custom_nodes`.
-3. **Download** the files in [downloads.md](downloads.md). The way it opens needs six files, 42.8 GB, and runs with only those; the other modes, speeds and
-   upscalers need more. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.2.0.json` and press **Run**: it makes a T2V with the default prompt,
-   1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
+3. **Download** the files in [downloads.md](downloads.md). Six files are needed, 42.8 GB: that runs the way it opens. Then get the LoRAs, 11.1 GB. The second model, ControlNet, RelayVSR and frame interpolation are optional: everything together is 84.5 GB. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.0.json` and press **Run**: it makes a T2V with the default prompt,
+   1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
 
-**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 0.9.** 122 s on the first run, 94 s on the second. 
-**12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). On my RTX 3060 the second run went from 107 s to 95 s. My times are with it on.
+**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 2.0 (1920x1088).**
+
+**In the video it still opens at 0.9. Set Megapixels to 0.9 for a faster first clip** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. I haven't measured the new default yet.
+
+**12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). That is what it saved on my RTX 3060. My times are with it on.
 
 If you want something else:
 
 | You want | Set |
 |---|---|
-| the fastest good clip (under a minute) | Upscale: RelayVSR 2x (softer hair and signs) |
+| the fastest good clip | Megapixels 0.9, Upscale: RelayVSR 2x (softer hair and signs) |
 | to test a prompt | Speed: pi-H3 2 steps + RelayVSR 2x (people in the background smear) |
-| a big clip, 2560x1472 | Upscale: Steppe 2x on top |
+| a faster clip, 1280x736 | Megapixels 0.9 |
+| a big clip, 2560x1440 | Megapixels 3.5, Upscale: Steppe 2x |
 | H3 without an upscaler | Upscale: Off |
 | the look of normal Ultimate | Speed: MiniMax turbo + RelayVSR 2x |
 | a change in a clip you have | Mode: Ripple + the Ripple Clip box |
@@ -68,12 +71,13 @@ If you want something else:
 | Prompt | rainy-street prompt in MiniMax's format | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
 | Length (s) | 5 | rounded up to H3's frame steps (5 s = 124 frames at 24 fps) |
 | Aspect ratio | 16:9 | the shape, unless a First frame sets it |
-| Megapixels | 0.9 | the size you get: 0.9 = 1280x736, 0.4 = 864x480 |
+| Megapixels | 2.0 | the size you get: 2.0 = 1920x1088, 0.9 = 1280x736, 0.4 = 864x480 |
 | Model | Auto | which H3 file is loaded: Auto (the Mode picks), FL2VA or Ref2VA. Only that file is loaded |
 | Speed | pi-H3 4 steps | sets the LoRA or adapter, steps, schedule, sampler and decode by itself |
+| **Better sound** | on | normal H3 redoes the sound after the clip is made, without the speed LoRA or adapter, while it looks at the finished clip, so the words stay on the lips. The picture doesn't change. About half a minute extra per 5 s clip (27 to 29 s on my RTX 3060). Not used in Ripple (that keeps your clip's own sound) and not needed with Speed None (that already is normal H3) |
 | Seed | 42 | same seed, same clip |
 | Guide 1-3 at (s) | 1.5 / 3 / 5 | Multiframe: when the video passes through each guide frame |
-| Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Steppe 2x on top = H3 at your size, then twice as big · Full HD = short side 1088 (gentle H3 refine, slow) · Off = H3 at your size |
+| Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Off = H3 makes the full size itself. All three give the size you set in Megapixels |
 | Frame interpolation 2x | off | RIFE 4.25, 24 → 48 fps (beta) |
 | Sparse attention | off | ComfyUI's built-in Sol attention |
 | Model files | | pick your own file names here |
@@ -116,13 +120,13 @@ adapters are made for FL2VA.
 | Extend (continue a clip) | your clip, continued | Video |
 | Ripple (edit a clip) | your clip with the change from your edited frame in the whole shot | Ripple Clip |
 
-**Extend:** the last 22 frames (~0.9 s) of your clip **and their sound** start the new clip, so the join doesn't jump. Set Aspect ratio to your clip's shape, and trim the first ~0.9 s when you join the clips. For a long video, load the result back in and extend again. **Extend: keep the clip's sound** off = the new clip starts silent.
+**Extend:** the last 22 frames (~0.9 s) of your clip **and their sound** start the new clip, so the join doesn't jump. Set Aspect ratio to your clip's shape, and trim the first ~0.9 s when you join the clips. For a long video, load the result back in and extend again. **Extend: keep the clip's sound** off = H3 doesn't hear your clip and makes new sound, which often starts quiet.
 
-**Ripple:** the Prompt, Speed, Length, Megapixels and Aspect ratio on the node are not used: Ripple runs its own 6 steps and takes size and length from the Ripple Clip. The clip keeps its own sound. Upscale RelayVSR 2x or Steppe 2x doubles the Ripple Clip's size; Full HD is treated as Off.
+**Ripple:** the Prompt, Speed, Length, Megapixels and Aspect ratio on the node are not used: Ripple runs its own 6 steps and takes size and length from the Ripple Clip. The clip keeps its own sound. Upscale RelayVSR 2x or Steppe 2x doubles the Ripple Clip's size.
 
 **The output**
 - **Result** (right of the node) plays the video and saves it as `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4` (the number counts up).
-- **Size:** your **Megapixels** (sides on a 32 px grid) in the **Aspect ratio** shape, or in the First frame's shape. Upscale Steppe 2x and RelayVSR 2x give that size, faster than Off. Steppe 2x on top gives twice that size (0.9 = 2560x1472). Full HD gives short side 1088.
+- **Size:** your **Megapixels** (sides on a 32 px grid) in the **Aspect ratio** shape, or in the First frame's shape. Every Upscale choice gives that size; with Steppe 2x or RelayVSR 2x, H3 works at half of it.
 - **24 fps with sound** (48 fps with Frame interpolation). Length: **Length (s)** rounded up to H3's frame steps (5 s = 124 frames).
 
 ## Errors you might get
@@ -131,22 +135,39 @@ adapters are made for FL2VA.
 |---|---|
 | Missing node types when you load the workflow | one of the three node packs isn't installed, or ComfyUI wasn't restarted after installing it (View details names the pack) |
 | "IMPORT FAILED" behind ComfyUI-WepeNerd-main | you moved the outer folder of the zip: the one that has to be in `custom_nodes` is the folder inside it |
-| A red box (missing model) | one of the six files isn't in its folder yet: see [downloads.md](downloads.md), then press **R** |
+| A red box (missing model) | one of the starter files isn't in its folder yet: see [downloads.md](downloads.md), then press **R** |
 | The run stops with "Model in folder ... not found" | your Mode, Speed or Upscale needs a file you don't have yet: the error names it, [downloads.md](downloads.md) has the link |
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
 | Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
 | An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
-| Out of memory | Megapixels 0.4, close other apps (the browser too), 32 GB RAM |
+| The sound is metallic | switch **Better sound** on (it is on when you open the workflow) |
+| Out of memory | Megapixels 0.9 or 0.4, close other apps (the browser too), 32 GB RAM |
 | Very slow first run | the first run loads 40+ GB of models; from a hard disk that takes much longer. Use an SSD |
 
 ## My RTX 3060 times
+
+**Max v1.3.0 (16 Dec 2026)**, ComfyUI 0.47.4, 5 s, models on an NVMe SSD (first run / again with another seed):
+
+| Run | You get | Better sound on | Better sound off |
+|---|---|---|---|
+| **T2V, pi-H3 4 steps, Steppe 2x, Megapixels 0.9** | 1280x736 | **144.1 s / 118.3 s** | 89.8 s (second run) |
+| I2V, pi-H3 4 steps, RelayVSR 2x | 1280x736 | 102.3 s / 80.4 s | 52.1 s (second run) |
+| I2V, pi-H3 4 steps, Steppe 2x | 1280x736 | 145.4 s / 121.2 s | 93.1 s (second run) |
+| I2V, pi-H3 4 steps, Upscale Off | 1280x736 | 249.2 s (first run) | 196.9 s (second run) |
+| T2V, pi-H3 4 steps, Steppe 2x, **w6a8** FL2VA file | 1280x736 | 143.8 s / 120.7 s | |
+| I2V, MiniMax turbo, Steppe 2x | 1920x1088 | 347.1 s / 320.5 s | 314.1 s / 293.4 s |
+| the same + Sparse attention (the picture changes a little) | 1920x1088 | 313.5 s (second run) | |
+| the same + Frame interpolation | 1920x1088, 48 fps | 342.7 s (second run) | |
+| I2V, MiniMax turbo, Upscale Off | 1920x1088 | 1563.9 s, about 26 minutes | |
+
+All the times below are from before Better sound, so they are the times with the switch **off**.
 
 **Max v1.1.0 on ComfyUI 0.47.4 (15 Dec 2026)**, 5 s, Megapixels 0.9, pi-H3 4 steps, models on an NVMe SSD. Two times = first run /
 again with another seed. "First run" is the first job after starting ComfyUI or after changing the mode, size or Speed.
 
 | Run | You get | Time |
 |---|---|---|
-| **T2V, Steppe 2x (how it opens)** | 1280x736 | **122.2 s / 94.0 s** |
+| **T2V, Steppe 2x** | 1280x736 | **122.2 s / 94.0 s** |
 | T2V, RelayVSR 2x | 1280x736 | 79.6 s / 53.4 s |
 | I2V, pi-H3 **2 steps**, RelayVSR 2x | 1280x736 | 70.0 s (first run) |
 | I2V, **MiniMax turbo**, RelayVSR 2x | 1280x736 | 101.4 s (first run) |
@@ -155,7 +176,7 @@ again with another seed. "First run" is the first job after starting ComfyUI or 
 | I2V, Steppe 2x | 1280x736 | 104.4 s / 91.9 s |
 | I2V, RelayVSR 2x | 1280x736 | 76.2 s / 55.1 s |
 | I2V, Upscale Off | 1280x736 | 210.4 s / 196.8 s |
-| I2V, **Steppe 2x on top** | 2560x1472 | 441.8 s |
+| I2V, **Steppe 2x on top** (v1.2.0 and older) | 2560x1472 | 441.8 s |
 | I2V, Steppe 2x + Frame interpolation | 1280x736, 48 fps | 125.5 s |
 | Last frame, Steppe 2x | 1280x736 | 109.4 s |
 | First + last frame, Steppe 2x | 1312x736 | 117.3 s |
@@ -189,7 +210,7 @@ again with another seed. "First run" is the first job after starting ComfyUI or 
 | T2V, 8 steps, Steppe 2x | 1280x736 | 126.3 s and 125.7 s (two prompts) |
 
 Peak VRAM 11.6 to 11.9 GB, peak RAM of ComfyUI 14 to 22 GB. Speed None (20 steps) and Sparse attention were not run again on v1.1.0.
-Full HD was only run with a 1 s clip on v1.1.0; a 5 s clip took 783.5 s on v1.0.0.
+Full HD (v1.2.0 and older) was only run with a 1 s clip on v1.1.0; a 5 s clip took 783.5 s on v1.0.0.
 
 <details><summary>Older times (v1.0.0, all with RelayVSR 2x or Off)</summary>
 
