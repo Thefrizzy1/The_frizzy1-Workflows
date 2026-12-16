@@ -3,7 +3,7 @@
 - New switch **Better sound**, on by default. The speed LoRAs and adapters can make the sound metallic. Now normal H3 redoes the sound after the clip is made, while it looks at the finished clip, so the words stay on the lips. The picture is exactly the same with it on or off. About half a minute extra per 5 s clip. Quiet scenes like rain can come out softer with it on. Not used in Ripple (keeps your clip's own sound) and Speed None (already normal H3).
 - **Megapixels is now always the size you get**, with every Upscale choice: 0.9 = 1280x736, 2.0 = 1920x1088, 3.5 = 2560x1440.
 - **Upscale** has three choices: Steppe 2x (default), RelayVSR 2x, Off. "Steppe 2x on top" and "Full HD" are gone: set a bigger Megapixels instead.
-- **It now opens at Megapixels 2.0 (1920x1088)**, it was 0.9 (1280x736). In the video it still opens at 0.9. Set it to 0.9 for a faster first clip. The new default has not been timed.
+- **It now opens at Megapixels 2.0 (1920x1088)**, it was 0.9 (1280x736). Megapixels 0.9 is faster. The new default has not been timed.
 - The inside of the node is tidied up: 12 numbered groups with their own colours, a short note on how to read it, and one Speed part instead of two. Still only the H3 file and the speed file you choose are loaded.
 - **MiniMax turbo now runs 8 steps on Ref2VA too.** It ran 4 steps there before. The workflow picks the right 8-step LoRA for the model by itself, also with Model on Auto. New file for R2V, Multiframe and ControlNet with MiniMax turbo: `minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors` (2.0 GB). The 4-step one is no longer used.
 - No new node packs.

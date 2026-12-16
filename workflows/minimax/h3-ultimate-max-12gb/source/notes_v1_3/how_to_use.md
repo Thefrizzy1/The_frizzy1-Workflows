@@ -7,7 +7,7 @@ Every MiniMax H3 mode in one node, plus **Steppe 2x** (a sharper upscaler) and *
 ### How it opens
 **Speed: pi-H3 4 steps · Upscale: Steppe 2x · Megapixels 2.0 (1920x1088).** Write your prompt and press **Run**.
 
-**In my video it still opens at 0.9. Set Megapixels to 0.9 for a faster first clip** (1280x736): 144 s on the first run, 118 s on the second on my RTX 3060 (12 GB), for 5 s with Better sound on.
+**Megapixels 0.9 is faster** (1280x736): 144 s on the first run, 118 s on the second on my RTX 3060 (12 GB), for 5 s with Better sound on.
 
 **12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). That is what it saved on my RTX 3060. My times are with it on.
 

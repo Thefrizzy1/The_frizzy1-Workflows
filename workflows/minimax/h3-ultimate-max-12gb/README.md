@@ -47,7 +47,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
 **How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 2.0 (1920x1088).**
 
-**In the video it still opens at 0.9. Set Megapixels to 0.9 for a faster first clip** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. I haven't measured the new default yet.
+**Megapixels 0.9 is faster** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. I haven't measured the new default yet.
 
 **12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). That is what it saved on my RTX 3060. My times are with it on.
 
