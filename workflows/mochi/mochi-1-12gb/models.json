@@ -1,0 +1,27 @@
+{
+  "workflow": "mochi/mochi-1-12gb",
+  "files": [
+    {
+      "name": "mochi_preview_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/diffusion_models/mochi_preview_fp8_scaled.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Mochi 1 Preview, fp8 scaled. 10.03 GB."
+    },
+    {
+      "name": "t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/t5xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "T5-XXL text encoder, fp8 scaled. 5.16 GB."
+    },
+    {
+      "name": "mochi_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/vae/mochi_vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Mochi video VAE. 0.92 GB."
+    }
+  ],
+  "nodes": []
+}
