@@ -74,6 +74,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Text to image with a working negative prompt**: Chroma1-HD (Apache-2.0, fp8, 26 steps) | [Chroma1-HD](workflows/chroma/chroma) | 12 GB target, not verified |
 | **Posters and text in pictures** with ERNIE-Image Turbo (8 steps, optional prompt enhancer, Apache-2.0) | [ERNIE-Image Turbo](workflows/ernie/ernie-image) | 12 GB target, not verified |
 | **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
+| **2K pictures (2048x2048) with readable text in 8 steps** with HunyuanImage 2.1 distilled (licence excludes EU, UK, KR) | [HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb) | 12 GB target, not verified |
 | **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
 | A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
 | Newer **LTX video** (audio-aware) | [LTX-2](workflows/ltx/ltx2) · [LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate) | 4–12 GB |
@@ -164,6 +165,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Chroma1-HD](workflows/chroma/chroma)** | v1.0.0 | 12 GB (not verified) | T2I · real CFG + negative prompt · fp8 · Apache-2.0 | — |
 | **[ERNIE-Image Turbo](workflows/ernie/ernie-image)** | v1.0.0 | 12 GB (not verified) | T2I · text in pictures · 8 steps · prompt enhancer · Apache-2.0 | — |
 | **[Stable Diffusion 3.5 Large](workflows/sd3.5/large)** | v1.0.0 | 12 GB (not verified) | T2I · SD3.5 Large fp8 · one checkpoint file · Stability AI Community License | — |
+| **[HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb)** | v1.0.0 | 12 GB (not verified) | T2I 2048x2048 · distilled fp8 · 8 steps · text in pictures · Tencent Hunyuan Community License | — |
 | **[Mage-Flow](workflows/mage/mage-flow)** | v1.0.0 | 12 GB (RTX 3060) | T2I · Mage-Flow 4B int8 · 20 steps · MIT | — |
 | **[Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb)** | v2.1.1 | 4 GB* | T2I · style reference · style LoRAs · Kroma | — |
 
@@ -284,7 +286,7 @@ The_frizzy1-Workflows/
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
 │   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid
 │   ├── wan2.1/            gguf-lowvram · flf2v
-│   ├── hunyuan/           video-1.5-i2v-12gb · video · hunyuan3d-2.1-12gb
+│   ├── hunyuan/           video-1.5-i2v-12gb · video · hunyuan3d-2.1-12gb · image-2.1-12gb
 │   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509
 │   ├── krea/              krea-2-ultimate-12gb
 │   ├── ming/              image-0.1-design-12gb
