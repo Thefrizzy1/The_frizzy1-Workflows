@@ -72,6 +72,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Text to image** with SDXL base 1.0 (one 6.94 GB file, 25 steps) | [SDXL](workflows/sdxl/sdxl) | 12 GB (ran on an RTX 3060) |
 | **2048x2048 pictures with readable text, or a written edit** with HiDream-O1-Image (8B, MIT) | [HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb) | 12 GB target, not verified |
 | **Text to image with a working negative prompt**: Chroma1-HD (Apache-2.0, fp8, 26 steps) | [Chroma1-HD](workflows/chroma/chroma) | 12 GB target, not verified |
+| **A small NVIDIA model for pictures and for picture to video**: Cosmos Predict2 2B (3.9 GB model files, core nodes) | [Cosmos Predict2 2B · 12 GB](workflows/cosmos/predict2-12gb) | 12 GB target, not verified |
 | **Posters and text in pictures** with ERNIE-Image Turbo (8 steps, optional prompt enhancer, Apache-2.0) | [ERNIE-Image Turbo](workflows/ernie/ernie-image) | 12 GB target, not verified |
 | **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
 | **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
@@ -162,6 +163,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[SDXL](workflows/sdxl/sdxl)** | v1.0.0 | 12 GB (RTX 3060) | T2I · SDXL base 1.0 · one checkpoint file | — |
 | **[HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb)** | v1.0.0 | 12 GB (not verified) | T2I 2048x2048 · edit · Gemma 4 prompt rewrite · MIT | — |
 | **[Chroma1-HD](workflows/chroma/chroma)** | v1.0.0 | 12 GB (not verified) | T2I · real CFG + negative prompt · fp8 · Apache-2.0 | — |
+| **[Cosmos Predict2 2B · 12 GB](workflows/cosmos/predict2-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · I2V (848x480, 5.8 s) · NVIDIA Open Model License | — |
 | **[ERNIE-Image Turbo](workflows/ernie/ernie-image)** | v1.0.0 | 12 GB (not verified) | T2I · text in pictures · 8 steps · prompt enhancer · Apache-2.0 | — |
 | **[Stable Diffusion 3.5 Large](workflows/sd3.5/large)** | v1.0.0 | 12 GB (not verified) | T2I · SD3.5 Large fp8 · one checkpoint file · Stability AI Community License | — |
 | **[Mage-Flow](workflows/mage/mage-flow)** | v1.0.0 | 12 GB (RTX 3060) | T2I · Mage-Flow 4B int8 · 20 steps · MIT | — |
