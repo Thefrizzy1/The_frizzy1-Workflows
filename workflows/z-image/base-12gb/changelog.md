@@ -1,0 +1,6 @@
+# Changelog - Z-Image Base · 12 GB
+## v1.0.0 (2026-12-12)
+- Initial release: built from the ComfyUI template `image_z_image_int8` and restructured into five numbered groups with the inputs in group 1. Core nodes only.
+- Same model file and sampling settings as the template: `z_image_int8_convrot.safetensors`, `ae.safetensors`, res_multistep / simple, 25 steps, CFG 4, flow shift 3, empty negative prompt.
+- Changes to the template: the text encoder is `qwen_3_4b_fp8_mixed.safetensors` (5.63 GB) instead of `qwen_3_4b.safetensors` (8.04 GB), the template's size selector (shape + megapixels) is kept with `multiple` 16 instead of the template's 8, prompt, negative prompt, steps, CFG, seed and pictures per run are group 1 inputs, the picture is saved with SaveImage instead of the template's SaveImageAdvanced, the seed is 12122026 on `fixed` (so the first Run gives the README picture), a new default prompt, pictures go to `output/Z-Image/`, the subgraph is unpacked and the template notes became the How to use and Downloads notes.
+- Run on ComfyUI 0.45.3, RTX PRO 4000 Blackwell 24 GB: 1024x1024, 1360x768 and 832x1248 in 32 to 35 s, 12.2 to 13.0 GiB whole-GPU peak. In 12 / 10 / 8 GiB `--reserve-vram` budgets: 34 to 36 s, 12.7 to 12.8 / 11.1 to 11.2 / 9.1 to 9.2 GiB whole-GPU peak, pixel-identical pictures. Not verified on a 12 GB card.
