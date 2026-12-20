@@ -1,4 +1,12 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.4.0 (2026-12-20)
+- New switch **Loop**, off by default: makes a longer video out of several clips in one run. You set the length of one clip and of the whole video. Every next clip starts from the last 22 frames and the sound of the clip before.
+- A prompt for every clip: put a line with `---` between them.
+- Works with Extend too. ControlNet and Ripple ignore it.
+- With Loop off it works as in v1.3.2. No new files or node packs: the loop uses ComfyUI's own nodes.
+- Tested on 19 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4): videos of 15, 20 and 30 s. On ComfyUI 0.49.1 the workflow opens with the right settings, but I haven't rendered a Loop video there.
+- v1.3.2 moved to `source/`.
+
 ## v1.3.2 (2026-12-20)
 - Easier notes: four steps for the first time, and one table for every model file with the full folder. Files go directly in that folder, with the same name.
 - ComfyUI 0.49: the Upscale list showed two old choices that did the same as Off, and clips were saved as `H3_ultimate`. Both fixed.

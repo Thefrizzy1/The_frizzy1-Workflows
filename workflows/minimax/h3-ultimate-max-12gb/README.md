@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.2
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.4.0
 
 <a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -45,7 +45,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
    - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
    - "not found", but you do have the file? Then it's usually in a folder inside that folder, or it has another name.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.2.json` and press **Run**: it makes a T2V with the default prompt,
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.4.0.json` and press **Run**: it makes a T2V with the default prompt,
    1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
@@ -83,6 +83,8 @@ If you want something else:
 | Seed | 42 | same seed, same clip |
 | Guide 1-3 at (s) | 1.5 / 3 / 5 | Multiframe: when the video passes through each guide frame |
 | Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Off = H3 makes the full size itself. All three give the size you set in Megapixels |
+| **Loop** | off | makes a longer video out of several clips in one run, see [Loop](#loop-longer-videos) |
+| Length of one clip / of the whole video | | only used with Loop on. The workflow works out the number of clips |
 | Frame interpolation 2x | off | RIFE 4.25, 24 → 48 fps (beta) |
 | Sparse attention | off | ComfyUI's built-in Sol attention |
 | Model files | | pick your own files from the list. ComfyUI also warns about files you don't have: that's fine if your Mode, Speed and Upscale don't use them, just press Run |
@@ -92,6 +94,25 @@ pi-H3 **on the Ref2VA model is beta** (Auto uses it for R2V, Multiframe and Cont
 adapters are made for FL2VA.
 
 **Which Model?** For a first or last frame I recommend FL2VA. Ref2VA runs in the other modes too: try both with the same seed.
+
+## Loop: longer videos
+
+**Loop is off by default.** Turned on, it makes several clips in one run and puts them together.
+
+1. Turn on **Loop**.
+2. **Length of one clip**: 10 s if your card can do it (on my RTX 3060 it runs at Megapixels 0.9), otherwise 5 s. Longer clips mean fewer joins, and fewer joins look better.
+3. **Length of the whole video**: 20 s with 10 s clips = 2 clips. H3 only takes certain lengths, so it can be a few frames longer or shorter.
+4. **A prompt for every clip**: put a line with `---` between them. Fewer prompts than clips: the last one repeats. No `---`: every clip gets the same prompt.
+
+Every next clip starts from the last 22 frames and the sound of the clip before. Those 22 frames are cut out again, so nothing is in there twice. Your card only works on one clip at a time.
+
+- The first frame and the guide frames are for the first clip, the last frame is for the last clip. References work in every clip.
+- **Extend** works too: it goes on from your video. ControlNet and Ripple ignore Loop.
+- You get the video when the last clip is done. For a very long one, check a shorter one first and go on from it with Extend + Loop.
+- **Not perfect:** every clip is made from the one before, so small mistakes can add up. In my test the face got a bit harsher with every join.
+- **Talking people:** I leave Upscale **Off**. With it on, the mouth and eyes can go wrong when they move.
+
+**Time on my RTX 3060:** 20 s as 2 clips of 10 s, I2V, MiniMax turbo (8 steps), Megapixels 0.9, Upscale Off: about 47 minutes. The longest video I made with it is 30 s.
 
 ## Inputs and modes
 
