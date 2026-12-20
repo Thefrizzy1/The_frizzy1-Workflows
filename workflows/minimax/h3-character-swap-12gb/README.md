@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.3.0
+# The_frizzy1 - MiniMax H3 Character Swap · 12 GB v1.3.1
 
 <a href="https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/zkhLZUGIIfE/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -13,14 +13,14 @@
 | **Model family** | MiniMax H3 (Ref2VA) + the Character Swap LoRA v1.5 + the LightX2V 8-step ref2v turbo LoRA v1.1 + Steppe 2x |
 | **Task** | Character swap, video → video, with the original sound |
 | **Needs** | 12 GB VRAM (peaked at 11,653 MiB) · 32 GB system RAM (peaked at 21.3 GB) · an up to date ComfyUI · one node pack: ComfyUI-Steppe |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.49.1 · older versions also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.49.1 (v1.3.0's settings, sent with a script; v1.3.1 was opened in the ComfyUI page and not run again) · older versions also run on RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · sage attention ([numbers](../../../docs/BENCHMARKS.md)) |
 | **YouTube explainer** | [▶ I Replaced Higgsfield Genjutsu With My RTX 3060 (Free, Local)](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **License** | Workflow: MIT · MiniMax H3 + the LoRA: MiniMax H3 Community License (read it before commercial use) |
 
 ## Quick start
 1. Update ComfyUI (tested on 0.49.1) and install **ComfyUI-Steppe 1.4.1 or newer**: ComfyUI Manager, search "Steppe" (it is called Steppe Latent Upscaler). Restart ComfyUI.
 2. Download the files in [downloads.md](downloads.md).
-3. Load `The_frizzy1_h3-character-swap-12gb_v1.3.0.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
+3. Load `The_frizzy1_h3-character-swap-12gb_v1.3.1.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
 4. **Who to replace**: one sentence, e.g. `big man in the black and gold patterned outfit`.
 5. **Model files**: all seven loaders are on the main node. If your files sit in a subfolder (like `MiniMax-H3/`), pick them there once. **Run**.
 
@@ -36,7 +36,7 @@
 
 <p align="center"><img src="samples/workflow.png" width="96%" alt="The main node: every setting and every model file"></p>
 
-<sub>Screenshot of v1.2.0. v1.3.0 has two more fields: Upscale 2x and the Steppe model.</sub>
+<sub>Screenshot of v1.2.0. Since v1.3.0 there are two more fields: Upscale 2x and the Steppe model.</sub>
 
 ## v1.3.0 on the RTX 3060 (ComfyUI 0.49.1)
 
@@ -44,7 +44,7 @@
 |---|---|---|---|---|
 | dance → raccoon, the whole 9.4 s (2 passes) | 960x1664, 226 frames | 18 min 14 s (1094.0 s) | 11,653 MiB | 21.3 GB |
 
-One run with the settings it opens with, the first one after starting ComfyUI (`--use-ck-attention`). It is slower than v1.2.0:
+One run, sent to ComfyUI with a script, the first one after starting it (`--use-ck-attention`). It used the settings v1.3.1 opens with. The v1.3.0 file itself opened with older settings in ComfyUI 0.49, so use v1.3.1. It is slower than v1.2.0:
 8 steps instead of 4, plus the upscale. The times further down are from older versions.
 
 ## v1.2.0 on the RTX 3060 (ComfyUI 0.47.0)

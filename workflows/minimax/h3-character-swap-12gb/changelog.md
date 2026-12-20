@@ -1,4 +1,10 @@
 # Changelog - MiniMax H3 Character Swap · 12 GB
+## v1.3.1 (2026-12-20)
+- **Fix for ComfyUI 0.49:** v1.3.0 opened there with the old 4-step turbo LoRA, 4 steps, the old swap LoRA and the Steppe upscale off. Now it opens with the 8-step LoRA v1.1, 8 steps, Character Swap v1.5 and the upscale on. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- The two notes also showed their old text there. Fixed.
+- Correction to v1.3.0: "tested on ComfyUI 0.49.1" was a run sent with a script that had the right settings. The file itself was not opened in the ComfyUI page, so this was missed.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v1.3.0 moved to `source/`.
 ## v1.3.0 (2026-12-16)
 - **Turbo now runs 8 steps on the euler sampler**, with LightX2V's 8-step ref2v LoRA v1.1. Before: the 4-step LoRA on `res_multistep`, which is not the sampler its makers use.
 - New switch **Upscale 2x (Steppe)**, on by default: H3 still works at 0.4 MP, then Steppe doubles width and height. A vertical clip comes out at 960x1664 instead of 480x832.
