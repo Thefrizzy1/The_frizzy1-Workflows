@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.1
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.3.2
 
 <a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -41,8 +41,11 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → right click the zip → **Extract all** → open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (with the outer folder ComfyUI says IMPORT FAILED). It needs nothing that ComfyUI 0.47 doesn't already have.
 
    Or `git clone` each link into `ComfyUI/custom_nodes`.
-3. **Download** the files in [downloads.md](downloads.md). Six files are needed, 42.8 GB: that runs the way it opens. Then get the LoRAs, 11.1 GB. The second model, ControlNet, RelayVSR and frame interpolation are optional: everything together is 84.5 GB. Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.1.json` and press **Run**: it makes a T2V with the default prompt,
+3. **Download** the six files marked "Always" in [downloads.md](downloads.md), 42.8 GB: that runs the way it opens. Get the others when you want that Speed, Mode or Upscale (all 21 together: 84.5 GB).
+   - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
+   - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
+   - "not found", but you do have the file? Then it's usually in a folder inside that folder, or it has another name.
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.3.2.json` and press **Run**: it makes a T2V with the default prompt,
    1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it

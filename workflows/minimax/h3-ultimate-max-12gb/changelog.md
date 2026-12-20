@@ -1,4 +1,9 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.3.2 (2026-12-20)
+- Easier notes: four steps for the first time, and one table for every model file with the full folder. Files go directly in that folder, with the same name.
+- ComfyUI 0.49: the Upscale list showed two old choices that did the same as Off, and clips were saved as `H3_ultimate`. Both fixed.
+- The settings and nodes are the same as v1.3.1.
+
 ## v1.3.1 (2026-12-16)
 - **Fixed: the model files are dropdowns now.** FL2VA, Ref2VA, RelayVSR (2), Ripple and RIFE were text boxes, so you had to type the file name. Now you pick it from a list, and the RIFE list only shows RIFE files.
 - You still only need the files you use. ComfyUI can warn about the others when you open the workflow: press Run anyway.
