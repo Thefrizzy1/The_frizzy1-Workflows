@@ -1,4 +1,9 @@
 # Changelog - pi-H3 (2 or 4 steps) · 12 GB
+## v2.0.1-beta (2026-12-20)
+- **Fix for ComfyUI 0.49:** the beta opened there with Megapixels 0.4, Upscale off, the older turbo LoRAs, an old prompt and the save name `H3_ultimate`. Now it opens with 0.9, RelayVSR 2x, the right LoRAs and prompt, and saves as `pi-H3_beta`. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- The stable v1.2.0 is unchanged.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v2.0.0-beta moved to `source/`.
 ## v2.0.0-beta (2026-12-06)
 - New file `The_frizzy1_pi-h3-12gb_v2.0.0-beta.json`, next to the stable v1.2.0: my MiniMax H3 Ultimate v2.6.0 graph (every mode, Upscale Off / RelayVSR 2x / Full HD, Frame interpolation 2x, Sol, your LoRAs) with a **Speed** dropdown in place of its Turbo switch: pi-H3 4 steps (default), pi-H3 2 steps, MiniMax turbo, Pika Flex, Pika Flex Turbo, none.
 - pi-H3: the 1.5 DWD adapter (4-step or 2-step file), shift 12 / 3, pi-Flow schedule (max_raw_t 1.0, final step 0.5), euler, DWD Decode instead of the VAE decode, as in v1.2.0. On the Ref2VA modes (R2V, Multiframe, ControlNet) it is beta: piFlow's docs say the adapters are made for FL2VA.

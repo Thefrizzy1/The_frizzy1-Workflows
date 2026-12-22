@@ -9,7 +9,8 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-56-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-59-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-59-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -65,6 +66,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Fast, tiny** image generation | [Z-Image Turbo GGUF](workflows/z-image/turbo) | 4 GB+ |
 | **Edit a picture or combine up to three** with FireRed Image Edit 1.1 (Apache-2.0, 8 steps) | [FireRed Image Edit 1.1](workflows/firered/image-edit-1.1) | 12 GB target, not verified |
 | **Edit a picture with a written instruction** using Bernini-R (ByteDance, Apache-2.0, 6-step Turbo switch) | [Bernini-R Image Edit](workflows/bernini/bernini-r) | 12 GB target, not verified |
+| **Realistic people and readable text** with Qwen-Image 2512 (Apache-2.0), 4-step Turbo switch | [Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb) | 12 GB target, not verified |
 | **Split a picture into transparent layers** (background + objects, PNG with alpha) with Qwen-Image-Layered (Apache-2.0) | [Qwen-Image-Layered](workflows/qwen/image-layered) | 12 GB target, not verified |
 | **Edit a picture with a written instruction**, keeping its shape, with Capybara v0.1 (MIT, Hunyuan Video 1.5 based) | [Capybara Image Edit](workflows/capybara/image-edit) | 12 GB target, not verified |
 | **Readable text in pictures, or an edit in 8 steps**, with LongCat-Image (6B, Apache-2.0) | [LongCat-Image · 12 GB](workflows/longcat/image-12gb) | 12 GB target, not verified |
@@ -77,8 +79,10 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
 | **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
 | A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
+| A **talking or singing video** from one picture and a sound clip, face, hands and body moving (Wan 2.2 S2V 14B, Apache-2.0, 10 or 15 s) | [Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
 | Newer **LTX video** (audio-aware) | [LTX-2](workflows/ltx/ltx2) · [LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate) | 4–12 GB |
 | **Every MiniMax H3 mode** (T2V · I2V · R2V · multiframe · pose · extend) in one workflow, with sound, RelayVSR 2x upscale and RIFE | [MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb) | 12 GB |
+| **Every MiniMax H3 mode, fastest**: pi-H3 1.5 in 4 steps + the Steppe 2x upscaler, and Ripple to edit a clip. Three node packs | [MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb) | 12 GB (ran on an RTX 3060) |
 | **H3 video with sound in 2 or 4 steps** (pi-H3, now with Lakonik's pi-H3 1.5 adapters: detailed prompts): text, start and/or end frame, about a minute for 5 s at 864x480 on an RTX 3060 | [pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb) | 12 GB (ran on an RTX 3060) |
 | **Every local H3 mode with sound, with Pika's Flex LoRAs** (6 steps, or Turbo in 4): text, pictures, references, multiframe, pose, extend; RelayVSR 2x | [Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb) | 12 GB (ran on an RTX 3060) |
 | **LTX 2.5** text / image / first+last / pose-driven video in one workflow | [LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
@@ -121,20 +125,22 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Hunyuan Video 1.5 I2V · 12 GB](workflows/hunyuan/video-1.5-i2v-12gb)** | v1.0.0 | 12 GB | I2V (480p step-distilled, 12 steps) · optional 720p upscale | — |
 | **[LTX-2 GGUF](workflows/ltx/ltx2)** | v2.0.1 | 4 GB | T2V · I2V · audio | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX2-GGUF-workflow) · [▶](https://www.youtube.com/watch?v=nnHUBMgdJac&list=PLQ3PcJNbU2Ls) |
 | **[LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate)** | v3.0.1 | 12 GB | T2V · I2V · FFLF · audio · ID | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX23-Ultimate) · [▶](https://www.youtube.com/watch?v=im4wolfHvMk&list=PLQ3PcJNbU2Ls) |
-| **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v2.7.0 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · Speed: MiniMax turbo, Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 110 s on an RTX 3060) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
-| **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.0-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | — |
-| **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.0 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | — |
+| **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v2.7.1 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · Speed: MiniMax turbo, Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 110 s on an RTX 3060) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
+| **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.4.1 | 12 GB | **Loop: longer videos in one run** · every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend · Ripple clip edit) with audio, Better sound switch · Speed: pi-H3 4 / 2 steps (default), MiniMax turbo, Pika Flex, Pika Flex Turbo · Steppe 2x (default) / RelayVSR 2x / Off · RIFE 2x (beta) · node packs: ComfyUI-piFlow, ComfyUI-Steppe, ComfyUI-WepeNerd · opens at 1920x1088 (not timed) · 1280x736 in 118.3 s warm on an RTX 3060 (89.8 s with Better sound off) | [▶](https://www.youtube.com/watch?v=hwU46k3hIuQ) |
+| **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.1-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | — |
+| **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.1 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | — |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |
 | **[Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3)** | v2.1.0 | 12 GB | character replacement (V2V) | — |
-| **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.2.0 | 12 GB | character swap (V2V) · whole clip in loop passes · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
+| **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.3.1 | 12 GB | character swap (V2V) · whole clip in loop passes · Steppe 2x · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **[H3 Singularity Swap · 12 GB](workflows/minimax/h3-singularity-swap-12gb)** | v2.0.0 | 12 GB | person-to-person swap (V2V) · Singularity V2 · one pass up to 15 s · original sound · App mode | — |
-| **[H3 Relight · 12 GB](workflows/minimax/h3-relight-12gb)** | v1.1.0 | 12 GB | relight (V2V) · light sphere + preset text · original sound · Full HD (gentle H3 refine / RealESRGAN x2) · long clip up to 60 s | [▶](https://www.youtube.com/watch?v=G_TqJKXJ1aw) |
-| **[AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb)** | v2.0.0 | 12 GB | create a character (T2I) · same face, new scene (reference image) · reference sheet · video keyframe · MiniMax H3 Image · App mode | — |
+| **[H3 Relight · 12 GB](workflows/minimax/h3-relight-12gb)** | v1.1.1 | 12 GB | relight (V2V) · light sphere + preset text · original sound · Full HD (gentle H3 refine / RealESRGAN x2) · long clip up to 60 s | [▶](https://www.youtube.com/watch?v=G_TqJKXJ1aw) |
+| **[AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb)** | v2.0.1 | 12 GB | create a character (T2I) · same face, new scene (reference image) · reference sheet · video keyframe · MiniMax H3 Image · App mode | — |
 | **[SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb)** | v1.1.1 | 12 GB | character swap (V2V) · whole clip in 81-frame loop rounds · which person · original sound · App mode | — |
 | **[SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler)** | v1.0.0 | 12 GB (not verified) | upscale + restore a picture (7B) or a video (3B) · one step · original sound · Apache-2.0 | — |
-| **[Story Creator · 12 GB](workflows/story/story-creator-12gb)** | v1.4.1 | 12 GB | story video: script (WORLD / [camera] / dialogue / narrator / [continue]) → stills → I2V · music | — |
-| **[Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate)** | v2.0.1 | 12 GB | Wan Animate 2 · Wan 2.2 Animate GGUF + face video | [▶](https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU) · [▶](https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU) |
+| **[Story Creator · 12 GB](workflows/story/story-creator-12gb)** | v1.4.2 | 12 GB | story video: script (WORLD / [camera] / dialogue / narrator / [continue]) → stills → I2V · music | — |
+| **[Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate)** | v2.0.2 | 12 GB | Wan Animate 2 · Wan 2.2 Animate GGUF + face video | [▶](https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU) · [▶](https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU) |
 | **[InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk)** | v1.0.0 | 12 GB (not verified) | picture + speech → talking video (lip sync) · single speaker · 3 parts, 9 s · Apache-2.0 | — |
+| **[Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb)** | v1.0.0 | 12 GB (not verified) | picture + speech or song → video with that sound · one person · 2 parts (10 s) or 3 (15 s) · no speed LoRA · Apache-2.0 | — |
 
 ### 🖼️ Image
 
@@ -144,7 +150,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[FLUX 3 Klein · 12 GB](workflows/flux/flux3-klein-12gb)** | v2.0.0 | 12 GB | T2I · edit (1–4 images) · prompt upsampler · low-VRAM edit (no upsampler) | — |
 | **[MOSS-Image · 12 GB](workflows/moss/moss-image-12gb)** | v2.0.0 | 12 GB | T2I (one node, Quality / Turbo) · layout (boxes) · edit · control (MoGe) | — |
 | **[Fibo 2.0 Edit Turbo · 12 GB](workflows/fibo/fibo2-edit-12gb)** | v1.1.0 | 12 GB | edit · prompt enhancer · non-commercial | — |
-| **[MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb)** | v2.1.0 | 12 GB | T2I · edit (1–2 pictures) · area edit (box / painted mask) · App mode | — |
+| **[MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb)** | v2.1.1 | 12 GB | T2I · edit (1–2 pictures) · area edit (box / painted mask) · App mode | — |
 | **[Flux.2 Dev GGUF](workflows/flux/flux2-dev)** | v2.0.1 | 6 GB | T2I | [CivitAI](https://civitai.com/models/2508110) · [▶](https://www.youtube.com/watch?v=dcekWAbgDXg&list=PLG_da2oqTx7k) |
 | **[FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · photo look · guidance input · non-commercial model | — |
 | **[Qwen Image & Edit 2509](workflows/qwen/image-edit-2509)** | v2.0.1 | 4 GB | T2I · image edit | [CivitAI](https://civitai.com/models/2229874) · [HF](https://huggingface.co/The-frizzy1/Qwen-Image-Edit-2509-GGUF) · [▶](https://www.youtube.com/watch?v=NPni2ulov34&list=PLG_da2oqTx7k) |
@@ -154,13 +160,14 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Z-Image Turbo GGUF](workflows/z-image/turbo)** | v1.0.1 | 4 GB | T2I (fast turbo) | [CivitAI](https://civitai.com/models/2561639) |
 | **[FireRed Image Edit 1.1](workflows/firered/image-edit-1.1)** | v1.0.0 | 12 GB (not verified) | edit · up to 3 pictures · Lightning 8-step · Apache-2.0 | — |
 | **[Bernini-R Image Edit](workflows/bernini/bernini-r)** | v1.0.0 | 12 GB (not verified) | edit · optional reference picture · Turbo switch (6 steps) · Apache-2.0 | — |
+| **[Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo switch (4 steps) · text in pictures · Apache-2.0 | — |
 | **[Qwen-Image-Layered](workflows/qwen/image-layered)** | v1.0.0 | 12 GB (not verified) | picture → RGBA layers (2 and 4 layers tested) · Apache-2.0 | — |
 | **[LongCat-Image · 12 GB](workflows/longcat/image-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · edit (Turbo, 8 steps) · text in pictures · Apache-2.0 | — |
 | **[Capybara Image Edit](workflows/capybara/image-edit)** | v1.0.0 | 12 GB (not verified) | edit · keeps the picture's shape · MIT | — |
 | **[Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5)** | v1.0.0 | 12 GB (not verified) | T2I · T2V (16-step) · I2V · MIT | — |
 | **[Anima](workflows/anima/anima)** | v1.0.0 | 12 GB (RTX 3060) | T2I anime / illustration · Turbo switch (8 steps) · non-commercial model | — |
 | **[SDXL](workflows/sdxl/sdxl)** | v1.0.0 | 12 GB (RTX 3060) | T2I · SDXL base 1.0 · one checkpoint file | — |
-| **[HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb)** | v1.0.0 | 12 GB (not verified) | T2I 2048x2048 · edit · Gemma 4 prompt rewrite · MIT | — |
+| **[HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb)** | v1.0.1 | 12 GB (not verified) | T2I 2048x2048 · edit · Gemma 4 prompt rewrite · MIT | — |
 | **[Chroma1-HD](workflows/chroma/chroma)** | v1.0.0 | 12 GB (not verified) | T2I · real CFG + negative prompt · fp8 · Apache-2.0 | — |
 | **[ERNIE-Image Turbo](workflows/ernie/ernie-image)** | v1.0.0 | 12 GB (not verified) | T2I · text in pictures · 8 steps · prompt enhancer · Apache-2.0 | — |
 | **[Stable Diffusion 3.5 Large](workflows/sd3.5/large)** | v1.0.0 | 12 GB (not verified) | T2I · SD3.5 Large fp8 · one checkpoint file · Stability AI Community License | — |
@@ -171,7 +178,7 @@ templated `.json`. Model names are verified from the workflow file.
 
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|---|---|---|---|
-| **[Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb)** | v2.0.1 | 12 GB | image → textured mesh (Pixal3D · TRELLIS.2) | — |
+| **[Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb)** | v2.0.2 | 12 GB | image → textured mesh (Pixal3D · TRELLIS.2) | — |
 | **[Hunyuan3D 2.1 · 12 GB](workflows/hunyuan/hunyuan3d-2.1-12gb)** | v1.0.0 | 12 GB (RTX 3060) | image → 3D shape (.glb, untextured) · background removal · face count | — |
 
 ### 🔊 Audio
@@ -280,7 +287,7 @@ The_frizzy1-Workflows/
 ├── docs/                  downloads · compatibility · wan-lineage · naming · audit
 ├── models/                model-family reference
 ├── workflows/
-│   ├── minimax/           h3-ultimate-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb
+│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
 │   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid
 │   ├── wan2.1/            gguf-lowvram · flf2v

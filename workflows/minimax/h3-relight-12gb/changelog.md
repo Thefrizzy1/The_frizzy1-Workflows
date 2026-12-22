@@ -1,4 +1,8 @@
 # Changelog - H3 Relight · 12 GB
+## v1.1.1 (2026-12-20)
+- **Fix for ComfyUI 0.49:** v1.1.0 loaded the older ref2v turbo LoRA (v0.1) there, and the Downloads note linked to it. Now it's v1.0 768p. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v1.1.0 moved to `source/`.
 ## v1.1.0 (2026-12-01)
 - One node: the **Light text** box moved onto the H3 Relight node (it was a separate node on the left). The same text goes to the same nodes.
 - LightX2V **ref2v turbo 4-step v1.0** (lightx2v/Minimax-h3-Turbo) instead of the Comfy-Org v0.1.
