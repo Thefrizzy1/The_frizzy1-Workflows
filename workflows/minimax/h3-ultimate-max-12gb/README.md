@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.4.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.4.1
 
 <a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -45,7 +45,7 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
    - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
    - "not found", but you do have the file? Then it's usually in a folder inside that folder, or it has another name.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.4.0.json` and press **Run**: it makes a T2V with the default prompt,
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.4.1.json` and press **Run**: it makes a T2V with the default prompt,
    1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
@@ -166,6 +166,7 @@ Every next clip starts from the last 22 frames and the sound of the clip before.
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
 | Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
 | An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
+| **NaN** or `custom` in a "length" box, or `Failed to convert an input value to INT: length, custom` | another node pack on your PC changes every box called "length". Get v1.4.1 or newer: there it can't stop the workflow anymore |
 | The sound is metallic | switch **Better sound** on (it is on when you open the workflow) |
 | Out of memory | Megapixels 0.9 or 0.4, close other apps (the browser too), 32 GB RAM |
 | Very slow first run | the first run loads 40+ GB of models; from a hard disk that takes much longer. Use an SSD |

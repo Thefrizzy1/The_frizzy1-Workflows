@@ -1,4 +1,10 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.4.1 (2026-12-22)
+- **Fixed: `NaN` or `custom` in a "length" box** ("Last 22 frames", "New frames"), with the error `Failed to convert an input value to INT: length, custom`. Another node pack can turn every box called "length" into a list with words in it. The three boxes this could break now get their number through a wire, so it can't stop the workflow anymore.
+- Same settings and results as v1.4.0. No new files or node packs.
+- Tested on 22 Dec 2026 on the RTX 3060 12 GB, with that problem imitated: T2V as it opens at Megapixels 0.9, and Extend + Loop with two clips.
+- v1.4.0 moved to `source/`.
+
 ## v1.4.0 (2026-12-20)
 - New switch **Loop**, off by default: makes a longer video out of several clips in one run. You set the length of one clip and of the whole video. Every next clip starts from the last 22 frames and the sound of the clip before.
 - A prompt for every clip: put a line with `---` between them.
