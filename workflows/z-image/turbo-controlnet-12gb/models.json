@@ -1,0 +1,34 @@
+{
+  "workflow": "z-image/turbo-controlnet-12gb",
+  "files": [
+    {
+      "name": "z_image_turbo_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Z-Image Turbo diffusion model, int8 convrot (Comfy-Org repackage). 6.20 GB."
+    },
+    {
+      "name": "qwen_3_4b_fp8_mixed.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Qwen3 4B text encoder, fp8 mixed. 5.63 GB."
+    },
+    {
+      "name": "ae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Flux.1 VAE. 0.34 GB."
+    },
+    {
+      "name": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors",
+      "url": "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1/resolve/main/Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors",
+      "dest": "model_patches",
+      "required": true,
+      "note": "Fun ControlNet Union 2.1 lite, 2602 version, 8-step distilled (alibaba-pai). 2.02 GB."
+    }
+  ],
+  "nodes": []
+}

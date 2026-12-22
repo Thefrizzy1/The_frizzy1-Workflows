@@ -63,6 +63,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **MiniMax H3 Image**: 16 MP-class text to image, edit with 1 or 2 pictures, or change only a box / painted area (licence excludes EU, UK, KR, US) | [MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb) | 12 GB (all three ran on an RTX 3060) |
 | **Design images with text + real transparency** (Ming Image 0.1 Design) | [Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb) | 4 GB+* |
 | **Fast, tiny** image generation | [Z-Image Turbo GGUF](workflows/z-image/turbo) | 4 GB+ |
+| **Keep the outlines or pose of a picture** and redraw it from a prompt in 8 s (Z-Image Turbo + Fun ControlNet Union 2.1, Apache-2.0, core nodes) | [Z-Image Turbo ControlNet · 12 GB](workflows/z-image/turbo-controlnet-12gb) | 12 GB target, not verified |
 | **Edit a picture or combine up to three** with FireRed Image Edit 1.1 (Apache-2.0, 8 steps) | [FireRed Image Edit 1.1](workflows/firered/image-edit-1.1) | 12 GB target, not verified |
 | **Edit a picture with a written instruction** using Bernini-R (ByteDance, Apache-2.0, 6-step Turbo switch) | [Bernini-R Image Edit](workflows/bernini/bernini-r) | 12 GB target, not verified |
 | **Realistic people and readable text** with Qwen-Image 2512 (Apache-2.0), 4-step Turbo switch | [Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb) | 12 GB target, not verified |
@@ -158,6 +159,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Qwen Image 2.1 Ultimate · 12 GB](workflows/qwen/image-2.1-ultimate-12gb)** | v2.1.1 | 12 GB | T2I · Turbo · edit · remove background · ControlNet pose / depth / edges | [▶](https://www.youtube.com/watch?v=N7X0QBZ_r9c&list=PLG_da2oqTx7k) |
 | **[Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb)** | v1.0.1 | 4 GB* | T2I · edit · RGBA | [▶](https://www.youtube.com/watch?v=DTleXeD74vs&list=PLG_da2oqTx7k) |
 | **[Z-Image Turbo GGUF](workflows/z-image/turbo)** | v1.0.1 | 4 GB | T2I (fast turbo) | [CivitAI](https://civitai.com/models/2561639) |
+| **[Z-Image Turbo ControlNet · 12 GB](workflows/z-image/turbo-controlnet-12gb)** | v1.0.0 | 12 GB (not verified) | picture + text → image · ControlNet edges / pose / depth picture · 8 steps · Apache-2.0 | — |
 | **[FireRed Image Edit 1.1](workflows/firered/image-edit-1.1)** | v1.0.0 | 12 GB (not verified) | edit · up to 3 pictures · Lightning 8-step · Apache-2.0 | — |
 | **[Bernini-R Image Edit](workflows/bernini/bernini-r)** | v1.0.0 | 12 GB (not verified) | edit · optional reference picture · Turbo switch (6 steps) · Apache-2.0 | — |
 | **[Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo switch (4 steps) · text in pictures · Apache-2.0 | — |
@@ -307,7 +309,7 @@ The_frizzy1-Workflows/
 │   ├── ernie/             ernie-image
 │   ├── sd3.5/             large
 │   ├── bernini/           bernini-r
-│   ├── z-image/           turbo
+│   ├── z-image/           turbo · turbo-controlnet-12gb
 │   ├── scail/             scail2-character-swap-12gb
 │   ├── seedvr/            seedvr2-upscaler
 │   ├── story/             story-creator-12gb
