@@ -1,0 +1,1554 @@
+{
+ "id": "5d0c7c1e-6a3f-4b52-9d6e-151220260202",
+ "revision": 0,
+ "last_node_id": 22,
+ "last_link_id": 20,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    -60,
+    50
+   ],
+   "size": [
+    520,
+    340
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null,
+     "label": "Start picture"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      6
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Start picture (first frame; cropped to the size below)",
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -60,
+    440
+   ],
+   "size": [
+    520,
+    160
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Prompt"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Prompt (what happens and how the camera moves)",
+   "widgets_values": [
+    "A simple colourful cartoon drawing of a girl with yellow hair and a pink dress standing on a green hill under a blue sky. The girl waves her arms up and down and smiles. The drawing style stays the same. The camera stays still."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    -60,
+    650
+   ],
+   "size": [
+    520,
+    110
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Negative prompt (can be empty)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Negative prompt (things to avoid; can be empty)",
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    810
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Width (848 = default)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Width (848 = default; keep 848 x 480)",
+   "widgets_values": [
+    848,
+    "fixed"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    950
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Height (480 = default)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Height (480 = default; tall clips drifted)",
+   "widgets_values": [
+    480,
+    "fixed"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    1090
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Frames (93 = 5.8 s)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Frames (93 = 5.8 s at 16 fps; 49 = 3.1 s)",
+   "widgets_values": [
+    93,
+    "fixed"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    1230
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Steps (30 = default)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Steps (30 = default)",
+   "widgets_values": [
+    30,
+    "fixed"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "PrimitiveFloat",
+   "pos": [
+    -60,
+    1370
+   ],
+   "size": [
+    520,
+    60
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "FLOAT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "CFG (4 = default)"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveFloat",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "CFG (4 = default)",
+   "widgets_values": [
+    4.0
+   ]
+  },
+  {
+   "id": 9,
+   "type": "PrimitiveInt",
+   "pos": [
+    -60,
+    1480
+   ],
+   "size": [
+    520,
+    90
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "INT",
+     "widget": {
+      "name": "value"
+     },
+     "link": null,
+     "label": "Seed"
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Seed (change it for a new take)",
+   "widgets_values": [
+    15122026,
+    "fixed"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "UNETLoader",
+   "pos": [
+    540,
+    50
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "unet_name",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "weight_dtype",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "models": [
+     {
+      "name": "cosmos_predict2_2B_video2world_480p_16fps.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Cosmos-Predict2/resolve/main/cosmos_predict2_2B_video2world_480p_16fps.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "title": "Cosmos Predict2 2B video, 480p 16 fps (3.91 GB)",
+   "widgets_values": [
+    "cosmos_predict2_2B_video2world_480p_16fps.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "CLIPLoader",
+   "pos": [
+    540,
+    210
+   ],
+   "size": [
+    440,
+    140
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip_name",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "type",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "models": [
+     {
+      "name": "oldt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/comfyanonymous/cosmos_1.0_text_encoder_and_VAE_ComfyUI/resolve/main/text_encoders/oldt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "title": "Text encoder: old T5-XXL fp8 (4.90 GB)",
+   "widgets_values": [
+    "oldt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "cosmos",
+    "default"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "VAELoader",
+   "pos": [
+    540,
+    400
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae_name",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      5,
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3",
+    "models": [
+     {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "title": "VAE: Wan 2.1 (0.25 GB)",
+   "widgets_values": [
+    "wan_2.1_vae.safetensors"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1060,
+    50
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Prompt → conditioning",
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 14,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1060,
+    220
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 3
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Negative prompt → conditioning",
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 15,
+   "type": "CosmosPredict2ImageToVideoLatent",
+   "pos": [
+    1540,
+    50
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 5
+    },
+    {
+     "localized_name": "start_image",
+     "name": "start_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": 6
+    },
+    {
+     "localized_name": "end_image",
+     "name": "end_image",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 7
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 8
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 9
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CosmosPredict2ImageToVideoLatent",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Start picture → video latent (size from group 1)",
+   "widgets_values": [
+    848,
+    480,
+    93,
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "type": "KSampler",
+   "pos": [
+    1540,
+    300
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 10
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 11
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 12
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 13
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 14
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 15
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 16
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Sampling (seed, steps, CFG from group 1)",
+   "widgets_values": [
+    15122026,
+    "fixed",
+    30,
+    4.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 17,
+   "type": "VAEDecodeTiled",
+   "pos": [
+    2020,
+    50
+   ],
+   "size": [
+    420,
+    170
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 17
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 18
+    },
+    {
+     "localized_name": "tile_size",
+     "name": "tile_size",
+     "type": "INT",
+     "widget": {
+      "name": "tile_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "overlap",
+     "name": "overlap",
+     "type": "INT",
+     "widget": {
+      "name": "overlap"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal_size",
+     "name": "temporal_size",
+     "type": "INT",
+     "widget": {
+      "name": "temporal_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "temporal_overlap",
+     "name": "temporal_overlap",
+     "type": "INT",
+     "widget": {
+      "name": "temporal_overlap"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecodeTiled",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Latent → frames, decoded in tiles",
+   "widgets_values": [
+    512,
+    64,
+    128,
+    8
+   ]
+  },
+  {
+   "id": 18,
+   "type": "CreateVideo",
+   "pos": [
+    2020,
+    270
+   ],
+   "size": [
+    420,
+    180
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "localized_name": "fps",
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bit_depth",
+     "name": "bit_depth",
+     "type": "COMBO",
+     "widget": {
+      "name": "bit_depth"
+     },
+     "shape": 7,
+     "link": null
+    },
+    {
+     "localized_name": "color_space",
+     "name": "color_space",
+     "type": "COMBO",
+     "widget": {
+      "name": "color_space"
+     },
+     "shape": 7,
+     "link": null
+    },
+    {
+     "localized_name": "chroma_subsampling",
+     "name": "chroma_subsampling",
+     "type": "COMBO",
+     "widget": {
+      "name": "chroma_subsampling"
+     },
+     "shape": 7,
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "codec",
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VIDEO",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Frames → video, 16 fps",
+   "widgets_values": [
+    16.0,
+    8,
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 19,
+   "type": "SaveVideo",
+   "pos": [
+    2020,
+    500
+   ],
+   "size": [
+    420,
+    460
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 20
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "format",
+     "name": "format",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "codec",
+     "name": "format.codec",
+     "type": "COMFY_DYNAMICCOMBO_V3",
+     "widget": {
+      "name": "format.codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "cnr_id": "comfy-core",
+    "ver": "0.45.3"
+   },
+   "title": "Result (saved to output/Cosmos)",
+   "widgets_values": [
+    "Cosmos/predict2_i2v",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    -800,
+    -30
+   ],
+   "size": [
+    640,
+    780
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "How to use · v1.0.0",
+   "widgets_values": [
+    "## How to use · v1.0.0\n\n**What it does:** NVIDIA Cosmos Predict2 2B image to video (\"Video2World\"): your picture becomes the first frame of a 5.8 s clip (93 frames, 16 fps, 848x480, no sound). Core ComfyUI nodes only.\n\n1. **Your inputs** (green group):\n   - **Start picture**: load your picture. It is scaled and cropped from the centre to Width x Height. The default `example.png` ships with ComfyUI.\n   - **Prompt**: say what happens and how the camera moves. The default text describes the default picture `example.png`: write your own for your picture. With a text that did not describe the drawing, the drawing dissolved into clouds (1 run).\n   - **Negative prompt**: words for what you do not want. It can stay empty. Not tested.\n   - **Width / Height**: 848 x 480 = default, for a wide picture. This model file is the 480p one. Tall clips (480 x 848) drifted away from the subject in 2 of 2 tests, so keep 848 x 480; a tall or square picture is cropped to it.\n   - **Frames**: 93 = default (5.8 s). 49 (3.1 s) ran in 186 s instead of 471 to 476 s. Other lengths were not tested; the node steps in 4s (49, 53, ... 93).\n   - **Steps**: 30 = default. From ComfyUI's example graph. Other values were not tested (the authors' script uses 35).\n   - **CFG**: 4 = default. From ComfyUI's example graph. Other values were not tested (the authors' script uses 7).\n   - **Seed**: fixed at 15122026. Type a new number (or set \"control after generate\" to randomize) for a new take; Run with nothing changed does nothing.\n2. **Models**: the three loaders must show the three files from the Downloads note. Nothing to change.\n3. **Prompt**: nothing to change; both texts come from group 1.\n4. **Sampling**: euler / simple, from ComfyUI's example graph. Nothing to change.\n5. **Save**: press **Run**. The frames are decoded in tiles (see the note next to the group) and the clip is saved by the **Result** node to `output/Cosmos/` as .mp4.\n\n**What to expect:** a 5.8 s, 848x480 .mp4 in about 8 minutes on the test card (471 to 476 s; about 15 s per step). The camera moved in both clips whose prompt said it stays still. Things can change during the clip (a tree turned brown, a splash appeared).\n\n**Tested on:** ComfyUI 0.45.3 on an RTX PRO 4000 Blackwell 24 GB (not a 12 GB card), 2026-12-15. This file (tiled decode): 3 runs of 93 frames, 1 of 49. Whole-GPU peak 11.6 GiB with no VRAM limit (1 run). Not verified on 12 GB.\n"
+   ]
+  },
+  {
+   "id": 21,
+   "type": "MarkdownNote",
+   "pos": [
+    -800,
+    810
+   ],
+   "size": [
+    640,
+    560
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Downloads + requirements",
+   "widgets_values": [
+    "## Downloads + requirements\n\nClick the file name to download it. Put it in the folder shown (inside `ComfyUI/models/`).\n\n**Needed (9.06 GB):**\n\n| Folder | File (click = download) | Size |\n|---|---|---|\n| `diffusion_models/` | [cosmos_predict2_2B_video2world_480p_16fps.safetensors](https://huggingface.co/Comfy-Org/Cosmos-Predict2/resolve/main/cosmos_predict2_2B_video2world_480p_16fps.safetensors) | 3.91 GB |\n| `text_encoders/` | [oldt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/comfyanonymous/cosmos_1.0_text_encoder_and_VAE_ComfyUI/resolve/main/text_encoders/oldt5_xxl_fp8_e4m3fn_scaled.safetensors) | 4.90 GB |\n| `vae/` | [wan_2.1_vae.safetensors](https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/vae/wan_2.1_vae.safetensors) | 0.25 GB |\n\nThe text encoder is the **old** T5-XXL (version 1.0). The `t5xxl` file used for Flux or SD3 is version 1.1, a different file. The VAE is the Wan 2.1 one: if you run Wan 2.1 with core nodes you already have it. The text-to-image workflow in the same folder shares the text encoder and the VAE.\n\n**VRAM:** whole-GPU peak 11.6 GiB on the 24 GB test card with no limit (1 run of the defaults). In a second ComfyUI with a 12 GiB budget (`--reserve-vram 11.42`): 13.2 GiB for one second when sampling starts, 11.7 GiB after that; with a 10 GiB budget: 11.2 GiB, then 9.7 GiB (1.1 GiB of each was in use before the start; same 475 to 476 s). So neither budget was held at the start. **Not verified on a 12 GB card.**\n\n**Run on ComfyUI 0.45.3** (older versions were not tested). **No custom nodes.**\n\nLicence: NVIDIA Open Model License for the Cosmos Predict2 models (commercial use allowed; read the [licence text](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license)). The Wan 2.1 VAE is Apache-2.0.\n"
+   ]
+  },
+  {
+   "id": 22,
+   "type": "MarkdownNote",
+   "pos": [
+    2500,
+    50
+   ],
+   "size": [
+    420,
+    300
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "title": "Why the frames are decoded in tiles",
+   "widgets_values": [
+    "**Why tiled decode:** with the plain VAE Decode node the decode step held up to 12.8 GiB in the 12 GiB budget and 10.7 GiB in the 10 GiB budget; tiled it stayed at 11.7 / 9.7 GiB. The clip is the same (35 to 40 dB PSNR against the plain decode, 2 clips, measured on the saved .mp4). 128 frames per time tile is more than the 93 frames, so there is no seam in time."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   11,
+   0,
+   13,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   2,
+   0,
+   13,
+   1,
+   "STRING"
+  ],
+  [
+   3,
+   11,
+   0,
+   14,
+   0,
+   "CLIP"
+  ],
+  [
+   4,
+   3,
+   0,
+   14,
+   1,
+   "STRING"
+  ],
+  [
+   5,
+   12,
+   0,
+   15,
+   0,
+   "VAE"
+  ],
+  [
+   6,
+   1,
+   0,
+   15,
+   1,
+   "IMAGE"
+  ],
+  [
+   7,
+   4,
+   0,
+   15,
+   3,
+   "INT"
+  ],
+  [
+   8,
+   5,
+   0,
+   15,
+   4,
+   "INT"
+  ],
+  [
+   9,
+   6,
+   0,
+   15,
+   5,
+   "INT"
+  ],
+  [
+   10,
+   10,
+   0,
+   16,
+   0,
+   "MODEL"
+  ],
+  [
+   11,
+   13,
+   0,
+   16,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   12,
+   14,
+   0,
+   16,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   13,
+   15,
+   0,
+   16,
+   3,
+   "LATENT"
+  ],
+  [
+   14,
+   9,
+   0,
+   16,
+   4,
+   "INT"
+  ],
+  [
+   15,
+   7,
+   0,
+   16,
+   5,
+   "INT"
+  ],
+  [
+   16,
+   8,
+   0,
+   16,
+   6,
+   "FLOAT"
+  ],
+  [
+   17,
+   16,
+   0,
+   17,
+   0,
+   "LATENT"
+  ],
+  [
+   18,
+   12,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   19,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ],
+  [
+   20,
+   18,
+   0,
+   19,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Your inputs (App mode shows these)",
+   "bounding": [
+    -80,
+    -30,
+    560,
+    1610
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Models (loaded once)",
+   "bounding": [
+    520,
+    -30,
+    480,
+    550
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Prompt",
+   "bounding": [
+    1040,
+    -30,
+    440,
+    400
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Sampling",
+   "bounding": [
+    1520,
+    -30,
+    440,
+    650
+   ],
+   "color": "#b06634",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Save",
+   "bounding": [
+    2000,
+    -30,
+    460,
+    1010
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    760,
+    120
+   ]
+  },
+  "linearData": {
+   "inputs": [
+    [
+     1,
+     "image"
+    ],
+    [
+     2,
+     "value"
+    ],
+    [
+     3,
+     "value"
+    ],
+    [
+     4,
+     "value"
+    ],
+    [
+     5,
+     "value"
+    ],
+    [
+     6,
+     "value"
+    ],
+    [
+     7,
+     "value"
+    ],
+    [
+     8,
+     "value"
+    ],
+    [
+     9,
+     "value"
+    ]
+   ],
+   "outputs": [
+    19
+   ]
+  }
+ },
+ "version": 0.4
+}

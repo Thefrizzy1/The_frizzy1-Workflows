@@ -1,0 +1,34 @@
+{
+  "workflow": "cosmos/predict2-12gb",
+  "files": [
+    {
+      "name": "cosmos_predict2_2B_t2i.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Cosmos-Predict2/resolve/main/cosmos_predict2_2B_t2i.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Cosmos Predict2 2B text-to-image model (Comfy-Org repackage). 3.91 GB. Loaded by the text-to-image workflow."
+    },
+    {
+      "name": "cosmos_predict2_2B_video2world_480p_16fps.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Cosmos-Predict2/resolve/main/cosmos_predict2_2B_video2world_480p_16fps.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Cosmos Predict2 2B Video2World model, 480p 16 fps (Comfy-Org repackage). 3.91 GB. Loaded by the image-to-video workflow."
+    },
+    {
+      "name": "oldt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/comfyanonymous/cosmos_1.0_text_encoder_and_VAE_ComfyUI/resolve/main/text_encoders/oldt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "T5-XXL 1.0 (\"old T5\") text encoder, fp8 scaled. 4.90 GB. Both workflows."
+    },
+    {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Wan 2.1 VAE. 0.25 GB. Both workflows."
+    }
+  ],
+  "nodes": []
+}

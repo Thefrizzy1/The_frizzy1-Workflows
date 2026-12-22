@@ -9,8 +9,10 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-60-6a5cff?style=flat-square)](#workflows)
-[![Workflows](https://img.shields.io/badge/workflows-60-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -52,6 +54,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | One **single-file** Wan 2.2, simplest setup | [Wan 2.2 AIO Rapid](workflows/wan2.2/aio-rapid) | 4–12 GB |
 | **Edit or generate images**, realistic & cinematic | [Flux Kontext GGUF](workflows/flux/kontext) | 4 GB+ |
 | The **newest Flux** image model | [Flux.2 Dev GGUF](workflows/flux/flux2-dev) | 6 GB+ |
+| **Photo-look text to image** with FLUX.1 Krea [dev] (20 steps, fp8 files, core nodes only, non-commercial model) | [FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb) | 12 GB target, not verified |
 | **Beginner-friendly** image generation + editing | [Qwen Image & Edit 2509](workflows/qwen/image-edit-2509) | 4 GB+ |
 | **Native 2K** images on a 12 GB card (Qwen Image 2.1) | [Qwen Image 2.1 · 12 GB](workflows/qwen/image-2.1-12gb) | 12 GB |
 | **Every Qwen Image 2.1 mode** (Turbo · edit · ControlNet pose / depth / edges) in one workflow | [Qwen Image 2.1 Ultimate · 12 GB](workflows/qwen/image-2.1-ultimate-12gb) | 12 GB |
@@ -63,6 +66,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **MiniMax H3 Image**: 16 MP-class text to image, edit with 1 or 2 pictures, or change only a box / painted area (licence excludes EU, UK, KR, US) | [MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb) | 12 GB (all three ran on an RTX 3060) |
 | **Design images with text + real transparency** (Ming Image 0.1 Design) | [Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb) | 4 GB+* |
 | **Fast, tiny** image generation | [Z-Image Turbo GGUF](workflows/z-image/turbo) | 4 GB+ |
+| **Keep the outlines or pose of a picture** and redraw it from a prompt in 8 s (Z-Image Turbo + Fun ControlNet Union 2.1, Apache-2.0, core nodes) | [Z-Image Turbo ControlNet · 12 GB](workflows/z-image/turbo-controlnet-12gb) | 12 GB target, not verified |
 | **Edit a picture or combine up to three** with FireRed Image Edit 1.1 (Apache-2.0, 8 steps) | [FireRed Image Edit 1.1](workflows/firered/image-edit-1.1) | 12 GB target, not verified |
 | **Edit a picture with a written instruction** using Bernini-R (ByteDance, Apache-2.0, 6-step Turbo switch) | [Bernini-R Image Edit](workflows/bernini/bernini-r) | 12 GB target, not verified |
 | **Realistic people and readable text** with Qwen-Image 2512 (Apache-2.0), 4-step Turbo switch | [Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb) | 12 GB target, not verified |
@@ -71,15 +75,19 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Readable text in pictures, or an edit in 8 steps**, with LongCat-Image (6B, Apache-2.0) | [LongCat-Image · 12 GB](workflows/longcat/image-12gb) | 12 GB target, not verified |
 | **Text to image in 4 steps** up to 1440x1440 with Microsoft Lens Turbo, or 20 steps with a negative prompt (3.8B, MIT, research release) | [Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb) | 12 GB target, not verified |
 | **Kandinsky 5.0 Lite** (MIT): text to image, text to video, image to video | [Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5) | 12 GB target, not verified |
+| **Short text-to-video clips** with Mochi 1 Preview (Genmo, Apache-2.0, 848x480 at 30 fps) | [Mochi 1 Preview · 12 GB](workflows/mochi/mochi-1-12gb) | 12 GB target, not verified |
 | **Anime and illustration** images in 4 to 23 s on a 24 GB card (Anima Base v1.0 + Turbo switch, non-commercial model) | [Anima](workflows/anima/anima) | 12 GB (ran on an RTX 3060) |
 | **Text to image** with SDXL base 1.0 (one 6.94 GB file, 25 steps) | [SDXL](workflows/sdxl/sdxl) | 12 GB (ran on an RTX 3060) |
 | **2048x2048 pictures with readable text, or a written edit** with HiDream-O1-Image (8B, MIT) | [HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb) | 12 GB target, not verified |
 | **Text to image with a working negative prompt**: Chroma1-HD (Apache-2.0, fp8, 26 steps) | [Chroma1-HD](workflows/chroma/chroma) | 12 GB target, not verified |
+| **A small NVIDIA model for pictures and for picture to video**: Cosmos Predict2 2B (3.9 GB model files, core nodes) | [Cosmos Predict2 2B · 12 GB](workflows/cosmos/predict2-12gb) | 12 GB target, not verified |
 | **Posters and text in pictures** with ERNIE-Image Turbo (8 steps, optional prompt enhancer, Apache-2.0) | [ERNIE-Image Turbo](workflows/ernie/ernie-image) | 12 GB target, not verified |
 | **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
 | **2K pictures (2048x2048) with readable text in 8 steps** with HunyuanImage 2.1 distilled (licence excludes EU, UK, KR) | [HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb) | 12 GB target, not verified |
 | **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
+| **Posters and lettering from a plain idea** with Ideogram 4 (9.3B, non-commercial): the workflow writes the JSON prompt the model needs itself | [Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb) | 12 GB target, not verified |
 | A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
+| A **dance video** from one picture and a piece of music, on the beat (Wan Dancer 14B, Apache-2.0, 5 to 30 s) | [Wan Dancer Music to Dance](workflows/wan2.2/dancer) | 12 GB target, not verified |
 | A **talking or singing video** from one picture and a sound clip, face, hands and body moving (Wan 2.2 S2V 14B, Apache-2.0, 10 or 15 s) | [Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
 | Newer **LTX video** (audio-aware) | [LTX-2](workflows/ltx/ltx2) · [LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate) | 4–12 GB |
 | **Every MiniMax H3 mode** (T2V · I2V · R2V · multiframe · pose · extend) in one workflow, with sound, RelayVSR 2x upscale and RIFE | [MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb) | 12 GB |
@@ -141,6 +149,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Story Creator · 12 GB](workflows/story/story-creator-12gb)** | v1.4.2 | 12 GB | story video: script (WORLD / [camera] / dialogue / narrator / [continue]) → stills → I2V · music | — |
 | **[Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate)** | v2.0.2 | 12 GB | Wan Animate 2 · Wan 2.2 Animate GGUF + face video | [▶](https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU) · [▶](https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU) |
 | **[InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk)** | v1.0.0 | 12 GB (not verified) | picture + speech → talking video (lip sync) · single speaker · 3 parts, 9 s · Apache-2.0 | — |
+| **[Wan Dancer Music to Dance](workflows/wan2.2/dancer)** | v1.0.0 | 12 GB (not verified) | picture + music → dance video · 5 dance styles · 5 s parts, up to 30 s · Apache-2.0 | — |
 | **[Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb)** | v1.0.0 | 12 GB (not verified) | picture + speech or song → video with that sound · one person · 2 parts (10 s) or 3 (15 s) · no speed LoRA · Apache-2.0 | — |
 
 ### 🖼️ Image
@@ -153,11 +162,13 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Fibo 2.0 Edit Turbo · 12 GB](workflows/fibo/fibo2-edit-12gb)** | v1.1.0 | 12 GB | edit · prompt enhancer · non-commercial | — |
 | **[MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb)** | v2.1.1 | 12 GB | T2I · edit (1–2 pictures) · area edit (box / painted mask) · App mode | — |
 | **[Flux.2 Dev GGUF](workflows/flux/flux2-dev)** | v2.0.1 | 6 GB | T2I | [CivitAI](https://civitai.com/models/2508110) · [▶](https://www.youtube.com/watch?v=dcekWAbgDXg&list=PLG_da2oqTx7k) |
+| **[FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · photo look · guidance input · non-commercial model | — |
 | **[Qwen Image & Edit 2509](workflows/qwen/image-edit-2509)** | v2.0.1 | 4 GB | T2I · image edit | [CivitAI](https://civitai.com/models/2229874) · [HF](https://huggingface.co/The-frizzy1/Qwen-Image-Edit-2509-GGUF) · [▶](https://www.youtube.com/watch?v=NPni2ulov34&list=PLG_da2oqTx7k) |
 | **[Qwen Image 2.1 · 12 GB](workflows/qwen/image-2.1-12gb)** | v2.0.1 | 12 GB | T2I native 2K · turbo LoRA | [▶](https://www.youtube.com/watch?v=C5wZ2gU7j9E&list=PLG_da2oqTx7k) · [▶](https://www.youtube.com/watch?v=-yJvQ3lxWsE&list=PLG_da2oqTx7k) |
 | **[Qwen Image 2.1 Ultimate · 12 GB](workflows/qwen/image-2.1-ultimate-12gb)** | v2.1.1 | 12 GB | T2I · Turbo · edit · remove background · ControlNet pose / depth / edges | [▶](https://www.youtube.com/watch?v=N7X0QBZ_r9c&list=PLG_da2oqTx7k) |
 | **[Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb)** | v1.0.1 | 4 GB* | T2I · edit · RGBA | [▶](https://www.youtube.com/watch?v=DTleXeD74vs&list=PLG_da2oqTx7k) |
 | **[Z-Image Turbo GGUF](workflows/z-image/turbo)** | v1.0.1 | 4 GB | T2I (fast turbo) | [CivitAI](https://civitai.com/models/2561639) |
+| **[Z-Image Turbo ControlNet · 12 GB](workflows/z-image/turbo-controlnet-12gb)** | v1.0.0 | 12 GB (not verified) | picture + text → image · ControlNet edges / pose / depth picture · 8 steps · Apache-2.0 | — |
 | **[FireRed Image Edit 1.1](workflows/firered/image-edit-1.1)** | v1.0.0 | 12 GB (not verified) | edit · up to 3 pictures · Lightning 8-step · Apache-2.0 | — |
 | **[Bernini-R Image Edit](workflows/bernini/bernini-r)** | v1.0.0 | 12 GB (not verified) | edit · optional reference picture · Turbo switch (6 steps) · Apache-2.0 | — |
 | **[Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo switch (4 steps) · text in pictures · Apache-2.0 | — |
@@ -166,14 +177,17 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo (4 steps) · 20-step file with negative prompt · MIT | — |
 | **[Capybara Image Edit](workflows/capybara/image-edit)** | v1.0.0 | 12 GB (not verified) | edit · keeps the picture's shape · MIT | — |
 | **[Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5)** | v1.0.0 | 12 GB (not verified) | T2I · T2V (16-step) · I2V · MIT | — |
+| **[Mochi 1 Preview · 12 GB](workflows/mochi/mochi-1-12gb)** | v1.0.0 | 12 GB (not verified) | T2V 848x480 · 37 or 61 frames · fp8 · Apache-2.0 | — |
 | **[Anima](workflows/anima/anima)** | v1.0.0 | 12 GB (RTX 3060) | T2I anime / illustration · Turbo switch (8 steps) · non-commercial model | — |
 | **[SDXL](workflows/sdxl/sdxl)** | v1.0.0 | 12 GB (RTX 3060) | T2I · SDXL base 1.0 · one checkpoint file | — |
 | **[HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb)** | v1.0.1 | 12 GB (not verified) | T2I 2048x2048 · edit · Gemma 4 prompt rewrite · MIT | — |
 | **[Chroma1-HD](workflows/chroma/chroma)** | v1.0.0 | 12 GB (not verified) | T2I · real CFG + negative prompt · fp8 · Apache-2.0 | — |
+| **[Cosmos Predict2 2B · 12 GB](workflows/cosmos/predict2-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · I2V (848x480, 5.8 s) · NVIDIA Open Model License | — |
 | **[ERNIE-Image Turbo](workflows/ernie/ernie-image)** | v1.0.0 | 12 GB (not verified) | T2I · text in pictures · 8 steps · prompt enhancer · Apache-2.0 | — |
 | **[Stable Diffusion 3.5 Large](workflows/sd3.5/large)** | v1.0.0 | 12 GB (not verified) | T2I · SD3.5 Large fp8 · one checkpoint file · Stability AI Community License | — |
 | **[HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb)** | v1.0.0 | 12 GB (not verified) | T2I 2048x2048 · distilled fp8 · 8 steps · text in pictures · Tencent Hunyuan Community License | — |
 | **[Mage-Flow](workflows/mage/mage-flow)** | v1.0.0 | 12 GB (RTX 3060) | T2I · Mage-Flow 4B int8 · 20 steps · MIT | — |
+| **[Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Ideogram 4 int8 · in-graph JSON prompt rewrite · 20 steps · non-commercial | — |
 | **[Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb)** | v2.1.1 | 4 GB* | T2I · style reference · style LoRAs · Kroma | — |
 
 ### 🧊 3D
@@ -297,7 +311,7 @@ The_frizzy1-Workflows/
 │   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509
 │   ├── krea/              krea-2-ultimate-12gb
 │   ├── ming/              image-0.1-design-12gb
-│   ├── flux/              kontext · flux2-dev · flux3-klein-12gb
+│   ├── flux/              kontext · flux2-dev · flux3-klein-12gb · flux1-krea-dev-12gb
 │   ├── moss/              moss-image-12gb
 │   ├── fibo/              fibo2-edit-12gb
 │   ├── firered/           image-edit-1.1
@@ -307,7 +321,7 @@ The_frizzy1-Workflows/
 │   ├── ernie/             ernie-image
 │   ├── sd3.5/             large
 │   ├── bernini/           bernini-r
-│   ├── z-image/           turbo
+│   ├── z-image/           turbo · turbo-controlnet-12gb
 │   ├── scail/             scail2-character-swap-12gb
 │   ├── seedvr/            seedvr2-upscaler
 │   ├── story/             story-creator-12gb

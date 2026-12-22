@@ -1,0 +1,10 @@
+{
+  "workflow": "flux/flux1-krea-dev-12gb",
+  "files": [
+    {"name": "flux1-krea-dev_fp8_scaled.safetensors", "url": "https://huggingface.co/Comfy-Org/Flux-1-Krea-Dev/resolve/main/split_files/diffusion_models/flux1-krea-dev_fp8_scaled.safetensors", "dest": "diffusion_models", "required": true, "note": "FLUX.1 Krea [dev], fp8 scaled. 11.90 GB."},
+    {"name": "clip_l.safetensors", "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors", "dest": "text_encoders", "required": true, "note": "Text encoder CLIP-L. 0.25 GB."},
+    {"name": "t5xxl_fp8_e4m3fn_scaled.safetensors", "url": "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp8_e4m3fn_scaled.safetensors", "dest": "text_encoders", "required": true, "note": "Text encoder T5-XXL, fp8 scaled. 5.16 GB."},
+    {"name": "ae.safetensors", "url": "https://huggingface.co/Comfy-Org/Lumina-Image-2/resolve/main/split_files/vae/ae.safetensors", "dest": "vae", "required": true, "note": "FLUX VAE. 0.34 GB."}
+  ],
+  "nodes": []
+}
