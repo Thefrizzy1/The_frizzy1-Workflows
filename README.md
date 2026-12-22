@@ -81,6 +81,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Posters and text in pictures** with ERNIE-Image Turbo (8 steps, optional prompt enhancer, Apache-2.0) | [ERNIE-Image Turbo](workflows/ernie/ernie-image) | 12 GB target, not verified |
 | **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
 | **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
+| **Posters and lettering from a plain idea** with Ideogram 4 (9.3B, non-commercial): the workflow writes the JSON prompt the model needs itself | [Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb) | 12 GB target, not verified |
 | A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
 | A **dance video** from one picture and a piece of music, on the beat (Wan Dancer 14B, Apache-2.0, 5 to 30 s) | [Wan Dancer Music to Dance](workflows/wan2.2/dancer) | 12 GB target, not verified |
 | A **talking or singing video** from one picture and a sound clip, face, hands and body moving (Wan 2.2 S2V 14B, Apache-2.0, 10 or 15 s) | [Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
@@ -180,6 +181,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[ERNIE-Image Turbo](workflows/ernie/ernie-image)** | v1.0.0 | 12 GB (not verified) | T2I · text in pictures · 8 steps · prompt enhancer · Apache-2.0 | — |
 | **[Stable Diffusion 3.5 Large](workflows/sd3.5/large)** | v1.0.0 | 12 GB (not verified) | T2I · SD3.5 Large fp8 · one checkpoint file · Stability AI Community License | — |
 | **[Mage-Flow](workflows/mage/mage-flow)** | v1.0.0 | 12 GB (RTX 3060) | T2I · Mage-Flow 4B int8 · 20 steps · MIT | — |
+| **[Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Ideogram 4 int8 · in-graph JSON prompt rewrite · 20 steps · non-commercial | — |
 | **[Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb)** | v2.1.1 | 4 GB* | T2I · style reference · style LoRAs · Kroma | — |
 
 ### 🧊 3D
