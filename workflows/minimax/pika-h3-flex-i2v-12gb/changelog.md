@@ -1,5 +1,10 @@
 # Changelog - Pika H3 Flex · 12 GB
 
+## v3.0.1 (2026-12-20)
+- **Fix for ComfyUI 0.49:** the **Upscale** list had old choices there. Now it shows Off, RelayVSR 2x and Full HD 1088p again. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v3.0.0 moved to `source/`.
+
 ## v3.0.0 (2026-12-06)
 - **One workflow for every H3 mode:** `The_frizzy1_pika-h3-flex-12gb_v3.0.0.json` is my MiniMax H3 Ultimate graph (v2.6.0) with Pika's sampling in place of the MiniMax turbo LoRA: T2V, I2V, last frame, first + last frame, R2V, Multiframe, ControlNet (pose) and Extend, all with sound; Upscale Off / RelayVSR 2x / Full HD, Frame interpolation 2x (RIFE, beta), Sparse attention and your two LoRA slots. Core nodes only.
 - **Speed** dropdown: **Pika Flex (6 steps)** (default): the Flex LoRA for the mode's H3 model (`pika_h3_flex_fl2va_v1` or `pika_h3_flex_ref2va_v1`), Pika's 6-step sigma list, `lcm`, CFG 1. **Pika Flex Turbo (4 steps)**: the Turbo lite LoRAs, 4 steps `simple`, shift 6 (FL2VA) or 12 (Ref2VA) and 3 for the sound, `lcm`. The settings of my v2.1.0 files, and the same nodes as the two Pika choices of MiniMax H3 Ultimate v2.7.0.

@@ -1,4 +1,10 @@
 # Changelog — AI Influencer · 12 GB
+## v2.0.1 (2026-12-20)
+- **Fix for ComfyUI 0.49**, workflow 4 (MiniMax H3 Ultimate): it opened there with the older turbo LoRAs (v1.0 and v0.1), and its notes linked to those. Now it's v1.2 and v1.0 everywhere. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- Workflow 3 (Viggle Remake swap): the save name was an old one on 0.49. Now it saves in `AI influencer/` again.
+- Workflows 1 and 2 are unchanged (still v2.0.0).
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v2.0.0 of workflows 3 and 4 moved to `source/`.
 ## v2.0.0 (2026-12-01)
 - Every workflow is **one node** with every setting on it (pictures / clip on the left, the result on the right), like MiniMax H3 Image v2. App mode as before.
 - Workflows 1 and 2: inside unchanged; ComfyUI gets exactly the v1.0.0 graph.

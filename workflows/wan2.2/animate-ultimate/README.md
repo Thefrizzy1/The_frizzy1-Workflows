@@ -1,4 +1,4 @@
-# The_frizzy1 - Wan Animate Ultimate · 12 GB v2.0.1
+# The_frizzy1 - Wan Animate Ultimate · 12 GB v2.0.2
 
 <a href="https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU"><img src="https://img.youtube.com/vi/9idzB8mlYRY/mqdefault.jpg" width="400" alt="Watch the video"></a> <a href="https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU"><img src="https://img.youtube.com/vi/aqFdglMbcIU/mqdefault.jpg" width="400" alt="Watch the video"></a>
 
@@ -63,7 +63,7 @@ python scripts/frizzy.py doctor wan2.2/animate-ultimate --comfy "C:/path/to/Comf
 ## Installation
 1. Update ComfyUI to **0.37.4+**. Checked on ComfyUI 0.45.3: converts and validates (not GPU-tested on 0.45.3).
 2. Download the files in [downloads.md](downloads.md).
-3. Load `The_frizzy1_wan-animate-ultimate_v2.0.1.json`, pick a **MODE**, add your inputs, **Run**.
+3. Load `The_frizzy1_wan-animate-ultimate_v2.0.2.json`, pick a **MODE**, add your inputs, **Run**.
 
 If your models live in sub-folders (e.g. `diffusion_models/LTX-2.5/`), the loaders show red until you re-pick them once.
 
