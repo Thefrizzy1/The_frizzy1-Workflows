@@ -68,6 +68,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **Split a picture into transparent layers** (background + objects, PNG with alpha) with Qwen-Image-Layered (Apache-2.0) | [Qwen-Image-Layered](workflows/qwen/image-layered) | 12 GB target, not verified |
 | **Edit a picture with a written instruction**, keeping its shape, with Capybara v0.1 (MIT, Hunyuan Video 1.5 based) | [Capybara Image Edit](workflows/capybara/image-edit) | 12 GB target, not verified |
 | **Readable text in pictures, or an edit in 8 steps**, with LongCat-Image (6B, Apache-2.0) | [LongCat-Image · 12 GB](workflows/longcat/image-12gb) | 12 GB target, not verified |
+| **Text to image in 4 steps** up to 1440x1440 with Microsoft Lens Turbo, or 20 steps with a negative prompt (3.8B, MIT, research release) | [Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb) | 12 GB target, not verified |
 | **Kandinsky 5.0 Lite** (MIT): text to image, text to video, image to video | [Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5) | 12 GB target, not verified |
 | **Anime and illustration** images in 4 to 23 s on a 24 GB card (Anima Base v1.0 + Turbo switch, non-commercial model) | [Anima](workflows/anima/anima) | 12 GB (ran on an RTX 3060) |
 | **Text to image** with SDXL base 1.0 (one 6.94 GB file, 25 steps) | [SDXL](workflows/sdxl/sdxl) | 12 GB (ran on an RTX 3060) |
@@ -160,6 +161,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo switch (4 steps) · text in pictures · Apache-2.0 | — |
 | **[Qwen-Image-Layered](workflows/qwen/image-layered)** | v1.0.0 | 12 GB (not verified) | picture → RGBA layers (2 and 4 layers tested) · Apache-2.0 | — |
 | **[LongCat-Image · 12 GB](workflows/longcat/image-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · edit (Turbo, 8 steps) · text in pictures · Apache-2.0 | — |
+| **[Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo (4 steps) · 20-step file with negative prompt · MIT | — |
 | **[Capybara Image Edit](workflows/capybara/image-edit)** | v1.0.0 | 12 GB (not verified) | edit · keeps the picture's shape · MIT | — |
 | **[Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5)** | v1.0.0 | 12 GB (not verified) | T2I · T2V (16-step) · I2V · MIT | — |
 | **[Anima](workflows/anima/anima)** | v1.0.0 | 12 GB (RTX 3060) | T2I anime / illustration · Turbo switch (8 steps) · non-commercial model | — |
