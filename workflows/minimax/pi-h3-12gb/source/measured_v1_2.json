@@ -1,0 +1,1166 @@
+{
+ "date": "6 Dec 2026",
+ "v2_04": "46.7 s",
+ "v2_04_size": "864x480",
+ "v2_04_warm": "36.7 s",
+ "v2_09_vsr": "50.2 s",
+ "v2_09_vsr_size": "1280x736",
+ "v2_09_vsr_warm": "41.3 s",
+ "v4_09_vsr": "65.9 s",
+ "v4_09_vsr_size": "1280x736",
+ "v4_09_vsr_warm": "61.1 s",
+ "v4_start09_vsr": "65.4 s",
+ "v4_start09_vsr_size": "960x960",
+ "v4_start09_vsr_warm": "57.8 s",
+ "v4_35_vsr": "277.1 s",
+ "v4_35_vsr_size": "2560x1440",
+ "v4_35_vsr_warm": "270.8 s",
+ "v2_last04": "49.2 s",
+ "v2_last04_size": "864x480",
+ "v2_flf04": "50.0 s",
+ "v2_flf04_size": "640x640",
+ "runs": [
+  {
+   "label": "v120 2 steps 0.4",
+   "status": "success",
+   "run_s": 46.7,
+   "peak_gpu_mib": 11614,
+   "peak_comfy_ram_gib": 20.84,
+   "files": [
+    "pi-H3\\video_00028_.mp4"
+   ],
+   "when": "2026-12-06 00:51:09",
+   "probe": {
+    "file": "pi-H3\\video_00028_.mp4",
+    "w": 864,
+    "h": 480,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 2 steps 0.4 warm seed 43",
+   "status": "success",
+   "run_s": 36.7,
+   "peak_gpu_mib": 11625,
+   "peak_comfy_ram_gib": 21.87,
+   "files": [
+    "pi-H3\\video_00029_.mp4"
+   ],
+   "when": "2026-12-06 00:51:47",
+   "probe": {
+    "file": "pi-H3\\video_00029_.mp4",
+    "w": 864,
+    "h": 480,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 2 steps 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 50.2,
+   "peak_gpu_mib": 11596,
+   "peak_comfy_ram_gib": 21.7,
+   "files": [
+    "pi-H3\\video_00030_.mp4"
+   ],
+   "when": "2026-12-06 00:52:57",
+   "probe": {
+    "file": "pi-H3\\video_00030_.mp4",
+    "w": 1280,
+    "h": 736,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 2 steps 0.9 RelayVSR warm seed 43",
+   "status": "success",
+   "run_s": 41.3,
+   "peak_gpu_mib": 11616,
+   "peak_comfy_ram_gib": 23.26,
+   "files": [
+    "pi-H3\\video_00031_.mp4"
+   ],
+   "when": "2026-12-06 00:53:41",
+   "probe": {
+    "file": "pi-H3\\video_00031_.mp4",
+    "w": 1280,
+    "h": 736,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 65.9,
+   "peak_gpu_mib": 11605,
+   "peak_comfy_ram_gib": 21.42,
+   "files": [
+    "pi-H3\\video_00032_.mp4"
+   ],
+   "when": "2026-12-06 00:55:07",
+   "probe": {
+    "file": "pi-H3\\video_00032_.mp4",
+    "w": 1280,
+    "h": 736,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps 0.9 RelayVSR warm seed 43",
+   "status": "success",
+   "run_s": 61.1,
+   "peak_gpu_mib": 11655,
+   "peak_comfy_ram_gib": 22.78,
+   "files": [
+    "pi-H3\\video_00033_.mp4"
+   ],
+   "when": "2026-12-06 00:56:10",
+   "probe": {
+    "file": "pi-H3\\video_00033_.mp4",
+    "w": 1280,
+    "h": 736,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps start frame 0.9 RelayVSR",
+   "status": "success",
+   "run_s": 65.4,
+   "peak_gpu_mib": 11627,
+   "peak_comfy_ram_gib": 21.58,
+   "files": [
+    "pi-H3\\video_00034_.mp4"
+   ],
+   "when": "2026-12-06 00:57:38",
+   "probe": {
+    "file": "pi-H3\\video_00034_.mp4",
+    "w": 960,
+    "h": 960,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps start frame 0.9 RelayVSR warm seed 43",
+   "status": "success",
+   "run_s": 57.8,
+   "peak_gpu_mib": 11627,
+   "peak_comfy_ram_gib": 24.53,
+   "files": [
+    "pi-H3\\video_00035_.mp4"
+   ],
+   "when": "2026-12-06 00:58:37",
+   "probe": {
+    "file": "pi-H3\\video_00035_.mp4",
+    "w": 960,
+    "h": 960,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps 3.5 RelayVSR",
+   "status": "success",
+   "run_s": 277.1,
+   "peak_gpu_mib": 11632,
+   "peak_comfy_ram_gib": 23.59,
+   "files": [
+    "pi-H3\\video_00036_.mp4"
+   ],
+   "when": "2026-12-06 01:03:37",
+   "probe": {
+    "file": "pi-H3\\video_00036_.mp4",
+    "w": 2560,
+    "h": 1440,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 4 steps 3.5 RelayVSR warm seed 43",
+   "status": "success",
+   "run_s": 270.8,
+   "peak_gpu_mib": 11617,
+   "peak_comfy_ram_gib": 13.93,
+   "files": [
+    "pi-H3\\video_00037_.mp4"
+   ],
+   "when": "2026-12-06 01:08:14",
+   "probe": {
+    "file": "pi-H3\\video_00037_.mp4",
+    "w": 2560,
+    "h": 1440,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 2 steps end frame 0.4",
+   "status": "success",
+   "run_s": 49.2,
+   "peak_gpu_mib": 11604,
+   "peak_comfy_ram_gib": 20.32,
+   "files": [
+    "pi-H3\\video_00038_.mp4"
+   ],
+   "when": "2026-12-06 01:09:30",
+   "probe": {
+    "file": "pi-H3\\video_00038_.mp4",
+    "w": 864,
+    "h": 480,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  },
+  {
+   "label": "v120 2 steps start + end frame 0.4",
+   "status": "success",
+   "run_s": 50.0,
+   "peak_gpu_mib": 11617,
+   "peak_comfy_ram_gib": 20.67,
+   "files": [
+    "pi-H3\\video_00039_.mp4"
+   ],
+   "when": "2026-12-06 01:10:44",
+   "probe": {
+    "file": "pi-H3\\video_00039_.mp4",
+    "w": 640,
+    "h": 640,
+    "frames": 124,
+    "fps": 24.0,
+    "dur": 5.166688,
+    "audio": true
+   }
+  }
+ ],
+ "compare_1.0_vs_1.5_nvme": {
+  "date": "6 Dec 2026",
+  "disk_read_gb_during_matrix": {
+   "D": 0.03,
+   "C": 1539.66
+  },
+  "runs": [
+   {
+    "label": "nv15 1.0 2 steps 0.4",
+    "status": "success",
+    "run_s": 46.3,
+    "peak_gpu_mib": 11588,
+    "peak_comfy_ram_gib": 20.97,
+    "files": [
+     "pi-H3\\video_00018_.mp4"
+    ],
+    "when": "2026-12-06 00:10:56",
+    "probe": {
+     "file": "pi-H3\\video_00018_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 33,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 16.98
+    }
+   },
+   {
+    "label": "nv15 1.0 2 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 34.4,
+    "peak_gpu_mib": 11615,
+    "peak_comfy_ram_gib": 21.12,
+    "files": [
+     "pi-H3\\video_00019_.mp4"
+    ],
+    "when": "2026-12-06 00:11:32",
+    "probe": {
+     "file": "pi-H3\\video_00019_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 33,
+     "h3_init_s": 14,
+     "h3_final_s_per_it": 16.65
+    }
+   },
+   {
+    "label": "nv15 repeat 1.0 2 steps 0.4",
+    "status": "success",
+    "run_s": 47.0,
+    "peak_gpu_mib": 11578,
+    "peak_comfy_ram_gib": 20.7,
+    "files": [
+     "pi-H3\\video_00040_.mp4"
+    ],
+    "when": "2026-12-06 01:11:51",
+    "probe": {
+     "file": "pi-H3\\video_00040_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 34,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 17.4
+    }
+   },
+   {
+    "label": "nv15 repeat 1.0 2 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 36.4,
+    "peak_gpu_mib": 11627,
+    "peak_comfy_ram_gib": 20.74,
+    "files": [
+     "pi-H3\\video_00041_.mp4"
+    ],
+    "when": "2026-12-06 01:12:30",
+    "probe": {
+     "file": "pi-H3\\video_00041_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 34,
+     "h3_init_s": 16,
+     "h3_final_s_per_it": 17.04
+    }
+   },
+   {
+    "label": "nv15 1.5 2 steps 0.4",
+    "status": "success",
+    "run_s": 58.8,
+    "peak_gpu_mib": 11594,
+    "peak_comfy_ram_gib": 21.21,
+    "files": [
+     "pi-H3-1.5\\video_00015_.mp4"
+    ],
+    "when": "2026-12-06 00:12:52",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00015_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 35,
+     "h3_init_s": 25,
+     "h3_final_s_per_it": 18.0
+    }
+   },
+   {
+    "label": "nv15 1.5 2 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 34.0,
+    "peak_gpu_mib": 11637,
+    "peak_comfy_ram_gib": 21.23,
+    "files": [
+     "pi-H3-1.5\\video_00016_.mp4"
+    ],
+    "when": "2026-12-06 00:13:27",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00016_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 32,
+     "h3_init_s": 14,
+     "h3_final_s_per_it": 16.37
+    }
+   },
+   {
+    "label": "nv15 repeat 1.5 2 steps 0.4",
+    "status": "success",
+    "run_s": 47.2,
+    "peak_gpu_mib": 11627,
+    "peak_comfy_ram_gib": 20.91,
+    "files": [
+     "pi-H3-1.5\\video_00027_.mp4"
+    ],
+    "when": "2026-12-06 01:13:38",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00027_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 35,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 17.54
+    }
+   },
+   {
+    "label": "nv15 repeat 1.5 2 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 36.4,
+    "peak_gpu_mib": 11628,
+    "peak_comfy_ram_gib": 20.84,
+    "files": [
+     "pi-H3-1.5\\video_00028_.mp4"
+    ],
+    "when": "2026-12-06 01:14:16",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00028_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 34,
+     "h3_init_s": 16,
+     "h3_final_s_per_it": 17.01
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 0.4",
+    "status": "success",
+    "run_s": 74.0,
+    "peak_gpu_mib": 11601,
+    "peak_comfy_ram_gib": 20.88,
+    "files": [
+     "pi-H3\\video_00020_.mp4"
+    ],
+    "when": "2026-12-06 00:15:01",
+    "probe": {
+     "file": "pi-H3\\video_00020_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 59,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 16.35
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 63.3,
+    "peak_gpu_mib": 11603,
+    "peak_comfy_ram_gib": 21.1,
+    "files": [
+     "pi-H3\\video_00021_.mp4"
+    ],
+    "when": "2026-12-06 00:16:07",
+    "probe": {
+     "file": "pi-H3\\video_00021_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 59,
+     "h3_init_s": 15,
+     "h3_final_s_per_it": 16.42
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 0.4",
+    "status": "success",
+    "run_s": 74.1,
+    "peak_gpu_mib": 11633,
+    "peak_comfy_ram_gib": 20.93,
+    "files": [
+     "pi-H3-1.5\\video_00017_.mp4"
+    ],
+    "when": "2026-12-06 00:17:41",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00017_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 60,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 16.5
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 0.4 warm seed 43",
+    "status": "success",
+    "run_s": 63.9,
+    "peak_gpu_mib": 11625,
+    "peak_comfy_ram_gib": 21.11,
+    "files": [
+     "pi-H3-1.5\\video_00018_.mp4"
+    ],
+    "when": "2026-12-06 00:18:47",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00018_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 59,
+     "h3_init_s": 15,
+     "h3_final_s_per_it": 16.48
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 66.5,
+    "peak_gpu_mib": 11609,
+    "peak_comfy_ram_gib": 21.13,
+    "files": [
+     "pi-H3\\video_00022_.mp4"
+    ],
+    "when": "2026-12-06 00:20:14",
+    "probe": {
+     "file": "pi-H3\\video_00022_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 34,
+     "h3_init_s": 12,
+     "h3_final_s_per_it": 9.2
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 63.8,
+    "peak_gpu_mib": 11624,
+    "peak_comfy_ram_gib": 21.26,
+    "files": [
+     "pi-H3\\video_00023_.mp4"
+    ],
+    "when": "2026-12-06 00:21:19",
+    "probe": {
+     "file": "pi-H3\\video_00023_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 37,
+     "h3_init_s": 11,
+     "h3_final_s_per_it": 9.17
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 66.9,
+    "peak_gpu_mib": 11633,
+    "peak_comfy_ram_gib": 20.79,
+    "files": [
+     "pi-H3-1.5\\video_00019_.mp4"
+    ],
+    "when": "2026-12-06 00:22:46",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00019_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 33,
+     "h3_init_s": 13,
+     "h3_final_s_per_it": 9.16
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 56.0,
+    "peak_gpu_mib": 11716,
+    "peak_comfy_ram_gib": 22.42,
+    "files": [
+     "pi-H3-1.5\\video_00020_.mp4"
+    ],
+    "when": "2026-12-06 00:23:44",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00020_.mp4",
+     "w": 1280,
+     "h": 736,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 33,
+     "h3_init_s": 10,
+     "h3_final_s_per_it": 9.1
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps start frame 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 63.8,
+    "peak_gpu_mib": 11593,
+    "peak_comfy_ram_gib": 20.64,
+    "files": [
+     "pi-H3\\video_00024_.mp4"
+    ],
+    "when": "2026-12-06 00:25:10",
+    "probe": {
+     "file": "pi-H3\\video_00024_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 33,
+     "h3_init_s": 12,
+     "h3_final_s_per_it": 9.15
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps start frame 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 55.8,
+    "peak_gpu_mib": 11619,
+    "peak_comfy_ram_gib": 20.56,
+    "files": [
+     "pi-H3\\video_00025_.mp4"
+    ],
+    "when": "2026-12-06 00:26:08",
+    "probe": {
+     "file": "pi-H3\\video_00025_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 33,
+     "h3_init_s": 10,
+     "h3_final_s_per_it": 9.06
+    }
+   },
+   {
+    "label": "nv15 repeat 1.0 4 steps start frame 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 66.1,
+    "peak_gpu_mib": 11601,
+    "peak_comfy_ram_gib": 21.33,
+    "files": [
+     "pi-H3\\video_00042_.mp4"
+    ],
+    "when": "2026-12-06 01:15:44",
+    "probe": {
+     "file": "pi-H3\\video_00042_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 35,
+     "h3_init_s": 13,
+     "h3_final_s_per_it": 9.65
+    }
+   },
+   {
+    "label": "nv15 repeat 1.0 4 steps start frame 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 56.9,
+    "peak_gpu_mib": 11620,
+    "peak_comfy_ram_gib": 23.13,
+    "files": [
+     "pi-H3\\video_00043_.mp4"
+    ],
+    "when": "2026-12-06 01:16:43",
+    "probe": {
+     "file": "pi-H3\\video_00043_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 34,
+     "h3_init_s": 11,
+     "h3_final_s_per_it": 9.45
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps start frame 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 75.8,
+    "peak_gpu_mib": 11727,
+    "peak_comfy_ram_gib": 20.64,
+    "files": [
+     "pi-H3-1.5\\video_00021_.mp4"
+    ],
+    "when": "2026-12-06 00:27:45",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00021_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 33,
+     "h3_init_s": 24,
+     "h3_final_s_per_it": 9.17
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps start frame 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 54.9,
+    "peak_gpu_mib": 11593,
+    "peak_comfy_ram_gib": 22.4,
+    "files": [
+     "pi-H3-1.5\\video_00022_.mp4"
+    ],
+    "when": "2026-12-06 00:28:42",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00022_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 34,
+     "h3_init_s": 10,
+     "h3_final_s_per_it": 9.22
+    }
+   },
+   {
+    "label": "nv15 repeat 1.5 4 steps start frame 0.9 RelayVSR",
+    "status": "success",
+    "run_s": 65.7,
+    "peak_gpu_mib": 11619,
+    "peak_comfy_ram_gib": 21.12,
+    "files": [
+     "pi-H3-1.5\\video_00029_.mp4"
+    ],
+    "when": "2026-12-06 01:18:11",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00029_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 35,
+     "h3_init_s": 13,
+     "h3_final_s_per_it": 9.45
+    }
+   },
+   {
+    "label": "nv15 repeat 1.5 4 steps start frame 0.9 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 58.5,
+    "peak_gpu_mib": 11625,
+    "peak_comfy_ram_gib": 24.22,
+    "files": [
+     "pi-H3-1.5\\video_00030_.mp4"
+    ],
+    "when": "2026-12-06 01:19:11",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00030_.mp4",
+     "w": 960,
+     "h": 960,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 35,
+     "h3_init_s": 10,
+     "h3_final_s_per_it": 9.58
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 3.5 RelayVSR",
+    "status": "success",
+    "run_s": 274.2,
+    "peak_gpu_mib": 11615,
+    "peak_comfy_ram_gib": 23.1,
+    "files": [
+     "pi-H3\\video_00026_.mp4"
+    ],
+    "when": "2026-12-06 00:33:37",
+    "probe": {
+     "file": "pi-H3\\video_00026_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 182,
+     "h3_init_s": 48,
+     "h3_final_s_per_it": 49.09
+    }
+   },
+   {
+    "label": "nv15 1.0 4 steps 3.5 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 274.2,
+    "peak_gpu_mib": 11619,
+    "peak_comfy_ram_gib": 13.08,
+    "files": [
+     "pi-H3\\video_00027_.mp4"
+    ],
+    "when": "2026-12-06 00:38:16",
+    "probe": {
+     "file": "pi-H3\\video_00027_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 182,
+     "h3_init_s": 50,
+     "h3_final_s_per_it": 49.17
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 3.5 RelayVSR",
+    "status": "success",
+    "run_s": 288.5,
+    "peak_gpu_mib": 11620,
+    "peak_comfy_ram_gib": 24.63,
+    "files": [
+     "pi-H3-1.5\\video_00023_.mp4"
+    ],
+    "when": "2026-12-06 00:43:31",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00023_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 184,
+     "h3_init_s": 48,
+     "h3_final_s_per_it": 49.4
+    }
+   },
+   {
+    "label": "nv15 1.5 4 steps 3.5 RelayVSR warm seed 43",
+    "status": "success",
+    "run_s": 268.6,
+    "peak_gpu_mib": 11629,
+    "peak_comfy_ram_gib": 13.26,
+    "files": [
+     "pi-H3-1.5\\video_00024_.mp4"
+    ],
+    "when": "2026-12-06 00:48:02",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00024_.mp4",
+     "w": 2560,
+     "h": 1440,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 4,
+     "h3_bar_s": 183,
+     "h3_init_s": 49,
+     "h3_final_s_per_it": 49.42
+    }
+   },
+   {
+    "label": "nv15 1.5 2 steps 0.4 short prompt",
+    "status": "success",
+    "run_s": 46.8,
+    "peak_gpu_mib": 11616,
+    "peak_comfy_ram_gib": 20.24,
+    "files": [
+     "pi-H3-1.5\\video_00025_.mp4"
+    ],
+    "when": "2026-12-06 00:49:12",
+    "probe": {
+     "file": "pi-H3-1.5\\video_00025_.mp4",
+     "w": 864,
+     "h": 480,
+     "frames": 124,
+     "fps": 24.0,
+     "dur": 5.166688,
+     "audio": true
+    },
+    "log_split": {
+     "h3_steps": 2,
+     "h3_bar_s": 35,
+     "h3_init_s": 18,
+     "h3_final_s_per_it": 17.51
+    }
+   }
+  ],
+  "p10_2_04": "46.3 s",
+  "p10_2_04_warm": "34.4 s",
+  "p10_2_04_r": "47.0 s",
+  "p10_2_04_r_warm": "36.4 s",
+  "p15_2_04": "58.8 s",
+  "p15_2_04_warm": "34.0 s",
+  "p15_2_04_r": "47.2 s",
+  "p15_2_04_r_warm": "36.4 s",
+  "p10_4_04": "74.0 s",
+  "p10_4_04_warm": "63.3 s",
+  "p15_4_04": "74.1 s",
+  "p15_4_04_warm": "63.9 s",
+  "p10_4_09_vsr": "66.5 s",
+  "p10_4_09_vsr_warm": "63.8 s",
+  "p15_4_09_vsr": "66.9 s",
+  "p15_4_09_vsr_warm": "56.0 s",
+  "p10_4_start09_vsr": "63.8 s",
+  "p10_4_start09_vsr_warm": "55.8 s",
+  "p10_4_start09_vsr_r": "66.1 s",
+  "p10_4_start09_vsr_r_warm": "56.9 s",
+  "p15_4_start09_vsr": "75.8 s",
+  "p15_4_start09_vsr_warm": "54.9 s",
+  "p15_4_start09_vsr_r": "65.7 s",
+  "p15_4_start09_vsr_r_warm": "58.5 s",
+  "p10_4_35_vsr": "274.2 s",
+  "p10_4_35_vsr_warm": "274.2 s",
+  "p15_4_35_vsr": "288.5 s",
+  "p15_4_35_vsr_warm": "268.6 s",
+  "p15_2_04_short": "46.8 s",
+  "p15_2_04_short_warm": "35.9 s",
+  "warm_diff_s_1.5_minus_1.0": {
+   "2_04": -0.4,
+   "4_04": 0.6,
+   "4_09_vsr": -7.8,
+   "4_start09_vsr": -0.9,
+   "4_35_vsr": -5.6
+  },
+  "first_diff_s_1.5_minus_1.0": {
+   "2_04": 12.5,
+   "4_04": 0.1,
+   "4_09_vsr": 0.4,
+   "4_start09_vsr": 12.0,
+   "4_35_vsr": 14.3
+  },
+  "same_job_twice": [
+   [
+    "p10 2_04 first",
+    46.3,
+    47.0
+   ],
+   [
+    "p10 2_04 warm",
+    34.4,
+    36.4
+   ],
+   [
+    "p15 2_04 first",
+    58.8,
+    47.2
+   ],
+   [
+    "p15 2_04 warm",
+    34.0,
+    36.4
+   ],
+   [
+    "p15 2_04 first vs v1.2.0",
+    58.8,
+    46.7
+   ],
+   [
+    "p15 2_04 warm vs v1.2.0",
+    34.0,
+    36.7
+   ],
+   [
+    "p15 4_09_vsr first vs v1.2.0",
+    66.9,
+    65.9
+   ],
+   [
+    "p15 4_09_vsr warm vs v1.2.0",
+    56.0,
+    61.1
+   ],
+   [
+    "p10 4_start09_vsr first",
+    63.8,
+    66.1
+   ],
+   [
+    "p10 4_start09_vsr warm",
+    55.8,
+    56.9
+   ],
+   [
+    "p15 4_start09_vsr first",
+    75.8,
+    65.7
+   ],
+   [
+    "p15 4_start09_vsr warm",
+    54.9,
+    58.5
+   ],
+   [
+    "p15 4_start09_vsr first vs v1.2.0",
+    75.8,
+    65.4
+   ],
+   [
+    "p15 4_start09_vsr warm vs v1.2.0",
+    54.9,
+    57.8
+   ],
+   [
+    "p15 4_35_vsr first vs v1.2.0",
+    288.5,
+    277.1
+   ],
+   [
+    "p15 4_35_vsr warm vs v1.2.0",
+    268.6,
+    270.8
+   ]
+  ],
+  "h3_bar_diff_s_1.5_minus_1.0": [
+   2,
+   -1,
+   1,
+   0,
+   -1,
+   -4,
+   0,
+   1,
+   2,
+   1
+  ]
+ },
+ "speed_line": "pi-H3 1.5 against 1.0, the same jobs on the NVMe: warm −7.8 s to +0.6 s, first runs the same when repeated. Same speed. First run = after unloading everything, includes loading the models."
+}

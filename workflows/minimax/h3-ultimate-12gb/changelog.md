@@ -1,4 +1,28 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v2.7.1 (2026-12-20)
+- **Fix for ComfyUI 0.49:** v2.7.0 opened there with Megapixels 0.4, Upscale off and the older turbo LoRAs (v1.0 and v0.1). Now it opens with 0.9, RelayVSR 2x and the turbo LoRAs v1.2 and v1.0. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- README: clearer text about the `adaln_proj` lines in the ComfyUI window.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v2.7.0 moved to `source/`.
+## v2.7.0 (2026-12-06)
+- **Speed** dropdown in place of the Turbo switch: **MiniMax turbo LoRA** (default, v2.6.0's Turbo on), **Pika Flex (6 steps)**, **Pika Flex Turbo (4 steps)** or **None** (20 steps, v2.6.0's Turbo off). Picking Pika sets up the Pika LoRA for the mode's H3 model (FL2VA or Ref2VA), Pika's 6-step sigma list or 4 steps `simple` with shift 6 / 12, and the `lcm` sampler, from my Pika H3 Flex v2.1.0 files. The Pika LoRA replaces the turbo LoRA (no stacking). Lazy switches: only the chosen files load. Core nodes only.
+- Same video: MiniMax turbo = v2.6.0 at the same seed (T2V and R2V, frame-identical, same sound); Pika Flex and Pika Flex Turbo = the Pika H3 Flex v2.1.0 files (T2V and R2V).
+- Both Pika choices ran in all 8 modes. Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s), T2V 1280x736 with RelayVSR 2x: MiniMax turbo 110.4 s / 99.3 s, Pika Flex 89.8 s / 80.7 s, Pika Flex Turbo 72.1 s / 61.9 s, None 179.4 s (first run / again). Every mode and speed in the README.
+- Four new loaders (Pika LoRAs, 4.6 GB), checked in every mode: downloads.md and the Downloads note list them.
+- Notes and README: the Speed choices, the new NVMe time table, a link to the pi-H3 beta (this workflow + pi-H3, needs ComfyUI-piFlow). The hard-disk tip is gone (every time is on the NVMe now).
+- v2.6.0 kept in `source/`.
+## v2.6.0 (2026-12-05)
+- **Upscale** dropdown (was Full HD): Off / **RelayVSR 2x (default)** / Full HD 1088p. **Megapixels is always the size you get.** With RelayVSR 2x, H3 makes the video at half the width and height (rounded up to its 32 px grid), RelayVSR 2x (LightX2V int8, 1 step, core RelayVSR nodes) doubles it and a centre crop of at most 32 px gives your size. Opens at **Megapixels 0.9 = 1280x736 from a 640x384 draft**: 116.0 s on the RTX 3060, against 418.6 s for 1280x736 made by H3 itself.
+- **Frame interpolation 2x, RIFE (beta)**: core `Load Frame Interpolation Model` + `Run Frame Interpolation Model` with Comfy-Org's `rife_v4.25.safetensors` (22.7 MB): 24 fps in, 48 fps out, same sound, after every mode and Upscale option. Off by default. Adds 11.8 s at 1280x736.
+- **Sparse attention, Sol**: core `Model Sparse Attention` (sol-attn, tau 1.3, from 20 % of the steps) on the H3 model. Off by default. 1280x736 without Upscale: 338.1 s instead of 418.6 s.
+- **Reference sound** (`<Audio 1>`): a bypassed Load Audio wired to H3's core standalone reference audio, for R2V, Multiframe and ControlNet.
+- **Fix: a first frame keeps its own shape.** The size comes from the picture at your Megapixels and the picture is centre-cropped to the size H3 makes. Up to v2.5.0 `MiniMax H3 Image to Video` stretched it to the Aspect ratio size although the label said the shape was kept.
+- **Inputs, modes and output** note beside the 9 inputs: what each input is, that it starts bypassed and how to switch it on (Ctrl+B), which mode uses it, every mode, and what comes out where. How to use: every setting, both time tables, tips. Downloads note: RelayVSR, RIFE, w6a8.
+- Fixed stale notes: Full HD was "not run on a 12 GB card yet" (it ran in v2.5.0: 718.5 s) and "ComfyUI 0.44 or newer" (needs 0.47).
+- New required files (ComfyUI checks every loader): the two RelayVSR files (5.3 GB) and the RIFE model (22.7 MB).
+- README troubleshooting: the "ERROR lora ... adaln_proj ... '[96768, 8]'" log lines are harmless (the fl2v turbo v1.2 LoRA carries weights for the full model's adaln input; the pruned files skip them). Every v2.5.0 and v2.6.0 time was measured with them.
+- Tested on the RTX 3060 12 GB (ComfyUI 0.47.0, `--use-ck-attention`, models on an NVMe SSD, 5 s), through the ComfyUI frontend export: T2V 1280x736 with RelayVSR 2x 116.0 s, Upscale Off 418.6 s, Sparse attention 338.1 s, Frame interpolation +11.8 s, 864x480 Off 170.3 s (first run after starting ComfyUI). I2V 112.8 s, last frame 112.6 s, first + last 124.7 s, R2V 82.0 s, R2V + sound reference 86.9 s, Multiframe 87.3 s, ControlNet 204.4 s, Extend 126.4 s, 3.5 MP 493.6 s, Full HD 721.6 s.
+- v2.5.0 kept in `source/`.
 ## v2.5.0 (2026-12-01)
 - Newer turbo LoRAs from lightx2v/Minimax-h3-Turbo: **fl2v turbo 8-step v1.2** (was Comfy-Org v1.0) and **ref2v turbo 4-step v1.0** (was Comfy-Org v0.1). Same steps (8 / 4). The two "Your LoRA" slots point at the new fl2v file by default (strength 0 = not loaded).
 - App mode: First frame, Last frame, Mode, Prompt, Length, Aspect ratio, Megapixels, Turbo, Seed, Full HD. Labels say the maths: 24 fps rounded up to 17k + 5 frames; megapixels to sides on a 32 px grid.

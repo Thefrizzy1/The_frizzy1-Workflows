@@ -60,7 +60,7 @@ only — every model keeps its own license. Not legal advice: open the card befo
 | Ming Image 0.1 | MIT |
 | Pixal3D · TRELLIS.2 · BiRefNet · MoGe · SDPose | MIT |
 | Lotus (depth) | Apache-2.0 |
-| MiniMax H3 (+ Viggle-Animate finetune) | MiniMax H3 Community License Agreement (its own terms; the standard grant excludes some territories — read it) |
+| MiniMax H3 (+ Viggle-Animate finetune) | [MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (2 Aug 2026, read 5 Dec 2026): free, also commercially, but it does **not** cover use in the EU, the UK, South Korea or the USA; written permission above 20 million USD yearly revenue; a commercial product must show "MiniMax H3"; outputs may not be used to improve other AI models |
 | LTX-2 / LTX-2.3 / LTX 2.5 | LTX-2 Community License Agreement (LTX 2.5 is gated: accept the terms on the model page) |
 | Krea 2 / Kroma | Krea 2 Community License |
 | Hunyuan Video | Tencent Hunyuan Community License |

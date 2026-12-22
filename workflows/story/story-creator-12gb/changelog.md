@@ -1,5 +1,10 @@
 # Changelog - Story Creator · 12 GB
 
+## v1.4.2 (2026-12-20)
+- **Fix for ComfyUI 0.49:** five text templates still had the old letters there (`{n}`, `{s}`, `{t}`), the ones that gave `StringFormat: KeyError 'n'` before v1.4.1. Now they have the right ones. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v1.4.1 moved to `source/`.
+
 ## v1.4.1 - 2026-11-14
 - **Fix:** v1.4.0 failed at once with `StringFormat: KeyError 'n'`. Five Format Text nodes had lost their input wires when the
   file was saved (story writer, story world, the two narrator passes, the dialogue prompt). Re-wired to Number of scenes,

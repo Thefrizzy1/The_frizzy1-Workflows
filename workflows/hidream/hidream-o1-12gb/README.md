@@ -1,4 +1,4 @@
-# The_frizzy1 — HiDream-O1-Image · 12 GB v1.0.0
+# The_frizzy1 — HiDream-O1-Image · 12 GB v1.0.1
 
 > HiDream-O1-Image (8B, MIT): text to image at 2048x2048, or edit your picture with a short instruction. Gemma 4 can rewrite the prompt first. Core ComfyUI nodes only.
 
@@ -78,7 +78,7 @@ None.
 ## Installation
 1. Update ComfyUI (0.45.3 is the tested version).
 2. Download the two files ([downloads.md](downloads.md), or the Downloads note inside the workflow).
-3. Load `The_frizzy1_hidream-o1-12gb_v1.0.0.json`, write your prompt in group 1, press **Run**. Keep a picture in the **Picture to edit** loader, also for text to image (`example.png` from ComfyUI is preset; ComfyUI refuses the run if the loader's file is missing).
+3. Load `The_frizzy1_hidream-o1-12gb_v1.0.1.json`, write your prompt in group 1, press **Run**. Keep a picture in the **Picture to edit** loader, also for text to image (`example.png` from ComfyUI is preset; ComfyUI refuses the run if the loader's file is missing).
 
 ## Recommended settings
 | Setting | Value | Notes |
