@@ -12,7 +12,7 @@
 | **Tasks** | Text → Image · Edit · Multi-reference (up to 4 here) · Bounding boxes · Low-VRAM edit (one photo) |
 | **Needs** | 12 GB VRAM · 32 GB system RAM (ComfyUI peaked at 4.1 GB) · ComfyUI **0.41+** |
 | **Tested on** | Text to image v2.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3. v1.0.x files: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · sage attention. Low-VRAM edit file (v1.1.0): RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0, and RTX PRO 4000 Blackwell 24 GB capped to 6, 8 and 12 GiB budgets · 64 GB RAM · ComfyUI 0.45.3 |
-| **ComfyUI 0.45.3** | The text to image file (v2.0.0) and the low-VRAM edit file ran on 0.45.3. The edit file (v1.0.2: notes changed only since v1.0.1) was not run on 0.45.3. All nodes are core in 0.45.3. |
+| **ComfyUI 0.45.3** | The text to image file (v2.0.0) and the low-VRAM edit file ran on 0.45.3. The edit file (v1.0.3: same nodes and settings as v1.0.1) was not run on 0.45.3. All nodes are core in 0.45.3. |
 | **YouTube explainer** | (no video yet) |
 | **License** | Workflow: MIT · FLUX 3 Image Klein: FLUX Kommunity License |
 
@@ -20,7 +20,7 @@
 1. Update ComfyUI to **0.41 or newer** (FLUX 3 Image support; no custom nodes).
 2. Accept BFL's terms on Hugging Face, then download the 4 files in [downloads.md](downloads.md).
 3. Text to image: load `The_frizzy1_flux3-klein-t2i-12gb_v2.0.0.json`, write your prompt, **Run**.
-4. Editing: load `The_frizzy1_flux3-klein-edit-12gb_v1.0.2.json`, load your photo as image 1 (and a reference as image 2), say what to change, **Run**.
+4. Editing: load `The_frizzy1_flux3-klein-edit-12gb_v1.0.3.json`, load your photo as image 1 (and a reference as image 2), say what to change, **Run**.
 5. 6 or 8 GB card, or no room for the upsampler: download flux3-image-klein-int8-convrot, qwen3vl_4b_int8_convrot and flux2-vae (skip the upsampler), load `The_frizzy1_flux3-klein-edit-lowvram_v1.1.0.json`, load your photo, write the whole instruction, **Run**.
 
 ## Preview
@@ -47,7 +47,7 @@
 | File | What it does |
 |---|---|
 | `The_frizzy1_flux3-klein-t2i-12gb_v2.0.0.json` | Text to image, optional bounding boxes |
-| `The_frizzy1_flux3-klein-edit-12gb_v1.0.2.json` | Edit image 1, add images 2 to 4 as references (3 and 4 are muted, Ctrl+M to use them) |
+| `The_frizzy1_flux3-klein-edit-12gb_v1.0.3.json` | Edit image 1, add images 2 to 4 as references (3 and 4 are muted, Ctrl+M to use them) |
 | `The_frizzy1_flux3-klein-edit-lowvram_v1.1.0.json` | Edit one photo, no prompt upsampler, 3 files (11.0 GB). For 6 to 8 GB cards. Flat graph, App mode inputs set (not run from App mode) |
 
 The text to image file (v2.0.0) is BFL's official int8 graph in one node: prompt, shape, megapixels, upsampler on/off, seed and steps on

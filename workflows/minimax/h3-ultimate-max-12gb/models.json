@@ -1,0 +1,169 @@
+{
+  "workflow": "minimax/h3-ultimate-max-12gb",
+  "files": [
+    {
+      "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "MiniMax H3 FL2VA, pruned int8 convrot. 21.0 GB"
+    },
+    {
+      "name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed pi-H3 2 steps: pi-H3 1.5 2-step DWD adapter, int8 convrot. 2.2 GB"
+    },
+    {
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Qwen3-VL 32B text encoder for H3, NVFP4 AWQ. 15.7 GB"
+    },
+    {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "H3 video VAE (encodes the start / end frame). 2.8 GB"
+    },
+    {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "H3 audio VAE. 0.6 GB"
+    },
+    {
+      "name": "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "Speed pi-H3 4 steps (the default): the pi-H3 1.5 4-step adapter. 2.2 GB"
+    },
+    {
+      "name": "steppe_h3_video_259M_4step.safetensors",
+      "url": "https://huggingface.co/TensorForger/Steppe-H3-Video/resolve/main/steppe_h3_video_259M_4step.safetensors",
+      "dest": "latent_upscale_models",
+      "required": true,
+      "note": "Upscale Steppe 2x (the default). 0.52 GB"
+    },
+    {
+      "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "Upscale with RelayVSR 2x: RelayVSR x2 model. 5.2 GB"
+    },
+    {
+      "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+      "dest": "vae",
+      "required": false,
+      "note": "Upscale with RelayVSR 2x: RelayVSR x2 Flash decoder. 0.13 GB"
+    },
+    {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "R2V, Multiframe, ControlNet (H3 Ref2VA, pruned int8 convrot). 21.0 GB"
+    },
+    {
+      "name": "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed MiniMax turbo: LightX2V FL2VA turbo LoRA. 2.1 GB"
+    },
+    {
+      "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed MiniMax turbo: LightX2V Ref2VA turbo LoRA. 2.0 GB"
+    },
+    {
+      "name": "pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_fl2va_v1_bf16.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed Pika Flex: Pika Flex FL2VA LoRA (official, 6 steps). 2.0 GB"
+    },
+    {
+      "name": "pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/pika_h3_flex_ref2va_v1_bf16.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed Pika Flex: Pika Flex Ref2VA LoRA (official, 6 steps). 2.0 GB"
+    },
+    {
+      "name": "pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_fl2va_lite_r32.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed Pika Flex Turbo: FL2VA lite LoRA (4 steps). 0.31 GB"
+    },
+    {
+      "name": "pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA/resolve/main/pika_h3_flex_turbo_4step_ref2va_lite_r32.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Speed Pika Flex Turbo: Ref2VA lite LoRA (4 steps). 0.31 GB"
+    },
+    {
+      "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "dest": "model_patches",
+      "required": false,
+      "note": "ControlNet mode (Fun ControlNet Union). 2.3 GB"
+    },
+    {
+      "name": "sdpose_wholebody_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors",
+      "dest": "checkpoints",
+      "required": false,
+      "note": "ControlNet mode (SDPose pose reader). 1.9 GB"
+    },
+    {
+      "name": "rt_detr_v4-x-hgnet_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "ControlNet mode (RT-DETR person finder). 0.1 GB"
+    },
+    {
+      "name": "rife_v4.25.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
+      "dest": "frame_interpolation",
+      "required": false,
+      "note": "Frame interpolation 2x (RIFE 4.25). 0.02 GB"
+    },
+    {
+      "name": "minimax_H3_Ripple-v1.safetensors",
+      "url": "https://huggingface.co/WepeNerd/H3_Ripple/resolve/main/minimax_H3_Ripple-v1.safetensors",
+      "dest": "loras",
+      "required": false,
+      "note": "Ripple mode (also needs the Pika Flex FL2VA LoRA). 0.30 GB"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "ComfyUI-piFlow",
+      "git": "https://github.com/Lakonik/ComfyUI-piFlow",
+      "min_version": "1.4.3"
+    },
+    {
+      "name": "ComfyUI-Steppe",
+      "git": "https://github.com/TensorForger/ComfyUI-Steppe",
+      "min_version": "1.4.1"
+    },
+    {
+      "name": "ComfyUI-WepeNerd",
+      "git": "https://github.com/WepeNerd/ComfyUI-WepeNerd",
+      "min_version": "0.2.0"
+    }
+  ]
+}

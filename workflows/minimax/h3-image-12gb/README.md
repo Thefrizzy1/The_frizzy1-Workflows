@@ -1,6 +1,6 @@
-# The_frizzy1 - MiniMax H3 Image · 12 GB v2.1.0
+# the_frizzy1 - MiniMax H3 Image · 12 GB v2.1.1
 
-> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on this 32 GB PC, read from a hard disk, they took 312 to 640 s, so the 12 GB files stay the default.
+> MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.1: clearer notes, same nodes and settings. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on this 32 GB PC, read from a hard disk, they took 312 to 640 s, so the 12 GB files stay the default.
 
 | | |
 |---|---|
@@ -8,10 +8,10 @@
 | **Tasks** | T2I · edit (1 or 2 pictures) · area edit (box or painted mask) |
 | **Min VRAM** | 12 GB. All three ran on an RTX 3060 12 GB: text to image 11.2 to 11.5 GiB (whole card), edit and area edit 11.3 to 11.5 GiB, even at 16 MP |
 | **System RAM** | 32 GB is the minimum: on the RTX 3060 PC (32 GB) the edits took the whole PC up to 31.9 GiB, ComfyUI alone up to 19.7 GiB. 16 GB not tested |
-| **Tested on** | All three v2.1.0 files: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0. The v2.0.0 files (now in `source/`): the same PC on ComfyUI 0.45.3. The v1.0.0 files (now in `source/`): RTX PRO 4000 Blackwell 24 GB · 64 GB RAM, with and without `--reserve-vram` budgets |
+| **Tested on** | All three v2.1.0 files: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (v2.1.1 only changes the notes). The v2.0.0 files (now in `source/`): the same PC on ComfyUI 0.45.3. The v1.0.0 files (now in `source/`): RTX PRO 4000 Blackwell 24 GB · 64 GB RAM, with and without `--reserve-vram` budgets |
 | **CivitAI** | Not published |
 | **Hugging Face** | [The-frizzy1/The_frizzy1-Workflows](https://huggingface.co/The-frizzy1/The_frizzy1-Workflows/tree/main/workflows/minimax/h3-image-12gb) |
-| **YouTube explainer** | Not published |
+| **YouTube** | [MiniMax H3 Image Edit at 4K on 12GB VRAM: I Tested It on My Real Photos](https://www.youtube.com/watch?v=YhjCuyVnua8) |
 | **License** | Workflows: MIT · MiniMax H3 Image: [MiniMax-H3-Image Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE): **does not cover use in the EU, the UK, South Korea or the USA** (see Known issues) |
 
 ## Preview
@@ -33,7 +33,7 @@
 <p align="center"><img src="samples/workflow-area-edit.png" width="96%" alt="Area edit workflow in ComfyUI 0.47.0 (v2.1.0)"></p>
 
 ## Overview
-Three workflows on the same three files. Built from ComfyUI's templates *MiniMax-H3-Image: Text to Image* and *MiniMax-H3-Image: Image Edit* (template pack 0.11.104+, fetched from Comfy-Org/workflow_templates; the lab's pack 0.11.101 does not have them), Text to image (v2.0.0) is one node with the inputs on the outside; edit and area edit (v1.0.0) are numbered groups with every input in group 1. App mode is set up in all three. The sampler is the template's (6 steps, CFG 1, euler / simple). Changes to the templates:
+Three workflows on the same three files. Built from ComfyUI's templates *MiniMax-H3-Image: Text to Image* and *MiniMax-H3-Image: Image Edit* (template pack 0.11.104+, fetched from Comfy-Org/workflow_templates; the lab's pack 0.11.101 does not have them), all three are one node with every setting on the outside. App mode is set up in all three. The sampler is the template's (6 steps, CFG 1, euler / simple). Changes to the templates:
 
 - The 12 GB files: the W4A8 model (12.5 GB) and the NVFP4 text encoder (15.7 GB) instead of the templates' int8 files (21.0 GB and 27.1 GB).
 - No Qwen3.5 9B prompt expander (the templates have it on). Write the full prompt yourself.
@@ -44,12 +44,11 @@ Three workflows on the same three files. Built from ComfyUI's templates *MiniMax
 Already using the [AI Influencer · 12 GB](../ai-influencer-12gb) pack? Its workflows 1 and 2 run the same three files for a character and its scenes; this folder is the general-purpose version.
 
 ## Capabilities
-- `The_frizzy1_h3-image-12gb-t2i_v2.1.0.json`: text to image in one node. Shape (8 ratios) + megapixels. Writes text that is in quotes in the prompt.
-- `The_frizzy1_h3-image-12gb-edit_v2.1.0.json`: edit Picture 1 from an instruction; optional Picture 2 as a reference (`<Picture 1>`, `<Picture 2>` in the prompt). The result has Picture 1's shape at the chosen megapixels. One node: Picture 1 and Picture 2 go in on the left, every setting is on the node, Result and Before / after on the right.
-- `The_frizzy1_h3-image-12gb-area-edit_v2.1.0.json`: change only a box (left, top, width, height in % of the picture) or a painted mask. The result keeps the input's own size; outside the area the pixels stay the original's. One node: your picture (and its painted mask) in on the left, Result, Before / after and Area that changes on the right.
-- All three have a **Sampler** setting next to the seed (euler or lcm, see below). `source/make_v2_1.py` builds v2.1.0 from the v2.0.0 files, which are in `source/`.
+- `The_frizzy1_h3-image-12gb-t2i_v2.1.1.json`: text to image in one node. Shape (8 ratios) + megapixels. Writes text that is in quotes in the prompt.
+- `The_frizzy1_h3-image-12gb-edit_v2.1.1.json`: edit Picture 1 from an instruction; optional Picture 2 as a reference (`<Picture 1>`, `<Picture 2>` in the prompt). The result has Picture 1's shape at the chosen megapixels. One node: Picture 1 and Picture 2 go in on the left, every setting is on the node, Result and Before / after on the right.
+- `The_frizzy1_h3-image-12gb-area-edit_v2.1.1.json`: change only a box (left, top, width, height in % of the picture) or a painted mask. The result keeps the input's own size; outside the area the pixels stay the original's. One node: your picture (and its painted mask) in on the left, Result, Before / after and Area that changes on the right.
+- All three have a **Sampler** setting next to the seed (euler or lcm, see below). `source/make_v2_1.py` builds v2.1.0 from the v2.0.0 files, `source/make_v2_1_1.py` builds v2.1.1 from v2.1.0. The older files are in `source/`.
 - The v1.0.0 edit files (numbered groups) are in `source/` too; `source/make_v2_edits.py` builds v2.0.0 from them. The job ComfyUI sends is the same (checked node by node).
-- Edit and area edit: every input in group 1; App mode shows only those (labels checked in App mode in a headless browser).
 
 ## v2.1.0: what a viewer suggested, tested on the RTX 3060
 A comment under the H3 Image video suggested LCM "with the curves", Comfy Kitchen attention and int8 files. All three were tested on the RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.0, text to image at 7.5 MP (3424x2304), seed 24112026. Time = ComfyUI's own run time for the job; "models unloaded" = `/free` first, ComfyUI kept running. Raw numbers: `source/bench_rtx3060_v2.1.jsonl` (written by `source/bench.py`).
@@ -130,7 +129,7 @@ None.
 
 ## Installation
 1. Update ComfyUI to 0.45 or newer (v2.1.0 tested on 0.47.0, v2.0.0 on 0.45.3). Older versions do not have `MiniMaxH3ImageConditioning`.
-2. Download the three files ([downloads.md](downloads.md), 29.4 GB) into the folders shown.
+2. Download the three files ([downloads.md](downloads.md), 29.4 GB) into the folders shown. Put each file directly in its folder and don't rename it. Then press **R** in ComfyUI.
 3. Load one of the three `.json` files. Each opens with `example.png` (ships with ComfyUI) and a default written for it, so the first **Run** works.
 
 ## Recommended settings

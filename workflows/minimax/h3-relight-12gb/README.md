@@ -1,4 +1,4 @@
-# The_frizzy1 - H3 Relight · 12 GB v1.1.0
+# The_frizzy1 - H3 Relight · 12 GB v1.1.1
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -18,7 +18,7 @@
 ## Quick start
 1. Update ComfyUI to **0.44 or newer**.
 2. Download the files in [downloads.md](downloads.md) (51.5 GB for Full HD off).
-3. Load `The_frizzy1_h3-relight-12gb_v1.1.0.json`. You see four nodes: your video and sphere on the left, the **H3 Relight** node with every setting (the light text too, since v1.1.0), the **Result** on the right. App mode shows the inputs and the main settings.
+3. Load `The_frizzy1_h3-relight-12gb_v1.1.1.json`. You see four nodes: your video and sphere on the left, the **H3 Relight** node with every setting (the light text too, since v1.1.0), the **Result** on the right. App mode shows the inputs and the main settings.
 4. Fill in the inputs:
    - **Your video**: 24 fps, up to 15 s in one pass
    - **Light sphere**: a preset's sphere image (`spheres/` in Sirio's repo) or your own

@@ -1,4 +1,9 @@
 # Changelog - Wan Animate Ultimate · 12 GB
+## v2.0.2 (2026-12-20)
+- Notes only. ComfyUI 0.49 showed the old text of How to use and Downloads (from before v2.0.1). Now it shows the right text.
+- The settings were already right on both versions.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v2.0.1 moved to `source/`.
 ## v2.0.1 (2026-11-14)
 - Notes only, graph unchanged. Checked on ComfyUI 0.45.3: converts and validates (not GPU-tested there).
 - "How to use" note rewritten: inputs, every setting on the node, tips, tested-on line, attention flags (--use-sage-attention / --use-ck-attention).

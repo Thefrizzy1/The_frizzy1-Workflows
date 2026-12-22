@@ -19,7 +19,7 @@
 1. Update ComfyUI (edit: **0.43 or newer**; text to image was run on **0.45.3** only). No custom nodes.
 2. Download the files in [downloads.md](downloads.md). Both workflows share the text encoder, the enhancer and the VAE.
 3. Load a workflow, write your prompt, **Run**:
-   - `The_frizzy1_fibo2-edit-turbo-12gb_v1.0.1.json`: edit a picture (unchanged since v1.0.1).
+   - `The_frizzy1_fibo2-edit-turbo-12gb_v1.0.2.json`: edit a picture (same nodes and settings as v1.0.1).
    - `The_frizzy1_fibo2-t2i-dev-12gb_v1.1.0.json`: text to image (new).
 
 ## Preview
@@ -131,7 +131,7 @@ None. Core nodes used:
   attribute 'memmove'`. The lab's Python has comfy-kitchen 0.2.40, and ComfyUI 0.45.3's requirements ask for 0.2.41. The
   text-to-image runs above were made with `--disable-dynamic-vram`, which avoids that code path. If you see this error,
   run `pip install -r requirements.txt` in your ComfyUI folder.
-- The edit workflow (v1.0.1, unchanged) uses `TextGenerate`, which ComfyUI 0.45.3 marks deprecated (it still exists and
+- The edit workflow (v1.0.2, same nodes as v1.0.1) uses `TextGenerate`, which ComfyUI 0.45.3 marks deprecated (it still exists and
   validates); the text-to-image workflow uses `TextGenerateV2`. The edit workflow's Load Image default is my own picture,
   so load yours before the first Run.
 - The Turbo LoRA settings (8 steps, CFG 1) are what was tested on two prompts here, not a published setting.
