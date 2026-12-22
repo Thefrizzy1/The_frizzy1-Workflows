@@ -258,6 +258,7 @@ while the job ran; RAM = the ComfyUI process. Models were mostly already in RAM 
 | minimax/pika-h3-flex-i2v-12gb v2.0.0 | T2V, 16:9 | 864x480, 124 frames | 2:02 | 11696 MiB | 17.6 GB |
 | minimax/pika-h3-flex-i2v-12gb v2.0.0 | I2V + 2x RelayVSR | 640x640 + 1280x1280 | 2:52 | 11623 MiB | 19.42 GB |
 | minimax/viggle-animate-h3 v2.1.0 | defaults, doll clip | 480x864, 124 frames | 3:41 | 11606 MiB | 16.6 GB |
+| minimax/h3-character-swap-12gb v1.3.0 | dance → raccoon, 9.4 s (ComfyUI 0.49.1) | 960x1664, 226 frames | 18:14 | 11653 MiB | 21.31 GB |
 | minimax/h3-character-swap-12gb v1.2.0 | dance → raccoon, 5 s | 480x832, 120 frames | 4:31 | 11647 MiB | 18.68 GB |
 | minimax/h3-singularity-swap-12gb v2.0.0 | 9.4 s dance clip, whole | 480x864, 226 frames | 12:48 | 11807 MiB | 20.96 GB |
 | minimax/h3-relight-12gb v1.1.0 | defaults, 480, first run after restart | 832x480, 124 frames | 6:57 | 11815 MiB | 19.12 GB |

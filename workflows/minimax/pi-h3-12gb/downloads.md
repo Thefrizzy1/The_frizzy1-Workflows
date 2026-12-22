@@ -31,9 +31,9 @@ Total 47.6 GB without the optional 4-step file. **Running v1.1.0 already? You on
 
 _Tested on: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (v1.2.0)._
 
-## Beta v2.0.0-beta: the extra files
+## Beta v2.0.1-beta: the extra files
 
-`The_frizzy1_pi-h3-12gb_v2.0.0-beta.json` also loads these (only the ones your Mode, Speed, Upscale or Frame interpolation uses; ComfyUI still checks every loader, so point a red one at any file you have in that folder). Everything above is needed too, and the pi-H3 4-step adapter is its default Speed.
+`The_frizzy1_pi-h3-12gb_v2.0.1-beta.json` also loads these (only the ones your Mode, Speed, Upscale or Frame interpolation uses; ComfyUI still checks every loader, so point a red one at any file you have in that folder). Everything above is needed too, and the pi-H3 4-step adapter is its default Speed.
 
 | For | Folder | File (click = download) | Size |
 |---|---|---|---|
