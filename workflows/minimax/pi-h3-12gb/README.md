@@ -16,9 +16,9 @@
 | **Hugging Face** | [Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3) · [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) · [Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR) |
 | **License** | Workflow: MIT · MiniMax H3 and the pi-H3 adapters: MiniMax H3 Community License (does **not** cover use in the EU, the UK, South Korea or the USA) · RelayVSR: Apache-2.0 |
 
-## Beta: v2.0.0-beta, every H3 mode with pi-H3 (6 Dec 2026)
+## Beta: v2.0.1-beta, every H3 mode with pi-H3 (6 Dec 2026)
 
-**[The_frizzy1_pi-h3-12gb_v2.0.0-beta.json](The_frizzy1_pi-h3-12gb_v2.0.0-beta.json)** is my [MiniMax H3 Ultimate](../h3-ultimate-12gb) workflow with pi-H3 as its speed: every mode
+**[The_frizzy1_pi-h3-12gb_v2.0.1-beta.json](The_frizzy1_pi-h3-12gb_v2.0.1-beta.json)** is my [MiniMax H3 Ultimate](../h3-ultimate-12gb) workflow with pi-H3 as its speed: every mode
 (T2V, I2V, last frame, first + last frame, R2V, Multiframe, ControlNet, Extend), **Upscale** (Off / RelayVSR 2x /
 Full HD), **Frame interpolation 2x** (RIFE, beta), and one **Speed** dropdown in place of Ultimate's Turbo switch:
 **pi-H3 4 steps** (default), pi-H3 2 steps, MiniMax turbo, Pika Flex (6 steps), Pika Flex Turbo (4 steps), none (20

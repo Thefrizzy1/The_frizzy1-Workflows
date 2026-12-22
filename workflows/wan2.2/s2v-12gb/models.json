@@ -1,0 +1,34 @@
+{
+  "workflow": "wan2.2/s2v-12gb",
+  "files": [
+    {
+      "name": "wan2.2_s2v_14B_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/diffusion_models/wan2.2_s2v_14B_fp8_scaled.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Wan 2.2 S2V 14B (sound to video), Comfy-Org fp8 scaled. 16.4 GB."
+    },
+    {
+      "name": "wav2vec2_large_english_fp16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/audio_encoders/wav2vec2_large_english_fp16.safetensors",
+      "dest": "audio_encoders",
+      "required": true,
+      "note": "wav2vec2 large speech encoder, the one the template loads. 0.63 GB."
+    },
+    {
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Text encoder, the same file Wan 2.1 and Wan 2.2 use. 6.74 GB."
+    },
+    {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Wan 2.1 VAE (Wan 2.2 S2V uses the 2.1 VAE). 0.25 GB."
+    }
+  ],
+  "nodes": []
+}

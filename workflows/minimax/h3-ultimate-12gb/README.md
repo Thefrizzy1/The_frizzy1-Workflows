@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.7.0
+# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v2.7.1
 
 <a href="https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/KJNksY9Ur3w/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -24,7 +24,7 @@
    Only text/image to video (incl. last frame, first + last, extend)? Then you need 10 files, ~50 GB: the FL2VA model,
    the FL2V turbo LoRA, the text encoder, both VAEs, the two RelayVSR files, the RIFE model, the H3 latent upscaler and
    the Regenerate-2K LoRA (ComfyUI checks every loader in every mode, see below).
-3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.7.0.json`. It opens ready for **T2V at 1280x736** (Megapixels 0.9 +
+3. Load `The_frizzy1_minimax-h3-ultimate-12gb_v2.7.1.json`. It opens ready for **T2V at 1280x736** (Megapixels 0.9 +
    RelayVSR 2x, Speed MiniMax turbo): write your prompt, **Run**. 110.4 s on the 3060 (99.3 s the next time).
 4. Other modes: pick the **Mode** on the node, then read the **Inputs, modes and output** note right beside the inputs:
    un-bypass (click + **Ctrl+B**) only the inputs that mode uses and load your files. **Keep every input you are not
@@ -320,9 +320,9 @@ python scripts/frizzy.py doctor minimax/h3-ultimate-12gb --comfy "C:/path/to/Com
 ```
 
 ## Troubleshooting
-- **ComfyUI logs "ERROR lora ... adaln_proj.linear.weight shape '[96768, 8]' is invalid":** harmless. The fl2v turbo
+- **ComfyUI logs "ERROR lora ... adaln_proj.linear.weight shape '[96768, 8]' is invalid":** the clip still gets made. The fl2v turbo
   v1.2 LoRA carries weights for the full model's 2688-wide adaln input; the pruned FL2VA files (int8 and w6a8) have an
-  8-wide one, so ComfyUI skips those weights. Every v2.5.0 and v2.6.0 time above was measured with this message.
+  8-wide one, so ComfyUI skips those weights (51 of the 259 parts of the LoRA). In one test clip I saw little difference. Every v2.5.0 and v2.6.0 time above was measured with this message.
 - **Faster attention:** start ComfyUI with `--use-sage-attention` (less VRAM). `--use-ck-attention` changes the image for the same seed.
 - **"Invalid image file" / "Invalid video file" / "Invalid audio file" before it starts:** an input you are not using is un-bypassed. Bypass it (Ctrl+B).
 - **Run stops at "Needs the First frame / Last frame / Video":** your mode uses that input and it is still bypassed.
