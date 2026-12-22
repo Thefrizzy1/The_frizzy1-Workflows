@@ -1,4 +1,9 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v2.7.1 (2026-12-20)
+- **Fix for ComfyUI 0.49:** v2.7.0 opened there with Megapixels 0.4, Upscale off and the older turbo LoRAs (v1.0 and v0.1). Now it opens with 0.9, RelayVSR 2x and the turbo LoRAs v1.2 and v1.0. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
+- README: clearer text about the `adaln_proj` lines in the ComfyUI window.
+- Checked by opening it in ComfyUI 0.47.4 and 0.49.1: both get the right settings. No new test run. Nodes and links are the same.
+- v2.7.0 moved to `source/`.
 ## v2.7.0 (2026-12-06)
 - **Speed** dropdown in place of the Turbo switch: **MiniMax turbo LoRA** (default, v2.6.0's Turbo on), **Pika Flex (6 steps)**, **Pika Flex Turbo (4 steps)** or **None** (20 steps, v2.6.0's Turbo off). Picking Pika sets up the Pika LoRA for the mode's H3 model (FL2VA or Ref2VA), Pika's 6-step sigma list or 4 steps `simple` with shift 6 / 12, and the `lcm` sampler, from my Pika H3 Flex v2.1.0 files. The Pika LoRA replaces the turbo LoRA (no stacking). Lazy switches: only the chosen files load. Core nodes only.
 - Same video: MiniMax turbo = v2.6.0 at the same seed (T2V and R2V, frame-identical, same sound); Pika Flex and Pika Flex Turbo = the Pika H3 Flex v2.1.0 files (T2V and R2V).

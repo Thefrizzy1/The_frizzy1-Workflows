@@ -1,4 +1,9 @@
 # Changelog — MiniMax H3 Image · 12 GB
+## v2.1.1 (2026-12-20)
+- Only the notes changed in all three files: download steps, full folder names, a broken arrow in area edit, and two notes in area edit that overlapped. Same nodes and settings as v2.1.0, so no new test renders.
+- README: link to the video, and the old text about numbered groups is gone.
+- v2.1.0 moved to `source/`.
+
 ## v2.1.0 (2026-12-01)
 - All three files (text to image, edit, area edit): a new **Sampler** setting on the node, next to the seed: euler (default, what MiniMax's own code does) or lcm (a viewer's suggestion: fresh noise at every step, same time, a different picture from the same seed). Built by `source/make_v2_1.py` from the v2.0.0 files, which moved to `source/`. Nothing else inside the node changed. The garbled "Â·" in the edit files' notes is fixed.
 - Tested on ComfyUI 0.47.0, RTX 3060 12 GB, 32 GB RAM. Text to image 7.5 MP: 54 to 57 s with the models unloaded first (66 s on 0.45.3), 36 to 37 s for a new seed (44 s). Edit and area edit ran with lcm selected.

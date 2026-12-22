@@ -1,0 +1,6 @@
+# Changelog - Qwen-Image 2512 · 12 GB
+## v1.0.0 (2026-12-16)
+- Initial release: a flat rebuild of the ComfyUI template `image_qwen_Image_2512` (templates 0.11.101) in six numbered groups with the inputs in group 1. Core nodes only.
+- Same files and sampling as the template: `qwen_image_2512_fp8_e4m3fn.safetensors`, `qwen_2.5_vl_7b_fp8_scaled.safetensors`, `qwen_image_vae.safetensors`, euler / simple, flow shift 3.1, 50 steps / CFG 4, or 4 steps / CFG 1 with the Lightning LoRA.
+- Changes to the template: Turbo (the 4-step LoRA) is on by default; the LoRA is the bf16 file (0.85 GB) instead of fp32 (1.70 GB); the fixed 1328x1328 size became a Size input (shape + megapixels 1.68, multiple 16); Steps, CFG, Seed (16122026, `fixed`), Negative prompt and Pictures per run are group 1 inputs; the Chinese negative prompt is an English translation; a new default prompt; pictures go to `output/Qwen-Image-2512/`; the template's subgraph and notes became a flat graph with the How to use and Downloads notes.
+- Run on ComfyUI 0.45.3, RTX PRO 4000 Blackwell 24 GB: Turbo 15 to 18 s per picture (1328x1328, 1776x992, 1088x1632); Turbo off 356 to 365 s at 50 steps, 214 s at 30, 143 s at 20. In 12 / 10 GiB `--reserve-vram` budgets: Turbo 17 to 22 s, 13.2 / 11.2 GiB whole-GPU peak. Not verified on a 12 GB card.

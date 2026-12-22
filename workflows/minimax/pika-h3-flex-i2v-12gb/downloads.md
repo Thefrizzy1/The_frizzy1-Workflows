@@ -1,4 +1,4 @@
-# Downloads - Pika H3 Flex · 12 GB v3.0.0
+# Downloads - Pika H3 Flex · 12 GB v3.0.1
 
 Every file name below was read from the workflow `.json`.
 

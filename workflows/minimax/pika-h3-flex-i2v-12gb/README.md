@@ -1,4 +1,4 @@
-# The_frizzy1 - Pika H3 Flex · 12 GB v3.0.0
+# The_frizzy1 - Pika H3 Flex · 12 GB v3.0.1
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
@@ -22,7 +22,7 @@
    Only text/image to video (incl. last frame, first + last, extend)? Then 11 files, ~50 GB: the FL2VA model, the two
    FL2VA Pika LoRAs, the text encoder, both VAEs, the two RelayVSR files, the RIFE model, the H3 latent upscaler and the
    Regenerate-2K LoRA (ComfyUI checks every loader in every mode, see below).
-3. Load `The_frizzy1_pika-h3-flex-12gb_v3.0.0.json`. It opens ready for **T2V at 1280x736** (Megapixels 0.9 + RelayVSR
+3. Load `The_frizzy1_pika-h3-flex-12gb_v3.0.1.json`. It opens ready for **T2V at 1280x736** (Megapixels 0.9 + RelayVSR
    2x) with **Pika Flex (6 steps)**: write your prompt, **Run**. On my RTX 3060 (models on an NVMe SSD) that took 88.7 s, and 79.8 s for the next one with another seed.
 4. Other modes: pick the **Mode** on the node, then read the **Inputs, modes and output** note right beside the inputs:
    un-bypass (click + **Ctrl+B**) only the inputs that mode uses and load your files. **Keep every input you are not
