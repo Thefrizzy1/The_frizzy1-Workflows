@@ -1,4 +1,11 @@
 # Changelog - MiniMax H3 Ultimate Max · 12 GB
+## v1.5.0 (2026-12-23)
+- New switch **Reference sound: put its own file on the video**, off by default. H3 never plays your Reference sound itself: it makes new sound that sounds like it, and that copy can come out metallic. With the switch on, the saved video gets your file as its sound, untouched. H3 still hears the sound while it makes the clip.
+- Needs the **Reference sound** box switched on (R2V, Multiframe, ControlNet). A sound longer than the clip is cut off at the end of the clip. Loop ignores the switch.
+- With the switch off it works as v1.4.1. No new files or node packs.
+- [MiniMax H3 Ultimate](../h3-ultimate-12gb) v3.0.0 is now this workflow without the three node packs.
+- Tested on 23 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4), one run each: ControlNet with a reference picture and a 3 s reference sound, MiniMax turbo, RelayVSR 2x, Megapixels 0.4, same seed: switch off 176.2 s, on 201.5 s. The picture is the same, frame for frame. Waveform match of the video's sound with the file: 0.996 on, 0.748 off. R2V as it opens (pi-H3 4 steps, Steppe 2x) at Megapixels 0.4 with the switch on: 104.6 s. Loop, 2 clips of 3 s, with the switch on (ignored): 634.1 s. **T2V as it opens (1920x1088, 5 s, pi-H3 4 steps, Steppe 2x, Better sound on): 566.4 s**, with the models already loaded from the runs before. Ripple was not run again.
+- v1.4.1 moved to `source/`.
 ## v1.4.1 (2026-12-22)
 - **Fixed: `NaN` or `custom` in a "length" box** ("Last 22 frames", "New frames"), with the error `Failed to convert an input value to INT: length, custom`. Another node pack can turn every box called "length" into a list with words in it. The three boxes this could break now get their number through a wire, so it can't stop the workflow anymore.
 - Same settings and results as v1.4.0. No new files or node packs.

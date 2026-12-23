@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.4.1
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.5.0
 
 <a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -45,14 +45,14 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
    - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
    - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
    - "not found", but you do have the file? Then it's usually in a folder inside that folder, or it has another name.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.4.1.json` and press **Run**: it makes a T2V with the default prompt,
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.5.0.json` and press **Run**: it makes a T2V with the default prompt,
    1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
 
 ## The best way to run it
 
 **How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 2.0 (1920x1088).**
 
-**Megapixels 0.9 is faster** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. I haven't measured the new default yet.
+**Megapixels 0.9 is faster** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. The way it opens (1920x1088, 5 s) took 566.4 s on 23 Dec 2026, with the models already loaded.
 
 **12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). That is what it saved on my RTX 3060. My times are with it on.
 
@@ -80,6 +80,7 @@ If you want something else:
 | Model | Auto | which H3 file is loaded: Auto (the Mode picks), FL2VA or Ref2VA. Only that file is loaded |
 | Speed | pi-H3 4 steps | sets the LoRA or adapter, steps, schedule, sampler and decode by itself |
 | **Better sound** | on | normal H3 redoes the sound after the clip is made, without the speed LoRA or adapter, while it looks at the finished clip, so the words stay on the lips. The picture doesn't change. About half a minute extra per 5 s clip (27 to 29 s on my RTX 3060). Not used in Ripple (that keeps your clip's own sound) and not needed with Speed None (that already is normal H3) |
+| **Reference sound: put its own file on the video** | off | the saved video gets your Reference sound file as its sound, see [below](#the-reference-sounds-own-file-on-the-video) |
 | Seed | 42 | same seed, same clip |
 | Guide 1-3 at (s) | 1.5 / 3 / 5 | Multiframe: when the video passes through each guide frame |
 | Upscale | Steppe 2x | Steppe 2x = H3 at half size, then Steppe doubles it before the decode · RelayVSR 2x = H3 at half size, RelayVSR doubles the frames (fastest) · Off = H3 makes the full size itself. All three give the size you set in Megapixels |
@@ -113,6 +114,18 @@ Every next clip starts from the last 22 frames and the sound of the clip before.
 - **Talking people:** I leave Upscale **Off**. With it on, the mouth and eyes can go wrong when they move.
 
 **Time on my RTX 3060:** 20 s as 2 clips of 10 s, I2V, MiniMax turbo (8 steps), Megapixels 0.9, Upscale Off: about 47 minutes. The longest video I made with it is 30 s.
+
+## The Reference sound's own file on the video
+
+New in v1.5.0, off by default. H3 never plays your **Reference sound** itself. It makes new sound that sounds like it, and that copy can come out metallic.
+
+Turn on **Reference sound: put its own file on the video** and the saved video gets your file as its sound, untouched. H3 still hears the sound while it makes the clip.
+
+- Switch on the **Reference sound** box first (Ctrl+B) and write `<Audio 1>` in the prompt. It works in R2V, Multiframe and ControlNet.
+- Use a sound that is as long as the clip. A longer one is cut off at the end of the clip.
+- Loop ignores this switch.
+
+**My test** (RTX 3060, ControlNet with a reference picture and a 3 s reference sound, MiniMax turbo, same seed): switch off 176.2 s, on 201.5 s. The picture is the same, frame for frame. With it on, the sound of the video matches the file (waveform match 0.996 of 1); with it off, H3's own version matches at 0.748.
 
 ## Inputs and modes
 
@@ -167,7 +180,7 @@ Every next clip starts from the last 22 frames and the sound of the clip before.
 | Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
 | An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
 | **NaN** or `custom` in a "length" box, or `Failed to convert an input value to INT: length, custom` | another node pack on your PC changes every box called "length". Get v1.4.1 or newer: there it can't stop the workflow anymore |
-| The sound is metallic | switch **Better sound** on (it is on when you open the workflow) |
+| The sound is metallic | switch **Better sound** on (it is on when you open the workflow). With a Reference sound: turn on **Reference sound: put its own file on the video** |
 | Out of memory | Megapixels 0.9 or 0.4, close other apps (the browser too), 32 GB RAM |
 | Very slow first run | the first run loads 40+ GB of models; from a hard disk that takes much longer. Use an SSD |
 

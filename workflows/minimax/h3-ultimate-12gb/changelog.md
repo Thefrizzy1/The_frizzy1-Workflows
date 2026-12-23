@@ -1,4 +1,17 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v3.0.0 (2026-12-23)
+- **Now the same workflow as [Ultimate Max](../h3-ultimate-max-12gb), without the three node packs.** Built from Ultimate Max v1.5.0 by taking out Speed pi-H3 (ComfyUI-piFlow), Upscale Steppe 2x (ComfyUI-Steppe) and Mode Ripple (ComfyUI-WepeNerd). ComfyUI's own nodes only, as before.
+- New from Ultimate Max: **Loop** (a longer video out of several clips), **Better sound** (on by default), the **Model** dropdown (Auto / FL2VA / Ref2VA, only that file loads), the 12 numbered groups inside.
+- New switch **Reference sound: put its own file on the video**, off by default. H3 never plays your Reference sound itself: it makes new sound that sounds like it, and that copy can come out metallic. With the switch on, the saved video gets your file as its sound, untouched. Needs the Reference sound box switched on (R2V, Multiframe, ControlNet). A sound longer than the clip is cut off at the end of the clip. Loop ignores it.
+- **MiniMax turbo runs 8 steps in every mode** (R2V, Multiframe and ControlNet ran 4) and on `euler` (was `res_multistep`). New file for those three modes: `minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors` (2.0 GB). The same seed gives another clip than in v2.7.1.
+- **Gone: Upscale "Full HD"** (the gentle H3 refine). Set Megapixels 2.0 for 1920x1088: 589.3 s for 5 s with RelayVSR 2x on the RTX 3060. The latent upscaler, the Regenerate-2K LoRA and the Ref2VA turbo 4-step LoRA are no longer used.
+- It opens as before: T2V, MiniMax turbo, RelayVSR 2x, Megapixels 0.9 (1280x736), 5 s. Better sound is on now.
+- The seven files it needs to open: 47.5 GB. All 17: 79.4 GB.
+- Tested on 23 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4, `--use-ck-attention`), loaded in ComfyUI's own page and queued from there, one run each: T2V as it opens 487.9 s first run, 377.5 s again. Every mode, every Speed, Upscale Off, Frame interpolation, Sparse attention and Loop ran: the times are in the README. Not opened in ComfyUI 0.49.
+- Reference sound test: ControlNet, same seed, switch off 225.4 s and on 175.0 s. The picture is the same, frame for frame. Waveform match of the video's sound with the file: 0.996 on, 0.748 off.
+- v2.7.1 moved to `source/`, with its README.
+- **Slower as it opens than v2.7.1**: 377.5 s against 112.9 s for 5 s at 1280x736 on the RTX 3060 (same PC, same hour). The Loop part makes ComfyUI load the text encoder again on every run, and Better sound adds a second pass (247.8 s with Better sound off).
+
 ## v2.7.1 (2026-12-20)
 - **Fix for ComfyUI 0.49:** v2.7.0 opened there with Megapixels 0.4, Upscale off and the older turbo LoRAs (v1.0 and v0.1). Now it opens with 0.9, RelayVSR 2x and the turbo LoRAs v1.2 and v1.0. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
 - README: clearer text about the `adaln_proj` lines in the ComfyUI window.
