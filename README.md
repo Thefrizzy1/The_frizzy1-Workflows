@@ -33,6 +33,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 ## Contents
 
 - [Which workflow should I use?](#which-workflow-should-i-use)
+- [Character swap: all of them](#character-swap-all-of-them)
 - [Workflows](#workflows) — [Video](#-video) · [Image](#-image) · [Audio](#-audio)
 - [Newest vs older](#newest-vs-older)
 - [Wan 2.1 vs 2.2 vs Animate](#wan-21-vs-22-vs-animate-read-this) — **read before mixing files**
@@ -116,6 +117,32 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 
 ---
 
+## Character swap: all of them
+
+Every workflow here that puts another character on the person in a video. Swaps in my videos go into dogs and cartoons, not into real people.
+
+| Workflow | Ver | What goes in | Length | Sound | Node packs | Video |
+|---|---|---|---|---|---|---|
+| **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** (the Genjutsu one) | v1.3.1 | your video + one character picture + one sentence on who to replace | whole clip, in 5 s passes | the clip's own | 1 (Steppe) | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
+| **[SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb)** | v1.1.2 | your video + your character, pick which person | whole clip, in 81-frame rounds | the clip's own | none | [▶](https://www.youtube.com/watch?v=2Mo8q4GUtdw) |
+| **[H3 Singularity Swap · 12 GB](workflows/minimax/h3-singularity-swap-12gb)** | v2.0.0 | your video + one photo of a person | up to 15 s in one pass | the clip's own | 2 | none yet |
+| **[Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3)** | v2.1.0 | your video + one still of the character | set in Seconds | the clip's own | 1 (ComfyUI-Viggle-Animate-H3) | none yet |
+| **[Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate)** | v2.0.2 | a driving video + a character picture (+ a face video for lip sync) | see its README | see its README | 1 (ComfyUI-GGUF) | [▶](https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU) · [▶](https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU) |
+| **[Wan 2.2 Animate](workflows/wan2.2/animate)** | v1.2.2 | a driving video + a character picture | unlimited, in loops | see its README | 8 | [▶](https://www.youtube.com/watch?v=rtyfdmL-wF4&list=PLRe4JVWoY_AU) |
+
+Need a character first? [AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb) makes one, with a reference sheet and the keyframe for a video swap.
+
+**H3 Character Swap, four settings on the same 5 s clip (23 Dec 2026).** Dance to raccoon, Seconds 5, Upscale 2x on, run on a 24 GB server card with ComfyUI 0.49.3. These are that card's times, not RTX 3060 times. All four ran and came out with 124 frames and the clip's sound.
+
+| Megapixels | Turbo | Steps | Output | Time |
+|---|---|---|---|---|
+| 0.4 (how it opens) | on | 8 | 1280x1280 | 352.6 s |
+| 0.4 | off | 20 | 1280x1280 | 735.0 s |
+| 0.9 | on | 8 | 1920x1920 | 869.4 s |
+| 0.9 | off | 20 | 1920x1920 | 1877.8 s |
+
+---
+
 ## Workflows
 
 Each workflow has its own folder with a full README, a verified download table, a changelog, and the
@@ -135,7 +162,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[LTX-2 GGUF](workflows/ltx/ltx2)** | v2.0.1 | 4 GB | T2V · I2V · audio | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX2-GGUF-workflow) · [▶](https://www.youtube.com/watch?v=nnHUBMgdJac&list=PLQ3PcJNbU2Ls) |
 | **[LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate)** | v3.0.1 | 12 GB | T2V · I2V · FFLF · audio · ID | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX23-Ultimate) · [▶](https://www.youtube.com/watch?v=im4wolfHvMk&list=PLQ3PcJNbU2Ls) |
 | **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v3.0.0 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · **same workflow as Ultimate Max, without node packs**: Loop, Better sound, Model dropdown, Reference sound's own file on the video · Speed: MiniMax turbo (8 steps), Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 377.5 s on an RTX 3060, 247.8 s with Better sound off; v2.7.1 did it in 112.9 s) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
-| **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.5.0 | 12 GB | **Loop: longer videos in one run** · **Reference sound's own file on the video** · every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend · Ripple clip edit) with audio, Better sound switch · Speed: pi-H3 4 / 2 steps (default), MiniMax turbo, Pika Flex, Pika Flex Turbo · Steppe 2x (default) / RelayVSR 2x / Off · RIFE 2x (beta) · node packs: ComfyUI-piFlow, ComfyUI-Steppe, ComfyUI-WepeNerd · opens at 1920x1088 (566.4 s with the models loaded) · 1280x736 in 118.3 s warm on an RTX 3060 (89.8 s with Better sound off) | [▶](https://www.youtube.com/watch?v=hwU46k3hIuQ) |
+| **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.6.0 | 12 GB | **Reference video input** · **Loop: longer videos in one run** · **Reference sound's own file on the video** · every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend · Ripple clip edit) with audio, Better sound switch · Speed: pi-H3 4 / 2 steps (default), MiniMax turbo, Pika Flex, Pika Flex Turbo · Steppe 2x (default) / RelayVSR 2x / Off · RIFE 2x (beta) · node packs: ComfyUI-piFlow, ComfyUI-Steppe, ComfyUI-WepeNerd · opens at 1920x1088 (566.4 s with the models loaded) · 1280x736 in 118.3 s warm on an RTX 3060 (89.8 s with Better sound off) | [▶](https://www.youtube.com/watch?v=hwU46k3hIuQ) |
 | **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.1-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | [▶](https://www.youtube.com/watch?v=eB1tKTlqeFE) |
 | **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.1 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | [▶](https://www.youtube.com/watch?v=eB1tKTlqeFE) |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |

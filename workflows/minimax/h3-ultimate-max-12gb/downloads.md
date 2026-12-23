@@ -5,7 +5,7 @@ You need all three, also for modes you don't use. They don't need any extra Pyth
 
 | Node pack | How to install |
 |---|---|
-| [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer** | ComfyUI Manager: search **piFlow**, Install |
+| [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.4 or newer** | ComfyUI Manager: search **piFlow**, Install |
 | [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer** | ComfyUI Manager: search **Steppe**, Install (it is called Steppe Latent Upscaler) |
 | [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) 0.2.0 or newer | **Not in the Manager.** Open the link, **Code → Download ZIP**. Right click the zip → **Extract all**. Open the extracted folder: the folder `ComfyUI-WepeNerd-main` **inside** it goes into `ComfyUI/custom_nodes/` |
 
@@ -49,4 +49,4 @@ Restart ComfyUI once when you have all three. IMPORT FAILED behind WepeNerd? The
 
 **License:** the free MiniMax H3 license doesn't cover the EU, the UK, South Korea and the USA. There you have to [ask MiniMax](https://platform.minimax.io/h3-license) first.
 
-_Tested on: RTX 3060 12 GB, 32 GB RAM, ComfyUI 0.47.4 and 0.49.1, ComfyUI-piFlow 1.4.3, ComfyUI-Steppe 1.4.1, ComfyUI-WepeNerd 0.2.0._
+_Tested on: a 24 GB server card, ComfyUI 0.49.3, ComfyUI-piFlow 1.4.4, ComfyUI-Steppe 2.0.0, ComfyUI-WepeNerd 0.2.0 (23 Dec 2026). Not run on the RTX 3060 yet._
