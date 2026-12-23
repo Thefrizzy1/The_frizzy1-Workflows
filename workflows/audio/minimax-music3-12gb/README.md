@@ -12,7 +12,7 @@
 | **Tested on** | v1.1.0: RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6). v1.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.43.1 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · MiniMax Music 3: MiniMax-Music3 Community License ([text](https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE)) · the Comfy-Org repackage is tagged Apache-2.0 |
 
 ## Preview

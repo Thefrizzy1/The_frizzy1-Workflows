@@ -1,4 +1,4 @@
-# The_frizzy1: Wan 2.2 Animate v1.2.1
+# The_frizzy1: Wan 2.2 Animate v1.2.2
 
 <a href="https://www.youtube.com/watch?v=rtyfdmL-wF4&list=PLRe4JVWoY_AU"><img src="https://img.youtube.com/vi/rtyfdmL-wF4/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -83,7 +83,7 @@ Not core in ComfyUI 0.45.3, so still needed: DWPose and PixelPerfectResolution (
 ## Installation
 1. Install the custom nodes above via ComfyUI Manager, then restart.
 2. Download every file in [downloads.md](downloads.md) into the listed `ComfyUI/models/` folders.
-3. Load `The_frizzy1_wan-2.2-animate_v1.2.1.json` in ComfyUI. The **How to use** note on the far left explains every input and setting.
+3. Load `The_frizzy1_wan-2.2-animate_v1.2.2.json` in ComfyUI. The **How to use** note on the far left explains every input and setting.
 4. Upload your **reference image** and **input video**.
 5. In the detection subgraph, set **green points** on what to keep and **red points** on what to change.
 6. Ensure **width and height are multiples of 16**.
@@ -110,8 +110,8 @@ per-segment VRAM flat regardless of final length.
 See [changelog.md](changelog.md).
 
 ## Files in this folder
-- `The_frizzy1_wan-2.2-animate_v1.2.1.json`: the workflow, templated name (this is the GGUF build).
-- `source/`: the original files (`wan22animate-gguf.json`, `wan22animate.json`) and the previous `The_frizzy1_wan-2.2-animate_v1.2.0.json`.
+- `The_frizzy1_wan-2.2-animate_v1.2.2.json`: the workflow, templated name (this is the GGUF build).
+- `source/`: the original files (`wan22animate-gguf.json`, `wan22animate.json`) and the previous `The_frizzy1_wan-2.2-animate_v1.2.0.json` and `The_frizzy1_wan-2.2-animate_v1.2.1.json`.
 
 ## Related workflows
 - [Wan 2.2 GGUF Low-VRAM](../gguf-lowvram): text/image → video.

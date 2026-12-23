@@ -1,5 +1,8 @@
 # The_frizzy1 — Wan 2.2 S2V · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Turn one picture and a speech or song clip into a 10 s video: the person talks or sings along, with face, head, hand and body motion. Wan 2.2 S2V 14B, core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Wan 2.2 S2V: Apache-2.0 with the authors' use restrictions ([Wan-AI/Wan2.2-S2V-14B](https://huggingface.co/Wan-AI/Wan2.2-S2V-14B), [LICENSE](https://github.com/Wan-Video/Wan2.2/blob/main/LICENSE.txt)) · Comfy-Org files: Apache-2.0 ([Comfy-Org/Wan-2.2](https://huggingface.co/Comfy-Org/Wan-2.2)) · speech encoder: Apache-2.0 (most likely [jonatasgrosman/wav2vec2-large-xlsr-53-english](https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-english), the one the authors' config names; Comfy-Org does not say) |
 
 ## Preview

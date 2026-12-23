@@ -1,5 +1,8 @@
 # The_frizzy1 — HiDream-O1-Image · 12 GB v1.0.1
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > HiDream-O1-Image (8B, MIT): text to image at 2048x2048, or edit your picture with a short instruction. Gemma 4 can rewrite the prompt first. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · HiDream-O1-Image: [MIT](https://huggingface.co/HiDream-ai/HiDream-O1-Image) · Gemma 4 (Comfy-Org repackage): Apache-2.0 |
 
 ## Preview

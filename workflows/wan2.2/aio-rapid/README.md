@@ -13,7 +13,7 @@
 | **Workflow file** | `The_frizzy1_wan-2.2-aio-rapid_v1.0.1.json` |
 | **Min VRAM** | 4–12 GB |
 | **ComfyUI** | Recent ComfyUI with the core `WanVaceToVideo`, `CreateVideo` and `SaveVideo` nodes. Checked on 0.45.3: converts on 0.45.3 with the custom packs below installed; not tested on 0.45.3. |
-| **Custom nodes** | ComfyUI-KJNodes (`GGUFLoaderKJ`), ComfyUI-WanVideoWrapper (`WanVideoVACEStartToEndFrame`, I2V only), tiled_ksampler (`Tiled KSampler`, optional, not wired). Everything else is core. |
+| **Custom nodes** | ComfyUI-KJNodes (`GGUFLoaderKJ`), ComfyUI-WanVideoWrapper (`WanVideoVACEStartToEndFrame`, I2V only), tiled_ksampler (`Tiled KSampler`, optional, not wired). Everything else is core. `models.json` and downloads.md also list ComfyUI-VideoHelperSuite (`frizzy.py doctor` installs it); the v1.0.1 graph has no node from it. |
 | **CivitAI** | https://civitai.com/models/2522688 |
 | **YouTube** | https://www.youtube.com/watch?v=RdsyWkvG1nE&list=PLRe4JVWoY_AU |
 | **License** | Apache-2.0 |

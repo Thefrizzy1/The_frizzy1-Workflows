@@ -1,5 +1,8 @@
 # The_frizzy1 — Ideogram 4 · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Ideogram 4 (9.3B, open weights) text to image from the Comfy-Org int8 files. You type a plain idea; the model's own Qwen3-VL text encoder rewrites it into the JSON caption Ideogram 4 needs. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Ideogram 4: [Ideogram Non-Commercial Model Agreement](https://github.com/ideogram-oss/ideogram4/blob/main/model_licenses/LICENSE-IDEOGRAM-4-NON-COMMERCIAL) (non-commercial use only) |
 
 ## Preview

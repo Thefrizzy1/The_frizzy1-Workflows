@@ -1,5 +1,8 @@
 # The_frizzy1 — Mage-Flow v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Microsoft Mage-Flow (4B) text to image from the Comfy-Org int8 file: 20 steps, 1024x1024, about 8 s per picture. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Mage-Flow: MIT ([github.com/microsoft/Mage](https://github.com/microsoft/Mage/blob/main/LICENSE)) |
 
 ## Preview

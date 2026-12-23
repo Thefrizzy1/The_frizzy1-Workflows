@@ -1,5 +1,8 @@
 # The_frizzy1 — Capybara Image Edit v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Edit a picture with a written instruction, using Capybara v0.1 (a Hunyuan Video 1.5 fine-tune). The picture keeps its shape. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Capybara: MIT ([xgen-universe/Capybara](https://github.com/xgen-universe/Capybara)) · it is built on Tencent HunyuanVideo 1.5; the Comfy-Org repackage is tagged with the [Tencent Hunyuan Community licence](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/master/LICENSE) |
 
 ## Preview

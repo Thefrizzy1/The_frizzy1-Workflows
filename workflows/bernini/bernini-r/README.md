@@ -1,5 +1,8 @@
 # The_frizzy1 — Bernini-R Image Edit v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Edit a picture with a written instruction using ByteDance's Bernini-R (built on Wan 2.2 14B). Core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Bernini-R: Apache-2.0 (LICENSE file of [ByteDance/Bernini-R](https://huggingface.co/ByteDance/Bernini-R)) · text encoder and VAE: see [Comfy-Org/Wan_2.1_ComfyUI_repackaged](https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged) · lightx2v LoRA: see [Kijai/WanVideo_comfy](https://huggingface.co/Kijai/WanVideo_comfy) (no licence tag on that page) |
 
 ## Preview

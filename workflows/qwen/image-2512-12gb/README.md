@@ -1,5 +1,8 @@
 # The_frizzy1 — Qwen-Image 2512 · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Qwen-Image 2512 text to image with a Turbo switch: 4 steps with the Lightning LoRA, or the full 50 steps with a negative prompt. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Qwen-Image 2512: [Apache-2.0](https://huggingface.co/Qwen/Qwen-Image-2512) · Lightning LoRA: [Apache-2.0](https://huggingface.co/lightx2v/Qwen-Image-2512-Lightning) |
 
 ## Preview

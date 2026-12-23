@@ -1,5 +1,7 @@
 # The_frizzy1 - pi-H3 (2 or 4 steps) · 12 GB v1.2.0
 
+<a href="https://www.youtube.com/watch?v=eB1tKTlqeFE"><img src="https://img.youtube.com/vi/eB1tKTlqeFE/mqdefault.jpg" width="640" alt="Watch the video"></a>
+
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > MiniMax H3 video **with sound in 2 or 4 steps**: text to video, or from a start frame, an end frame or both. Lakonik's
@@ -30,7 +32,7 @@ steps). Each choice sets up its own LoRA or adapter, shift, schedule, sampler an
 - **pi-H3 on R2V, Multiframe and ControlNet is beta:** those modes run on H3's Ref2VA model, and piFlow's docs say the
   pi-H3 adapters are made for the FL2VA model.
 - **The stable, tested pi-H3 is v1.2.0** below: [The_frizzy1_pi-h3-12gb_v1.2.0.json](The_frizzy1_pi-h3-12gb_v1.2.0.json).
-- Extra files for the beta (Ref2VA model, turbo and Pika LoRAs, ControlNet, Full HD, RIFE): [downloads.md](downloads.md#beta-v200-beta-the-extra-files).
+- Extra files for the beta (Ref2VA model, turbo and Pika LoRAs, ControlNet, Full HD, RIFE): [downloads.md](downloads.md#beta-v201-beta-the-extra-files).
 
 <p align="center"><img src="samples/workflow-beta.png" width="96%" alt="pi-H3 v2.0.0-beta: How to use, Downloads and Inputs notes, the input boxes, the pi-H3 beta node with the Speed dropdown, Result"></p>
 

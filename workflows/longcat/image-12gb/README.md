@@ -1,5 +1,8 @@
 # The_frizzy1 — LongCat-Image · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Text to image with readable text, and one-picture edits in 8 steps, with Meituan's LongCat-Image (6B, Apache-2.0). Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · LongCat-Image and Edit-Turbo: Apache-2.0 ([meituan-longcat](https://huggingface.co/meituan-longcat/LongCat-Image)) |
 
 ## Preview

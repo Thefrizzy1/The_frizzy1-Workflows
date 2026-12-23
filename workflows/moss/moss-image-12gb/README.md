@@ -1,5 +1,7 @@
 # The_frizzy1 - MOSS-Image · 12 GB v2.0.0
 
+<a href="https://www.youtube.com/watch?v=1hcEfrc066o"><img src="https://img.youtube.com/vi/1hcEfrc066o/mqdefault.jpg" width="640" alt="Watch the video"></a>
+
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > MOSS-Image in four workflow files: text to image, layout with boxes, edit, and a new picture in your photo's shape.
@@ -13,7 +15,7 @@
 | **Tested on** | Text to image v2.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3 · layout, edit, control v1.0.2: ComfyUI 0.45.3, lab server (24 GB card) in a 10 GiB VRAM budget · v1.0.1: RTX 3060 12 GB, ComfyUI 0.43.1 |
 | **CivitAI** | Not published there yet |
 | **Hugging Face** | [Comfy-Org/MOSS-Image](https://huggingface.co/Comfy-Org/MOSS-Image) · [OpenMOSS-Team/MOSS-Image-SFT](https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT) |
-| **YouTube explainer** | (no video yet) |
+| **YouTube explainer** | [MOSS Image vs MiniMax H3 Image vs FLUX 3 Klein](https://www.youtube.com/watch?v=1hcEfrc066o) |
 | **License** | Workflow: MIT · MOSS-Image: Apache-2.0 · MoGe repackage: MIT · Turbo LoRA (community, lvladikov): Apache-2.0 · edit and control LoRAs: no licence stated |
 
 ## Overview

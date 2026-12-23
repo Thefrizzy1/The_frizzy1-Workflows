@@ -1,4 +1,4 @@
-# Downloads: Wan 2.2 Animate v1.2.1
+# Downloads: Wan 2.2 Animate v1.2.2
 
 > **Newer:** [Wan Animate Ultimate · 12 GB](../animate-ultimate) rebuilds this with native nodes (only ComfyUI-GGUF needed), adds Wan Animate 2 and a face video that makes the mouth move. Tested on an RTX 3060.
 

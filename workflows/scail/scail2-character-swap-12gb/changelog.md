@@ -1,4 +1,8 @@
 # Changelog · SCAIL-2 Character Swap · 12 GB
+## v1.1.2 (2026-12-23)
+- Notes only: the channel name in the How to use note is `the_frizzy1` (heading and credit line; links and file names unchanged), and the version in the note and in the file's own version field is 1.1.2. Same nodes and settings as v1.1.1; not rendered again.
+- Checked with a script: the new file equals v1.1.1 in every node, link and subgraph except the Note / MarkdownNote nodes.
+- v1.1.1 moved to source/.
 ## v1.1.1 (2026-11-14)
 - Notes only, same graph and settings as v1.1.0. How to use note: important settings, tips, faster attention line (--use-sage-attention; --use-ck-attention changes the image for the same seed), 24 GB server number, Tested on line. Downloads note: ComfyUI 0.45.3 line. Converts and validates on ComfyUI 0.45.3; the v1.1.0 graph ran on 0.45.3 on a 24 GB card.
 - v1.1.0 moved to source/.

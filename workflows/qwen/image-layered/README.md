@@ -1,5 +1,8 @@
 # The_frizzy1 — Qwen-Image-Layered v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Split one picture into separate transparent layers (background + objects, PNG with alpha) with Qwen-Image-Layered. Core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · ca. 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Qwen-Image-Layered: Apache-2.0 ([Qwen/Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered)) · Comfy-Org repackaged files: Apache-2.0 tag on [Comfy-Org/Qwen-Image-Layered](https://huggingface.co/Comfy-Org/Qwen-Image-Layered) · text encoder: see [Comfy-Org/Qwen-Image](https://huggingface.co/Comfy-Org/Qwen-Image) |
 
 ## Preview

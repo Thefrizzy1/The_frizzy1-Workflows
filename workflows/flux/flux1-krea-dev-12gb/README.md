@@ -1,5 +1,8 @@
 # The_frizzy1 — FLUX.1 Krea [dev] · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Text to image with FLUX.1 Krea [dev], the FLUX.1 [dev] model retrained with Krea for a photo look: 20 steps at 1024x1024, fp8 files. Core ComfyUI nodes only.
 
 | | |
@@ -11,7 +14,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · model: [FLUX.1 [dev] Non-Commercial License](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md) (non-commercial use of the model; read it for what you may do with the pictures) · text encoders: Apache-2.0 |
 
 ## Preview

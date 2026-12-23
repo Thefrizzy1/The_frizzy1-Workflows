@@ -1,5 +1,8 @@
 # the_frizzy1 - MiniMax H3 Image · 12 GB v2.1.1
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > MiniMax H3 Image on the 12 GB files: text to image, edit a picture (with an optional second picture), and an area edit that changes only a box or a painted mask. Three workflows, core ComfyUI nodes only, each one node. New in v2.1.1: clearer notes, same nodes and settings. New in v2.1.0: a **Sampler** setting on the node (euler or lcm, from a viewer's comment), tested on ComfyUI 0.47.0, where text to image on the RTX 3060 got faster (57 s instead of 66 s with the models unloaded first). The int8 files the ComfyUI templates use were tested too: on this 32 GB PC, read from a hard disk, they took 312 to 640 s, so the 12 GB files stay the default.
 
 | | |

@@ -1,5 +1,8 @@
 # The_frizzy1 — Z-Image Turbo ControlNet · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Z-Image Turbo with the Fun ControlNet Union 2.1: a new picture from your prompt that keeps the outlines, pose or depth of a control picture. 8 steps, four files, core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Z-Image Turbo: [Apache-2.0](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) · ControlNet: [Apache-2.0](https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1) |
 
 ## Preview

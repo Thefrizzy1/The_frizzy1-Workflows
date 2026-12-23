@@ -1,4 +1,7 @@
 # The_frizzy1 - Viggle-Animate (MiniMax H3) · 12 GB v2.1.0
+
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
 > Swap the person in any video for your character from one still - motion, camera, background and audio stay. 3 steps (Fast) or 7.
 
 | | |

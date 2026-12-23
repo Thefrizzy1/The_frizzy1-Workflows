@@ -1,5 +1,8 @@
 # The_frizzy1 — InfiniteTalk Talking Video v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Turn one picture and a speech clip into a talking video: the lips, face and head follow the voice. InfiniteTalk on Wan 2.1 14B, core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · InfiniteTalk: Apache-2.0 ([MeiGen-AI/InfiniteTalk](https://huggingface.co/MeiGen-AI/InfiniteTalk), LICENSE in the GitHub repo) · Wan 2.1 files: Apache-2.0 ([Comfy-Org/Wan-2.1](https://huggingface.co/Comfy-Org/Wan-2.1)) · lightx2v LoRA: Apache-2.0 ([lightx2v](https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v)) · speech encoder: MIT ([TencentGameMate/chinese-wav2vec2-base](https://huggingface.co/TencentGameMate/chinese-wav2vec2-base)) |
 
 ## Preview

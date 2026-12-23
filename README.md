@@ -10,9 +10,6 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
 [![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
-[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
-[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
-[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -20,13 +17,16 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 
 ☕ If a workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
+▶ **New here?** Watch [How to Use My Free ComfyUI Workflows (12GB to 4GB)](https://www.youtube.com/watch?v=NcUGlHVQKuw).
+
 💸 **New: [AI subscriptions vs one RTX 3060](https://github.com/Thefrizzy1/ai-subscriptions-vs-rtx-3060)**: which paid AI tools these free workflows replaced, with every prompt, time, cost and link from the video.
 
 ---
 
 > **Every model name in this repository was read directly out of the workflow `.json` files — not guessed.**
-> All 29 workflows checked on 2026-10-28: every model file each `.json` loads is in its `models.json` / `downloads.md`,
-> every download link resolves, and the custom node packs listed are the ones the `.json` really uses ([audit](docs/AUDIT.md)).
+> All 66 workflows pass scripts/check_repo.py (2026-12-23): every model file each `.json` loads is in its `models.json` / `downloads.md`,
+> the custom node packs saved in the `.json` are in its `models.json`, and all 419 download links answer
+> (`--links`; 23 of them need a Hugging Face login and an accepted licence) ([audit](docs/AUDIT.md)).
 
 ---
 
@@ -52,7 +52,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | The **fastest / lightest** video path | [Wan 2.1 GGUF Low-VRAM](workflows/wan2.1/gguf-lowvram) | 4 GB+ |
 | Video from **first frame → last frame** | [Wan 2.1 FLF2V](workflows/wan2.1/flf2v) | 4 GB+ |
 | One **single-file** Wan 2.2, simplest setup | [Wan 2.2 AIO Rapid](workflows/wan2.2/aio-rapid) | 4–12 GB |
-| **Edit or generate images**, realistic & cinematic | [Flux Kontext GGUF](workflows/flux/kontext) | 4 GB+ |
+| **Generate images** from text, realistic & cinematic | [Flux Kontext GGUF](workflows/flux/kontext) | 4 GB+ |
 | The **newest Flux** image model | [Flux.2 Dev GGUF](workflows/flux/flux2-dev) | 6 GB+ |
 | **Photo-look text to image** with FLUX.1 Krea [dev] (20 steps, fp8 files, core nodes only, non-commercial model) | [FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb) | 12 GB target, not verified |
 | **Beginner-friendly** image generation + editing | [Qwen Image & Edit 2509](workflows/qwen/image-edit-2509) | 4 GB+ |
@@ -62,7 +62,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 | **FLUX 3**: text to image or edit with up to 4 images, with BFL's prompt upsampler; a lighter one-photo edit file ran inside a 6 GiB budget | [FLUX 3 Klein · 12 GB](workflows/flux/flux3-klein-12gb) | 12 GB |
 | **MOSS-Image**: text to image with a Turbo mode (4 or 8 steps), layout with boxes, edit, or a new picture in your photo's shape | [MOSS-Image · 12 GB](workflows/moss/moss-image-12gb) | 12 GB |
 | **Upscale and restore** a soft or small picture or video in one step (SeedVR2, core nodes, sound kept) | [SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler) | 12 GB target, not verified |
-| **Quick edits** in 4 steps: say what the picture should look like (Fibo 2.0, non-commercial) | [Fibo 2.0 Edit Turbo · 12 GB](workflows/fibo/fibo2-edit-12gb) | 12 GB |
+| **Quick edits** in 4 steps: say what the picture should look like (Fibo 2.0, non-commercial) | [Fibo 2.0 Edit + Text to Image · 12 GB](workflows/fibo/fibo2-edit-12gb) | 12 GB |
 | **MiniMax H3 Image**: 16 MP-class text to image, edit with 1 or 2 pictures, or change only a box / painted area (licence excludes EU, UK, KR, US) | [MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb) | 12 GB (all three ran on an RTX 3060) |
 | **Design images with text + real transparency** (Ming Image 0.1 Design) | [Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb) | 4 GB+* |
 | **Fast, tiny** image generation | [Z-Image Turbo GGUF](workflows/z-image/turbo) | 4 GB+ |
@@ -125,42 +125,43 @@ templated `.json`. Model names are verified from the workflow file.
 
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|:---:|:---:|---|---|
-| **[Wan 2.2 Animate](workflows/wan2.2/animate)** | v1.2.1 | 4 GB | V2V animate · looping | [CivitAI](https://civitai.com/models/2046477) · [HF](https://huggingface.co/The-frizzy1/Wan22ANIMATE) · [▶](https://www.youtube.com/watch?v=rtyfdmL-wF4&list=PLRe4JVWoY_AU) |
+| **[Wan 2.2 Animate](workflows/wan2.2/animate)** | v1.2.2 | 4 GB | V2V animate · looping | [CivitAI](https://civitai.com/models/2046477) · [HF](https://huggingface.co/The-frizzy1/Wan22ANIMATE) · [▶](https://www.youtube.com/watch?v=rtyfdmL-wF4&list=PLRe4JVWoY_AU) |
 | **[Wan 2.2 GGUF Low-VRAM](workflows/wan2.2/gguf-lowvram)** | v1.0.1 | 4 GB | T2V · I2V (14B) · TI2V (5B) | [CivitAI](https://civitai.com/models/1817858) · [HF](https://huggingface.co/The-frizzy1/Wan22-T2V-I2V-LORA-4GB) · [▶](https://www.youtube.com/watch?v=C7ZttV320qk&list=PLRe4JVWoY_AU) |
 | **[Wan 2.2 AIO Rapid](workflows/wan2.2/aio-rapid)** | v1.0.1 | 4–12 GB | T2V · I2V (single file) | [CivitAI](https://civitai.com/models/2522688) · [▶](https://www.youtube.com/watch?v=RdsyWkvG1nE&list=PLRe4JVWoY_AU) |
 | **[Wan 2.1 GGUF Low-VRAM](workflows/wan2.1/gguf-lowvram)** | v2.0.1 | 4 GB | T2V · I2V · VACE · FLF · Fun | [CivitAI](https://civitai.com/models/1309674) · [HF](https://huggingface.co/The-frizzy1/Wan21-GGUF-4GB-Workflow) · [▶](https://www.youtube.com/watch?v=Xqjabf_eQ_U&list=PLRe4JVWoY_AU) |
 | **[Wan 2.1 FLF2V](workflows/wan2.1/flf2v)** | v2.0.1 | 4 GB | First → Last frame | [CivitAI](https://civitai.com/models/1624167) |
-| **[Hunyuan Video Low-VRAM](workflows/hunyuan/video)** | v1.1.2 | 4 GB | T2V · I2V | [CivitAI](https://civitai.com/models/1312419) · [HF](https://huggingface.co/The-frizzy1/Hunyuan-Video-Low-VRAM-4GB) |
+| **[Hunyuan Video Low-VRAM](workflows/hunyuan/video)** | v1.1.2 | 4 GB | T2V | [CivitAI](https://civitai.com/models/1312419) · [HF](https://huggingface.co/The-frizzy1/Hunyuan-Video-Low-VRAM-4GB) |
 | **[Hunyuan Video 1.5 I2V · 12 GB](workflows/hunyuan/video-1.5-i2v-12gb)** | v1.0.0 | 12 GB | I2V (480p step-distilled, 12 steps) · optional 720p upscale | — |
 | **[LTX-2 GGUF](workflows/ltx/ltx2)** | v2.0.1 | 4 GB | T2V · I2V · audio | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX2-GGUF-workflow) · [▶](https://www.youtube.com/watch?v=nnHUBMgdJac&list=PLQ3PcJNbU2Ls) |
 | **[LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate)** | v3.0.1 | 12 GB | T2V · I2V · FFLF · audio · ID | [CivitAI](https://civitai.com/models/2339823) · [HF](https://huggingface.co/The-frizzy1/LTX23-Ultimate) · [▶](https://www.youtube.com/watch?v=im4wolfHvMk&list=PLQ3PcJNbU2Ls) |
 | **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v3.0.0 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · **same workflow as Ultimate Max, without node packs**: Loop, Better sound, Model dropdown, Reference sound's own file on the video · Speed: MiniMax turbo (8 steps), Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 377.5 s on an RTX 3060, 247.8 s with Better sound off; v2.7.1 did it in 112.9 s) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
 | **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.5.0 | 12 GB | **Loop: longer videos in one run** · **Reference sound's own file on the video** · every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend · Ripple clip edit) with audio, Better sound switch · Speed: pi-H3 4 / 2 steps (default), MiniMax turbo, Pika Flex, Pika Flex Turbo · Steppe 2x (default) / RelayVSR 2x / Off · RIFE 2x (beta) · node packs: ComfyUI-piFlow, ComfyUI-Steppe, ComfyUI-WepeNerd · opens at 1920x1088 (566.4 s with the models loaded) · 1280x736 in 118.3 s warm on an RTX 3060 (89.8 s with Better sound off) | [▶](https://www.youtube.com/watch?v=hwU46k3hIuQ) |
-| **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.1-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | — |
-| **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.1 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | — |
+| **[pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb)** | v1.2.0 | 12 GB | T2V · I2V · last · FLF with audio in 2 or 4 steps (pi-H3 1.5 DWD adapters, ComfyUI-piFlow) · prompts in MiniMax's format · one node · RelayVSR 2x upscale switch · **beta v2.0.1-beta**: every H3 mode with a Speed dropdown (pi-H3 / MiniMax turbo / Pika Flex), tested on the RTX 3060 | [▶](https://www.youtube.com/watch?v=eB1tKTlqeFE) |
+| **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.1 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | [▶](https://www.youtube.com/watch?v=eB1tKTlqeFE) |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |
 | **[Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3)** | v2.1.0 | 12 GB | character replacement (V2V) | — |
 | **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.3.1 | 12 GB | character swap (V2V) · whole clip in loop passes · Steppe 2x · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **[H3 Singularity Swap · 12 GB](workflows/minimax/h3-singularity-swap-12gb)** | v2.0.0 | 12 GB | person-to-person swap (V2V) · Singularity V2 · one pass up to 15 s · original sound · App mode | — |
 | **[H3 Relight · 12 GB](workflows/minimax/h3-relight-12gb)** | v1.1.1 | 12 GB | relight (V2V) · light sphere + preset text · original sound · Full HD (gentle H3 refine / RealESRGAN x2) · long clip up to 60 s | [▶](https://www.youtube.com/watch?v=G_TqJKXJ1aw) |
-| **[AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb)** | v2.0.1 | 12 GB | create a character (T2I) · same face, new scene (reference image) · reference sheet · video keyframe · MiniMax H3 Image · App mode | — |
-| **[SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb)** | v1.1.1 | 12 GB | character swap (V2V) · whole clip in 81-frame loop rounds · which person · original sound · App mode | — |
+| **[AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb)** | v2.0.2 | 12 GB | create a character (T2I) · same face, new scene (reference image) · reference sheet · video keyframe · MiniMax H3 Image · App mode | [▶](https://www.youtube.com/watch?v=2eaY7fs70iA) |
+| **[SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb)** | v1.1.2 | 12 GB | character swap (V2V) · whole clip in 81-frame loop rounds · which person · original sound · App mode | [▶](https://www.youtube.com/watch?v=2Mo8q4GUtdw) |
 | **[SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler)** | v1.0.0 | 12 GB (not verified) | upscale + restore a picture (7B) or a video (3B) · one step · original sound · Apache-2.0 | — |
-| **[Story Creator · 12 GB](workflows/story/story-creator-12gb)** | v1.4.2 | 12 GB | story video: script (WORLD / [camera] / dialogue / narrator / [continue]) → stills → I2V · music | — |
+| **[Story Creator · 12 GB](workflows/story/story-creator-12gb)** | v1.4.2 | 12 GB | story video: script (WORLD / [camera] / dialogue / narrator / [continue]) → stills → I2V · music | [▶](https://www.youtube.com/watch?v=dSzM3ovKBko) |
 | **[Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate)** | v2.0.2 | 12 GB | Wan Animate 2 · Wan 2.2 Animate GGUF + face video | [▶](https://www.youtube.com/watch?v=9idzB8mlYRY&list=PLRe4JVWoY_AU) · [▶](https://www.youtube.com/watch?v=aqFdglMbcIU&list=PLRe4JVWoY_AU) |
 | **[InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk)** | v1.0.0 | 12 GB (not verified) | picture + speech → talking video (lip sync) · single speaker · 3 parts, 9 s · Apache-2.0 | — |
 | **[Wan Dancer Music to Dance](workflows/wan2.2/dancer)** | v1.0.0 | 12 GB (not verified) | picture + music → dance video · 5 dance styles · 5 s parts, up to 30 s · Apache-2.0 | — |
 | **[Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb)** | v1.0.0 | 12 GB (not verified) | picture + speech or song → video with that sound · one person · 2 parts (10 s) or 3 (15 s) · no speed LoRA · Apache-2.0 | — |
+| **[Mochi 1 Preview · 12 GB](workflows/mochi/mochi-1-12gb)** | v1.0.0 | 12 GB (not verified) | T2V 848x480 · 37 or 61 frames · fp8 · Apache-2.0 | — |
 
 ### 🖼️ Image
 
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|:---:|:---:|---|---|
-| **[Flux Kontext GGUF](workflows/flux/kontext)** | v2.3.0 | 4 GB | T2I · image edit | [CivitAI](https://civitai.com/models/1311703) · [HF](https://huggingface.co/The-frizzy1/Flux-Kontext-GGUF-4GB) · [▶](https://www.youtube.com/watch?v=4C0RJ01yRok&list=PLG_da2oqTx7k) |
-| **[FLUX 3 Klein · 12 GB](workflows/flux/flux3-klein-12gb)** | v2.0.0 | 12 GB | T2I · edit (1–4 images) · prompt upsampler · low-VRAM edit (no upsampler) | — |
-| **[MOSS-Image · 12 GB](workflows/moss/moss-image-12gb)** | v2.0.0 | 12 GB | T2I (one node, Quality / Turbo) · layout (boxes) · edit · control (MoGe) | — |
-| **[Fibo 2.0 Edit Turbo · 12 GB](workflows/fibo/fibo2-edit-12gb)** | v1.1.0 | 12 GB | edit · prompt enhancer · non-commercial | — |
-| **[MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb)** | v2.1.1 | 12 GB | T2I · edit (1–2 pictures) · area edit (box / painted mask) · App mode | — |
+| **[Flux Kontext GGUF](workflows/flux/kontext)** | v2.3.0 | 4 GB | T2I | [CivitAI](https://civitai.com/models/1311703) · [HF](https://huggingface.co/The-frizzy1/Flux-Kontext-GGUF-4GB) · [▶](https://www.youtube.com/watch?v=4C0RJ01yRok&list=PLG_da2oqTx7k) |
+| **[FLUX 3 Klein · 12 GB](workflows/flux/flux3-klein-12gb)** | v2.0.0 | 12 GB | T2I · edit (1–4 images) · prompt upsampler · low-VRAM edit (no upsampler) | [▶](https://www.youtube.com/watch?v=1hcEfrc066o) |
+| **[MOSS-Image · 12 GB](workflows/moss/moss-image-12gb)** | v2.0.0 | 12 GB | T2I (one node, Quality / Turbo) · layout (boxes) · edit · control (MoGe) | [▶](https://www.youtube.com/watch?v=1hcEfrc066o) |
+| **[Fibo 2.0 Edit + Text to Image · 12 GB](workflows/fibo/fibo2-edit-12gb)** | v1.1.0 | 12 GB | edit · prompt enhancer · non-commercial | — |
+| **[MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb)** | v2.1.1 | 12 GB | T2I · edit (1–2 pictures) · area edit (box / painted mask) · App mode | [▶](https://www.youtube.com/watch?v=YhjCuyVnua8) |
 | **[Flux.2 Dev GGUF](workflows/flux/flux2-dev)** | v2.0.1 | 6 GB | T2I | [CivitAI](https://civitai.com/models/2508110) · [▶](https://www.youtube.com/watch?v=dcekWAbgDXg&list=PLG_da2oqTx7k) |
 | **[FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · photo look · guidance input · non-commercial model | — |
 | **[Qwen Image & Edit 2509](workflows/qwen/image-edit-2509)** | v2.0.1 | 4 GB | T2I · image edit | [CivitAI](https://civitai.com/models/2229874) · [HF](https://huggingface.co/The-frizzy1/Qwen-Image-Edit-2509-GGUF) · [▶](https://www.youtube.com/watch?v=NPni2ulov34&list=PLG_da2oqTx7k) |
@@ -177,7 +178,6 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Turbo (4 steps) · 20-step file with negative prompt · MIT | — |
 | **[Capybara Image Edit](workflows/capybara/image-edit)** | v1.0.0 | 12 GB (not verified) | edit · keeps the picture's shape · MIT | — |
 | **[Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5)** | v1.0.0 | 12 GB (not verified) | T2I · T2V (16-step) · I2V · MIT | — |
-| **[Mochi 1 Preview · 12 GB](workflows/mochi/mochi-1-12gb)** | v1.0.0 | 12 GB (not verified) | T2V 848x480 · 37 or 61 frames · fp8 · Apache-2.0 | — |
 | **[Anima](workflows/anima/anima)** | v1.0.0 | 12 GB (RTX 3060) | T2I anime / illustration · Turbo switch (8 steps) · non-commercial model | — |
 | **[SDXL](workflows/sdxl/sdxl)** | v1.0.0 | 12 GB (RTX 3060) | T2I · SDXL base 1.0 · one checkpoint file | — |
 | **[HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb)** | v1.0.1 | 12 GB (not verified) | T2I 2048x2048 · edit · Gemma 4 prompt rewrite · MIT | — |
@@ -188,7 +188,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb)** | v1.0.0 | 12 GB (not verified) | T2I 2048x2048 · distilled fp8 · 8 steps · text in pictures · Tencent Hunyuan Community License | — |
 | **[Mage-Flow](workflows/mage/mage-flow)** | v1.0.0 | 12 GB (RTX 3060) | T2I · Mage-Flow 4B int8 · 20 steps · MIT | — |
 | **[Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb)** | v1.0.0 | 12 GB (not verified) | T2I · Ideogram 4 int8 · in-graph JSON prompt rewrite · 20 steps · non-commercial | — |
-| **[Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb)** | v2.1.1 | 4 GB* | T2I · style reference · style LoRAs · Kroma | — |
+| **[Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb)** | v2.1.1 | 4 GB* | T2I · style reference · style LoRAs · Kroma | [▶](https://www.youtube.com/watch?v=RGqji3525Us) |
 
 ### 🧊 3D
 
@@ -202,7 +202,7 @@ templated `.json`. Model names are verified from the workflow file.
 | Workflow | Ver | Min VRAM | Tasks | Links |
 |---|:---:|:---:|---|---|
 | **[AI Audio Maker](workflows/audio/ai-audio-maker)** | v1.0.1 | low | Audio · video-sync (MMAudio) | [CivitAI](https://civitai.com/models/2539489) |
-| **[YuE2 Music · 12 GB](workflows/audio/yue2-music-12gb)** | v1.0.1 | 4 GB* | text → song · cover | — |
+| **[YuE2 Music · 12 GB](workflows/audio/yue2-music-12gb)** | v1.0.1 | 4 GB* | text → song · cover | [▶](https://www.youtube.com/watch?v=dS7e4nSQOkQ) |
 | **[MiniMax Music 3 · 12 GB](workflows/audio/minimax-music3-12gb)** | v1.1.0 | 12 GB† | caption + lyrics → song · instrumental · App mode | — |
 | **[ACE-Step 1.5 XL Music](workflows/audio/ace-step-1.5)** | v1.1.0 | 12 GB (XL turbo, tested on RTX 3060) | style + lyrics → song · instrumental · MIT | — |
 | **[Stable Audio 3 Medium Base](workflows/audio/stable-audio-3)** | v1.0.0 | 12 GB (not verified) | idea → music · sound effect · App mode | — |
@@ -268,8 +268,8 @@ Pure Python, no pip installs. Full usage: [scripts/README.md](scripts/README.md)
 ### By hand
 
 1. **Install or update [ComfyUI](https://github.com/comfyanonymous/ComfyUI)** — the newest workflows need a recent version
-   (0.39+ for H3 v2.3, YuE2, Ming, Kroma; the README says which). Plus the [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager).
-2. **Custom nodes:** the 12 GB Ultimates need **none**. The older workflows list theirs in the README / `downloads.md`
+   (each README names the ComfyUI version it needs). Plus the [ComfyUI Manager](https://github.com/ltdrdata/ComfyUI-Manager).
+2. **Custom nodes:** most 12 GB workflows need none; each README says which. The older workflows list theirs in the README / `downloads.md`
    ([all of them](docs/COMPATIBILITY.md#custom-node-packs-per-workflow)) — install via Manager, then restart.
 3. **Download the models** from that workflow's `downloads.md` into the `ComfyUI/models/…` folders shown (subfolders
    inside them are fine). Keep the file names: the loaders look for exactly those names.
@@ -303,12 +303,12 @@ The_frizzy1-Workflows/
 ├── docs/                  downloads · compatibility · wan-lineage · naming · audit
 ├── models/                model-family reference
 ├── workflows/
-│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb
+│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb · h3-image-12gb · pika-h3-flex-i2v-12gb
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
-│   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid
-│   ├── wan2.1/            gguf-lowvram · flf2v
+│   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid · dancer · s2v-12gb
+│   ├── wan2.1/            gguf-lowvram · flf2v · infinitetalk
 │   ├── hunyuan/           video-1.5-i2v-12gb · video · hunyuan3d-2.1-12gb · image-2.1-12gb
-│   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509
+│   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509 · image-2512-12gb · image-layered
 │   ├── krea/              krea-2-ultimate-12gb
 │   ├── ming/              image-0.1-design-12gb
 │   ├── flux/              kontext · flux2-dev · flux3-klein-12gb · flux1-krea-dev-12gb
@@ -326,6 +326,15 @@ The_frizzy1-Workflows/
 │   ├── seedvr/            seedvr2-upscaler
 │   ├── story/             story-creator-12gb
 │   ├── 3d/                image-to-3d-ultimate-12gb
+│   ├── anima/             anima
+│   ├── capybara/          image-edit
+│   ├── cosmos/            predict2-12gb
+│   ├── ideogram/          ideogram-4-12gb
+│   ├── kandinsky/         kandinsky-5
+│   ├── lens/              lens-12gb
+│   ├── longcat/           image-12gb
+│   ├── mage/              mage-flow
+│   ├── mochi/             mochi-1-12gb
 │   └── audio/             minimax-music3-12gb · yue2-music-12gb · ace-step-1.5 · stable-audio-3 · ai-audio-maker
 │       └── <workflow>/
 │           ├── README.md          what it is, settings, nodes

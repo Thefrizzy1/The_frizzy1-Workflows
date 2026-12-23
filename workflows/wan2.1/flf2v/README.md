@@ -1,5 +1,8 @@
 # The_frizzy1 - Wan 2.1 FLF2V v2.0.1
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Simple first-frame → last-frame video generation with Wan 2.1. Low-VRAM / laptop friendly (**4 GB**).
 
 | | |

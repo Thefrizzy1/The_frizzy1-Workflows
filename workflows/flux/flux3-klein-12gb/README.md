@@ -1,5 +1,7 @@
 # The_frizzy1 - FLUX 3 Klein · 12 GB v2.0.0
 
+<a href="https://www.youtube.com/watch?v=1hcEfrc066o"><img src="https://img.youtube.com/vi/1hcEfrc066o/mqdefault.jpg" width="640" alt="Watch the video"></a>
+
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > FLUX 3 Image Klein (Black Forest Labs, 5.6B) on a 12 GB card: text to image, and editing with 1 to 4 reference
@@ -13,7 +15,7 @@
 | **Needs** | 12 GB VRAM · 32 GB system RAM (ComfyUI peaked at 4.1 GB) · ComfyUI **0.41+** |
 | **Tested on** | Text to image v2.0.0: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3. v1.0.x files: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.43.1 · sage attention. Low-VRAM edit file (v1.1.0): RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0, and RTX PRO 4000 Blackwell 24 GB capped to 6, 8 and 12 GiB budgets · 64 GB RAM · ComfyUI 0.45.3 |
 | **ComfyUI 0.45.3** | The text to image file (v2.0.0) and the low-VRAM edit file ran on 0.45.3. The edit file (v1.0.3: same nodes and settings as v1.0.1) was not run on 0.45.3. All nodes are core in 0.45.3. |
-| **YouTube explainer** | (no video yet) |
+| **YouTube explainer** | [MOSS Image vs MiniMax H3 Image vs FLUX 3 Klein](https://www.youtube.com/watch?v=1hcEfrc066o) |
 | **License** | Workflow: MIT · FLUX 3 Image Klein: FLUX Kommunity License |
 
 ## Quick start

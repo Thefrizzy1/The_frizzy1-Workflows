@@ -1,4 +1,11 @@
 # Changelog — AI Influencer · 12 GB
+## v2.0.2 (2026-12-23)
+- **Notes only**, all four workflows. Same nodes and settings as v2.0.0 (workflows 1 and 2) and v2.0.1 (workflows 3 and 4); not rendered again.
+- Workflow 4: the How to use note said `v2.5.0` in its title and `MiniMax H3 Ultimate v2.5.0` as its heading. Now the title is `How to use · v2.0.2` and the heading is `How to use - AI Influencer 4 v2.0.2 (MiniMax H3 Ultimate v2.5.0 graph)`.
+- Workflows 1 and 2: the notes said `workflow 1 of 2` / `workflow 2 of 2` and `Both AI Influencer workflows use the same three files`. Now `1 of 4` / `2 of 4` and `Workflows 1 and 2 use the same three files`.
+- Workflows 1, 2 and 3: the channel name in the note text is `the_frizzy1` (links and file names unchanged), and the version in the note is v2.0.2.
+- Checked with a script: each new file equals the old one in every node, link and subgraph except the Note / MarkdownNote nodes.
+- v2.0.0 of workflows 1 and 2 and v2.0.1 of workflows 3 and 4 moved to `source/`.
 ## v2.0.1 (2026-12-20)
 - **Fix for ComfyUI 0.49**, workflow 4 (MiniMax H3 Ultimate): it opened there with the older turbo LoRAs (v1.0 and v0.1), and its notes linked to those. Now it's v1.2 and v1.0 everywhere. ComfyUI 0.49 reads a second copy of the settings that is saved in the file, and that copy was old. On 0.47 the file was already right.
 - Workflow 3 (Viggle Remake swap): the save name was an old one on 0.49. Now it saves in `AI influencer/` again.

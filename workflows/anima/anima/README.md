@@ -1,5 +1,8 @@
 # The_frizzy1 — Anima v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Anima Base v1.0 text to image for anime and illustration, with a one-click Turbo switch (8 steps). Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Anima models and the Turbo LoRA: [CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md), plus the NVIDIA Open Model License as a Cosmos derivative. The authors' summary: you may sell the pictures, you may not run the model as a paid service. |
 
 ## Preview

@@ -12,7 +12,7 @@
 | **Tasks** | Edit one image · Text to image |
 | **Needs** | 12 GB VRAM: both files ran on an RTX 3060 12 GB (32 GB RAM) |
 | **Tested on** | RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (text to image v1.1.0, edit v1.0.1) · edit v1.0.0: RTX 3060, ComfyUI 0.43.1 · text to image v1.1.0: RTX PRO 4000 Blackwell 24 GB, ComfyUI 0.45.3 |
-| **YouTube explainer** | (no video yet) |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Fibo 2.0: **CC BY-NC 4.0, non-commercial only** · Qwen3-VL: Apache-2.0 |
 
 ## Quick start
