@@ -50,14 +50,14 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
 ## New in v1.6.0
 
-- **Opens at Megapixels 0.9 (1280x736)** with a new example prompt. Set 2.0 for 1920x1088, as v1.5.0 opened.
+- **Opens at Megapixels 0.9 (1280x736)**. The example prompt is the same rainy neon street as before, now with a spoken line and music. Set 2.0 for 1920x1088, as v1.5.0 opened.
 - **A second Run with another Seed doesn't run the text encoder again** (Loop off).
 - **Loop reads the prompts of clip 2 and later in one go**, not one before every clip. ComfyUI still reads those again on every Run.
 - New input **Reference video (<Video 1>)** for R2V. Slow: 307.4 s for a 3 s test clip against about 50 s without it.
 - **Sparse attention is Spark now.** It only does something when H3 itself makes a big picture (Upscale Off at about 0.9 Megapixels, or bigger).
 - Needs **ComfyUI 0.49+** and **ComfyUI-piFlow 1.4.4+**.
 
-**What was tested (23 Dec 2026).** On a 24 GB server card with ComfyUI 0.49.3, jobs sent with a script. These are that card's times, not RTX 3060 times.
+**What was tested (23 Dec 2026).** On a 24 GB server card with ComfyUI 0.49.3, jobs sent with a script. These are that card's times. The RTX 3060 times are under the table.
 
 | Run | You get | Time |
 |---|---|---|
@@ -73,7 +73,9 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
 Every mode except Ripple ran, and so did Loop with I2V, First + last and Extend. The three Upscale Off rows and the Reference video row are from earlier builds of v1.6.0; the rest is this file.
 
-**Not tested:** nothing on the RTX 3060 yet, and the file was not opened in ComfyUI's own page. Ripple, RelayVSR 2x, pi-H3 2 steps, Pika Flex and Pika Flex Turbo did not run on the server. The server's VRAM reading (about 23.1 GB on every job) says nothing about 12 GB: ComfyUI 0.49 fills whatever card it gets.
+**RTX 3060 12 GB.** (24 Dec 2026, ComfyUI 0.47.4, started without `--use-ck-attention`, piFlow 1.4.3, Steppe 1.4.1, jobs sent with a script, one run each): as it opens, 5 s at 1280x736, 221.3 s on the first run and 185.0 s with another seed. Loop, 2 clips of 3 s at Megapixels 0.4: 161.2 s, 167.1 s with another seed. Highest VRAM reading: 11.7 GB of 12 GB. ComfyUI 0.47 has no Spark, so the switched-off Sparse attention node was set to Sol for these runs; the file as it is needs 0.49.
+
+**Not tested:** the other modes on the RTX 3060, and the file was not opened in ComfyUI's own page. Ripple, RelayVSR 2x, pi-H3 2 steps, Pika Flex and Pika Flex Turbo did not run on the server. The server's VRAM reading (about 23.1 GB on every job) says nothing about 12 GB: ComfyUI 0.49 fills whatever card it gets.
 
 ## The best way to run it
 
@@ -100,7 +102,7 @@ If you want something else:
 | Setting | Default | What it does |
 |---|---|---|
 | Mode | T2V | which of the 9 modes runs (see below) |
-| Prompt | a lighthouse keeper who says one line, in MiniMax's format | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
+| Prompt | a woman in a yellow raincoat on a rainy neon street, in MiniMax's format (the scene of v1.5.0, now with a spoken line and music) | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
 | Length (s) | 5 | rounded up to H3's frame steps (5 s = 124 frames at 24 fps) |
 | Aspect ratio | 16:9 | the shape, unless a First frame sets it |
 | Megapixels | 0.9 | the size you get: 0.9 = 1280x736, 2.0 = 1920x1088, 0.4 = 864x480 |
@@ -240,7 +242,7 @@ Turn on **Reference sound: put its own file on the video** and the saved video g
 | A red box (missing model) | one of the starter files isn't in its folder yet: see [downloads.md](downloads.md), then press **R** |
 | The run stops with "Model in folder ... not found" | your Mode, Speed or Upscale needs a file you don't have yet: the error names it, [downloads.md](downloads.md) has the link |
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
-| Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the lighthouse prompt it opens with: describe your picture in it |
+| Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
 | An error from the pi-H3 adapter or the sampler | update ComfyUI-piFlow to 1.4.4 or newer |
 | An error from BlockSparseAttention when you load or run | update ComfyUI to 0.49 or newer |
 | **NaN** or `custom` in a "length" box, or `Failed to convert an input value to INT: length, custom` | another node pack on your PC changes every box called "length". Get v1.4.1 or newer: there it can't stop the workflow anymore |

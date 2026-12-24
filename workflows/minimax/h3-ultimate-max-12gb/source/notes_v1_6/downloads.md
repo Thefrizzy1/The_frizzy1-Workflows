@@ -47,4 +47,4 @@ Restart ComfyUI once when you have all three. IMPORT FAILED behind WepeNerd? The
 
 **License:** the free MiniMax H3 license doesn't cover the EU, the UK, South Korea and the USA. There you have to [ask MiniMax](https://platform.minimax.io/h3-license) first.
 
-_Tested on: a 24 GB server card, ComfyUI 0.49.3, ComfyUI-piFlow 1.4.4, ComfyUI-Steppe 2.0.0, ComfyUI-WepeNerd 0.2.0 (23 Dec 2026). Not run on the RTX 3060 yet._
+_Tested on: a 24 GB server card, ComfyUI 0.49.3, ComfyUI-piFlow 1.4.4, ComfyUI-Steppe 2.0.0, ComfyUI-WepeNerd 0.2.0 (23 Dec 2026). On the RTX 3060 12 GB (24 Dec 2026): as it opens 221.3 s, 185.0 s with another seed._
