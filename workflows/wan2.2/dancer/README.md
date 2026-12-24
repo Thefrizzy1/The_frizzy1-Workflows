@@ -1,5 +1,8 @@
 # The_frizzy1 — Wan Dancer Music to Dance v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Turn one picture of a person and a piece of music into a dance video that follows the beat. Wan Dancer 14B, core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Wan Dancer: Apache-2.0 ([Wan-AI/Wan-Dancer-14B](https://huggingface.co/Wan-AI/Wan-Dancer-14B), model card) · Wan 2.1 files: Apache-2.0 ([Comfy-Org/Wan-2.1](https://huggingface.co/Comfy-Org/Wan-2.1)) · lightx2v LoRA: Apache-2.0 ([lightx2v](https://huggingface.co/lightx2v/Wan2.1-I2V-14B-480P-StepDistill-CfgDistill-Lightx2v)) |
 
 ## Preview

@@ -1,5 +1,8 @@
 # The_frizzy1 — ACE-Step 1.5 XL Music v1.1.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Songs with vocals from a style description and your lyrics, with ACE-Step 1.5 XL. Two workflows: **XL turbo · 12 GB** (8 steps, tested on an RTX 3060) and **XL base** (50 steps). Core ComfyUI nodes only, MIT model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | XL turbo: RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.45.3 · XL base: RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · ACE-Step 1.5 XL: MIT ([model page](https://huggingface.co/ACE-Step/acestep-v15-xl-base)) · the Comfy-Org repackage is tagged Apache-2.0 |
 
 ## Preview

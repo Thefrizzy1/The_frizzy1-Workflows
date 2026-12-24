@@ -1,5 +1,8 @@
 # The_frizzy1 — SDXL v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > SDXL base 1.0 text to image: one checkpoint file, 25 steps, 1024x1024. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 · RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · SDXL base 1.0: [CreativeML Open RAIL++-M](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) |
 
 ## Preview

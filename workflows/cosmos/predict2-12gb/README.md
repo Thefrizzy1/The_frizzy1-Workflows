@@ -1,5 +1,8 @@
 # The_frizzy1 — Cosmos Predict2 2B · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > NVIDIA Cosmos Predict2 2B in two workflows: text to image (1024x1024 in 23 s) and image to video (a 5.8 s, 848x480 clip from one picture in about 8 minutes). Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Cosmos Predict2: [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license) (commercial use allowed; read the text) · Wan 2.1 VAE: Apache-2.0 |
 
 ## Preview

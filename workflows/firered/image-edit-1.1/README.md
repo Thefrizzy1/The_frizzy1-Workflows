@@ -1,5 +1,8 @@
 # The_frizzy1 — FireRed Image Edit 1.1 v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Edit a picture with a written instruction, or combine up to three pictures, with FireRed Image Edit 1.1. Core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · FireRed Image Edit 1.1 and its Lightning LoRA: Apache-2.0 · the community conversions are tagged Apache-2.0 on their pages · text encoder and VAE: see [Comfy-Org/Qwen-Image_ComfyUI](https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI) |
 
 ## Preview

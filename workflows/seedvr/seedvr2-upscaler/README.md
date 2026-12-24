@@ -1,5 +1,8 @@
 # The_frizzy1 — SeedVR2 Upscaler v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Upscale and restore a **picture** or a **video** in one step with SeedVR2 (int8). Two small workflows,
 > core ComfyUI nodes only, no prompt. Not verified on a 12 GB card; measured on a 24 GB card in 12 and 10 GiB budgets.
 
@@ -11,7 +14,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell SFF Edition 24 GB · ComfyUI 0.45.3 · no VRAM flag, plus a second instance in 12 and 10 GiB `--reserve-vram` budgets |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | None yet |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · SeedVR2 models: Apache-2.0 |
 
 ## Preview

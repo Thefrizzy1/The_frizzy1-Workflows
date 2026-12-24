@@ -1,5 +1,7 @@
 # The_frizzy1 - Pika H3 Flex · 12 GB v3.0.1
 
+<a href="https://www.youtube.com/watch?v=eB1tKTlqeFE"><img src="https://img.youtube.com/vi/eB1tKTlqeFE/mqdefault.jpg" width="640" alt="Watch the video"></a>
+
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 > Pika's **Flex** LoRAs on every local MiniMax H3 mode, in one workflow: text, a start frame, an end frame, references,

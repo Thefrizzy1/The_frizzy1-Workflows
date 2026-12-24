@@ -1,5 +1,8 @@
 # The_frizzy1 — Hunyuan Video 1.5 I2V · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Turn one picture and a prompt into a 5 s video with Tencent's Hunyuan Video 1.5 (8.3B), using the 480p step-distilled model (12 steps) and an optional 720p upscale. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Hunyuan Video 1.5: [Tencent Hunyuan Community Licence](https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/LICENSE), which **does not apply in the EU, the UK or South Korea** and needs a separate licence above 100 million monthly users · SigCLIP vision file: Apache-2.0 ([Comfy-Org/sigclip_vision_384](https://huggingface.co/Comfy-Org/sigclip_vision_384)) |
 
 ## Preview

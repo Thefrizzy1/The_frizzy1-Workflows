@@ -1,5 +1,8 @@
 # The_frizzy1: Hunyuan Video Low-VRAM v1.1.2
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Semi-native Hunyuan Video (text to video) on **4 GB VRAM**. GGUF + upscaler + RifleX. Works, but slow. Wan 2.1 is often better on tiny GPUs.
 
 | | |

@@ -1,5 +1,8 @@
 # The_frizzy1 — Lens + Lens Turbo · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Text to image up to 1440x1440 with Microsoft's Lens (3.8B, MIT): a 4-step Turbo file and a 20-step file with a negative prompt. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Lens and Lens Turbo: MIT ([microsoft/Lens](https://github.com/microsoft/Lens)), released by the authors "for research purposes only" · text encoder GPT-OSS 20B: Apache-2.0 |
 
 ## Preview

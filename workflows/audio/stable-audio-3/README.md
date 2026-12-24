@@ -12,7 +12,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 (frontend 1.57.6) |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Stable Audio 3: [Stability AI Community License](https://huggingface.co/stabilityai/stable-audio-3-medium-base/blob/main/LICENSE.md) (free below US$1 million yearly revenue) · T5Gemma: Gemma Terms of Use · Qwen3.5: Apache-2.0 |
 
 ## Preview

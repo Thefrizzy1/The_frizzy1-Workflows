@@ -1,4 +1,4 @@
-# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v3.0.0
+# The_frizzy1 - MiniMax H3 Ultimate · 12 GB v3.1.0
 
 <a href="https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg"><img src="https://img.youtube.com/vi/KJNksY9Ur3w/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -16,7 +16,7 @@
 | **Speed** | MiniMax turbo LoRA (8 steps, default) · Pika Flex (6) · Pika Flex Turbo (4) · None (20) |
 | **Upscale** | RelayVSR 2x (default) · Off. Megapixels is always the size you get |
 | **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · no node packs · 47.5 GB disk for the seven needed files, 79.4 GB for everything ([downloads.md](downloads.md)) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · models on an NVMe SSD, the text encoder on a second drive · Windows 11 · 23 Dec 2026 |
+| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · models on an NVMe SSD, the text encoder on a second drive · Windows 11 · v3.1.0 on 24 Dec 2026 ([what ran](#new-in-v310)), the time table on 23 Dec 2026 with v3.0.0 |
 | **License** | Workflow: MIT · MiniMax H3: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (see below) · RelayVSR: Apache-2.0 |
 
 ## The licence (read this first)
@@ -37,10 +37,19 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 2. **Download** the seven files marked "Always" in [downloads.md](downloads.md), 47.5 GB: that runs the way it opens. Get the others when you want that Speed, Mode or Model (all 17 together: 79.4 GB).
    - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
    - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
-3. **Load** `The_frizzy1_minimax-h3-ultimate-12gb_v3.0.0.json` and press **Run**: it makes a T2V with the default prompt,
+3. **Load** `The_frizzy1_minimax-h3-ultimate-12gb_v3.1.0.json` and press **Run**: it makes a T2V with the default prompt,
    1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_ultimate_00001_.mp4`.
 
 ComfyUI can warn about missing models when you open it. If you have the files for your settings, close the warning and press Run.
+
+## New in v3.1.0
+
+- **A second Run with another Seed doesn't load the text encoder again.** As it opens on my RTX 3060: **148.4 s**, against 377.5 s in v3.0.0.
+- **Loop reads the prompts of clip 2 and later in one go**, not one before every clip. ComfyUI still reads those again on every Run.
+- New input **Reference video (<Video 1>)** for R2V. Off by default, and slow.
+- The example prompt is the same rainy neon street as before, now with a spoken line and music.
+
+Tested on 24 Dec 2026 with jobs sent by a script: as it opens, 160.2 s on the first run and 148.4 s with another seed. Loop, the other modes and the Reference video did not run on this file, and it was not opened in ComfyUI's own page. The same change ran in every mode except Ripple in [Ultimate Max v1.6.0](../h3-ultimate-max-12gb), on a 24 GB server card.
 
 ## New in v3.0.0
 
@@ -131,6 +140,7 @@ In this workflow I ran Loop once: 2 clips of 3 s at Megapixels 0.4, 582.1 s. The
 5. **Video**: ControlNet reads the pose of the person in it; Extend continues it.
 6. **Guide frame 1, 2, 3**: Multiframe only. Pictures the video passes through, at the times set by **Guide 1-3 at (s)** on the node (1.5, 3 and 5 s to start with).
 7. **Reference sound**: a voice or sound for H3 to take after (R2V, Multiframe, ControlNet). Write `<Audio 1>` in the prompt, e.g. `<Picture 1> says "..." in the voice of <Audio 1>`. It is a reference, not a soundtrack: H3 makes new sound that sounds like it. Optional. Want the file itself as the sound of the video? See [the Reference sound's own file](#the-reference-sounds-own-file-on-the-video).
+8. **Reference video**: a short clip for H3 to look at, like a Reference picture that moves (R2V, Multiframe, ControlNet). Switch on **both** boxes: **Reference video** and **Reference video: frames + sound** under it. Write `<Video 1>` in the prompt. Keep it short (a few seconds, 24 fps): every second costs memory, and it is slow. Optional.
 
 **The modes** (Mode dropdown on the node)
 
@@ -168,6 +178,8 @@ In this workflow I ran Loop once: 2 clips of 3 s at Megapixels 0.4, 582.1 s. The
 | Very slow first run | the first run loads 40+ GB of models; from a hard disk that takes much longer. Use an SSD |
 
 ## My RTX 3060 times (v3.0.0, 23 Dec 2026)
+
+**v3.1.0, 24 Dec 2026: as it opens, 160.2 s on the first run and 148.4 s with another seed.** The table below is v3.0.0. Its "another seed" rows are slower than v3.1.0, because v3.0.0 loaded the text encoder again on every run. The other rows were not run again.
 
 **v3.0.0 is slower than v2.7.1 as it opens: 377.5 s against 112.9 s for the same 5 s clip.** Two reasons. With the Loop part in the workflow, ComfyUI runs the text step again on every run, so the text encoder and then the video model are loaded again each time (in my log: 51 s and about 67 s). And Better sound, on by default, adds a second pass (247.8 s with it off). If you only make single clips and want the old speed, v2.7.1 is in [source/](source).
 

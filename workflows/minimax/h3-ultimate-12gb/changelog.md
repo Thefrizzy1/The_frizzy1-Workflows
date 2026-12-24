@@ -1,4 +1,15 @@
 # Changelog - MiniMax H3 Ultimate · 12 GB
+## v3.1.0 (2026-12-24)
+- **Change only the Seed and the text encoder doesn't run again.** The first clip's prompt is now read outside the loop, so ComfyUI keeps it for the next Run. With Loop off that is the whole video. On the RTX 3060, as it opens: 148.4 s with another seed. v3.0.0 took 377.5 s.
+- **Loop: the prompts of clip 2 and later are read in one go**, in a small loop of their own, instead of one before every clip. ComfyUI still reads them again on every Run: it keeps nothing that sits inside a loop.
+- New input **Reference video (<Video 1>)** for R2V, with its sound. Off by default, and slow.
+- The example prompt is the same rainy neon street as before, now with a spoken line and music. It still opens with MiniMax turbo, RelayVSR 2x, Megapixels 0.9 (1280x736), 5 s, Better sound on, Loop off.
+- **Sparse attention stays Sol**, so ComfyUI 0.47 still runs this file. Ultimate Max v1.6.0 has Spark, which needs ComfyUI 0.49.
+- The same graph change as Ultimate Max v1.6.0. Still ComfyUI's own nodes only.
+- Tested on 24 Dec 2026 on the RTX 3060 12 GB (ComfyUI 0.47.4, started without `--use-ck-attention`), jobs sent with a script, one run each. T2V as it opens: 160.2 s on the first run (right after another workflow), 148.4 s with another seed. Highest VRAM reading while it ran: 11.6 GB of 12 GB.
+- **Not tested:** the prompt now in the file (the runs used an earlier example prompt), and the file was not opened in ComfyUI's own page. Loop and the other modes did not run on this file. The same change ran in every mode except Ripple in Ultimate Max v1.6.0, on a 24 GB server card. The Reference video did not run here.
+- v3.0.0 moved to `source/`.
+
 ## v3.0.0 (2026-12-23)
 - **Now the same workflow as [Ultimate Max](../h3-ultimate-max-12gb), without the three node packs.** Built from Ultimate Max v1.5.0 by taking out Speed pi-H3 (ComfyUI-piFlow), Upscale Steppe 2x (ComfyUI-Steppe) and Mode Ripple (ComfyUI-WepeNerd). ComfyUI's own nodes only, as before.
 - New from Ultimate Max: **Loop** (a longer video out of several clips), **Better sound** (on by default), the **Model** dropdown (Auto / FL2VA / Ref2VA, only that file loads), the 12 numbered groups inside.

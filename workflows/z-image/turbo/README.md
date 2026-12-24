@@ -1,5 +1,8 @@
 # The_frizzy1 - Z-Image Turbo GGUF v1.0.1
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Fast, tiny text-to-image with Z-Image Turbo, GGUF-quantised for **4 GB VRAM**. Beginner friendly.
 
 | | |

@@ -1,4 +1,7 @@
 # The_frizzy1 - Hunyuan3D 2.1 · 12 GB v1.0.0
+
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
 > One picture in, a 3D shape (.glb) out, with Tencent's Hunyuan3D 2.1, the newest Hunyuan 3D model that runs locally in ComfyUI. One node, simple dropdowns for quality, mesh detail and face count, and the background is removed for you. Core ComfyUI nodes only, tested on an RTX 3060 12 GB.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX 3060 12 GB · 32 GB RAM · ComfyUI 0.47.0 (`--use-ck-attention`), model file on a 7200 rpm hard disk |
 | **CivitAI** | Not published |
 | **Hugging Face** | [The-frizzy1/The_frizzy1-Workflows](https://huggingface.co/The-frizzy1/The_frizzy1-Workflows/tree/main/workflows/hunyuan/hunyuan3d-2.1-12gb) |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Hunyuan3D 2.1: [Tencent Hunyuan 3D 2.1 Community License](https://huggingface.co/tencent/Hunyuan3D-2.1/blob/main/LICENSE): **does not cover use in the EU, the UK or South Korea** |
 
 ## Preview

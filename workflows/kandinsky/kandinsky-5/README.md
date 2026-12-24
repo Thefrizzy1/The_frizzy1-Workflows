@@ -1,5 +1,8 @@
 # The_frizzy1 — Kandinsky 5.0 Lite v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Kandinsky 5.0 Lite in three small workflows: text to image, text to video and image to video. Core ComfyUI nodes only, MIT-licensed models.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 started with `--reserve-vram 12` |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Kandinsky 5.0 Lite models: MIT · text encoders and VAEs: see their pages ([Qwen2.5-VL repack](https://huggingface.co/Comfy-Org/HunyuanVideo_1.5_repackaged), [CLIP-L](https://huggingface.co/comfyanonymous/flux_text_encoders) Apache-2.0, [Flux ae](https://huggingface.co/Comfy-Org/z_image_turbo), [HunyuanVideo VAE](https://huggingface.co/Kijai/HunyuanVideo_comfy) "other") |
 
 ## Preview

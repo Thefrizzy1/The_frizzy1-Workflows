@@ -1,0 +1,5 @@
+integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium tracking shot at night frames a young woman with short black hair in a bright yellow raincoat walking along a rainy city street, pink and blue neon signs reflecting on the wet pavement and steam rising from a street food stall behind her. The camera tracks beside her at slow speed as her boots splash through shallow puddles. She stops, pushes her hood back, tilts her head up to look at the falling rain, and a slow smile spreads across her face. The camera pushes in with small amplitude at slow speed toward her face as raindrops run down her cheeks, and the young woman with a soft, warm voice (S1) says: <d>[English] Finally. I love this city when it rains.</d> She closes her eyes and the neon light flickers across her face.
+
+overall_soundscape: Steady rain patters on the pavement and on her raincoat while distant city traffic hums and a neon sign buzzes overhead. Her footsteps splash through the puddles and stop.
+
+non_diegetic_music: A slow, dreamy synth pad at a low tempo, with a soft electric piano melody on top.

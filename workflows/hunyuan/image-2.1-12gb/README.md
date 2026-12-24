@@ -1,5 +1,8 @@
 # The_frizzy1 — HunyuanImage 2.1 · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > HunyuanImage 2.1 text to image at 2K (2048x2048) with the distilled fp8 model: 8 steps, readable text in the picture. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · HunyuanImage 2.1: [Tencent Hunyuan Community License](https://huggingface.co/tencent/HunyuanImage-2.1/blob/main/LICENSE), which **does not apply in the EU, the UK or South Korea** and needs a separate licence above 100 million monthly users |
 
 ## Preview

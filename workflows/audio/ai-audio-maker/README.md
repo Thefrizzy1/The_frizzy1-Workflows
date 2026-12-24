@@ -1,5 +1,8 @@
 # The_frizzy1 - AI Audio Maker v1.0.1
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Generate synced audio for video (and standalone audio) using MMAudio in ComfyUI.
 
 | | |
@@ -38,6 +41,7 @@ The only pip package needed is `accelerate`, which ComfyUI-MMAudio requires (ins
 
 - ComfyUI with the core video nodes Load Video, Get Video Components, Create Video and Save Video (recent ComfyUI; checked on 0.45.3).
 - Custom node pack [ComfyUI-MMAudio](https://github.com/kijai/ComfyUI-MMAudio): MMAudio Model Loader, MMAudio Feature Utils Loader, MMAudio Sampler. Its `requirements.txt` includes `accelerate`.
+- `models.json` and [downloads.md](downloads.md) also list [ComfyUI-VideoHelperSuite](https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite), so `frizzy.py doctor` installs it. The v1.0.1 graph has no node from it: video in and out are the core nodes above.
 - ComfyUI 0.45.3 check (2026-11-14): the graph converts on 0.45.3, but it does not validate there yet: on the bench server ComfyUI-MMAudio failed to import (`No module named 'accelerate'`), so the three MMAudio nodes were unknown. Not run on 0.45.3.
 - Attention: on the 24 GB bench server `--use-sage-attention` used less VRAM at the same speed and `--use-ck-attention` gave a different output for the same seed (measured on Z-Image, not on MMAudio).
 

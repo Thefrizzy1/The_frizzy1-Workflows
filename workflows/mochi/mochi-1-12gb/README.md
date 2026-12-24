@@ -1,5 +1,8 @@
 # The_frizzy1 — Mochi 1 Preview · 12 GB v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Genmo Mochi 1 Preview text to video at 848x480, 30 fps, with the fp8 files. Core ComfyUI nodes only, Apache-2.0 model.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Mochi 1 Preview: Apache-2.0 (Genmo's [release post](https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video): "personal and commercial use") · files from [Comfy-Org/Mochi-Preview](https://huggingface.co/Comfy-Org/Mochi-Preview), tagged Apache-2.0 |
 
 ## Preview

@@ -1,4 +1,4 @@
-# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.5.0
+# the_frizzy1 - MiniMax H3 Ultimate Max · 12 GB v1.6.0
 
 <a href="https://www.youtube.com/watch?v=hwU46k3hIuQ"><img src="https://img.youtube.com/vi/hwU46k3hIuQ/mqdefault.jpg" width="640" alt="Watch the video"></a>
 
@@ -6,7 +6,7 @@
 
 > Every MiniMax H3 mode in one workflow, plus **Steppe 2x** (a sharper upscaler) and **Ripple** (change something in a clip
 > you already have). It opens on the settings I use: Lakonik's **pi-H3 1.5** in 4 steps + Steppe 2x, a 5 s clip with sound at
-> 1920x1088. **Max uses three node packs: ComfyUI-piFlow, ComfyUI-Steppe and ComfyUI-WepeNerd.** Want no custom nodes at all?
+> 1280x736 (Megapixels 0.9; set 2.0 for 1920x1088). **Max uses three node packs: ComfyUI-piFlow, ComfyUI-Steppe and ComfyUI-WepeNerd.** Want no custom nodes at all?
 > Use [MiniMax H3 Ultimate](../h3-ultimate-12gb).
 
 | | |
@@ -15,8 +15,8 @@
 | **Modes** | T2V · I2V (first frame) · last frame · first + last frame · R2V (references, + sound reference) · Multiframe · ControlNet (pose) · Extend · **Ripple (edit a clip)** · all with sound |
 | **Speed** | pi-H3 4 steps (default) · pi-H3 2 steps · MiniMax turbo LoRA (8 steps) · Pika Flex (6) · Pika Flex Turbo (4) · None (20) |
 | **Upscale** | Steppe 2x (default) · RelayVSR 2x (fastest) · Off. Megapixels is always the size you get |
-| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.47+** · **ComfyUI-piFlow 1.4.3+, ComfyUI-Steppe 1.4.1+, ComfyUI-WepeNerd** · 42.8 GB disk for the six needed files, 84.5 GB for everything ([downloads.md](downloads.md)) |
-| **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · ComfyUI-piFlow 1.4.3 · ComfyUI-Steppe 1.4.1 · ComfyUI-WepeNerd 0.2.0 · models on an NVMe SSD · Windows 11 · 15 Dec 2026 |
+| **Needs** | 12 GB VRAM · 32 GB system RAM (tested) · ComfyUI **0.49+** · **ComfyUI-piFlow 1.4.4+, ComfyUI-Steppe 1.4.1+, ComfyUI-WepeNerd** · 42.8 GB disk for the six needed files, 84.5 GB for everything ([downloads.md](downloads.md)) |
+| **Tested on** | v1.6.0: a 24 GB server card · ComfyUI 0.49.3 · ComfyUI-piFlow 1.4.4 · ComfyUI-Steppe 2.0.0 · ComfyUI-WepeNerd 0.2.0 · 23 Dec 2026 ([what ran](#new-in-v160)). Older versions: RTX 3060 12 GB · Ryzen 5 5600X · 32 GB RAM · ComfyUI 0.47.4 (`--use-ck-attention`) · models on an NVMe SSD · Windows 11 |
 | **License** | Workflow: MIT · MiniMax H3, the pi-H3 adapters and the Steppe H3 video weights: [MiniMax H3 Community License](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) (see below) · RelayVSR: Apache-2.0 · the ComfyUI-Steppe and ComfyUI-WepeNerd code: MIT |
 
 ## The licence (read this first)
@@ -33,26 +33,55 @@ Acceptable Use Policy. This is a summary, not legal advice: read [the licence](h
 
 ## Quick start
 
-1. **Update ComfyUI** to 0.47 or newer (tested on 0.47.4 and 0.49.1). Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
+1. **Update ComfyUI** to 0.49 or newer (v1.6.0 is tested on 0.49.3). Older ones don't have Spark attention and stop with an error. Portable: `update/update_comfyui.bat`, or **Update ComfyUI** in the Manager. Restart.
 2. **Install the three node packs**: the first two are in the Manager (Extensions button → search → Install), the third one isn't. Then restart ComfyUI once.
    All three are needed, also if you never use Ripple: ComfyUI won't run a workflow with a missing node.
-   - "piFlow": [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.3 or newer** (older versions don't have the pi-H3 1.5 adapters)
+   - "piFlow": [ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow) **1.4.4 or newer** (older versions stop with an error on ComfyUI 0.49)
    - "Steppe": [ComfyUI-Steppe](https://github.com/TensorForger/ComfyUI-Steppe) **1.4.1 or newer** (the Manager calls it Steppe Latent Upscaler)
-   - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → right click the zip → **Extract all** → open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (with the outer folder ComfyUI says IMPORT FAILED). It needs nothing that ComfyUI 0.47 doesn't already have.
+   - By hand: [ComfyUI-WepeNerd](https://github.com/WepeNerd/ComfyUI-WepeNerd) → **Code → Download ZIP** → right click the zip → **Extract all** → open the extracted folder and put the `ComfyUI-WepeNerd-main` folder that is **inside** it into `ComfyUI/custom_nodes/` (with the outer folder ComfyUI says IMPORT FAILED). It needs nothing that ComfyUI doesn't already have.
 
    Or `git clone` each link into `ComfyUI/custom_nodes`.
 3. **Download** the six files marked "Always" in [downloads.md](downloads.md), 42.8 GB: that runs the way it opens. Get the others when you want that Speed, Mode or Upscale (all 21 together: 84.5 GB).
    - Put each file **directly in the folder in its row**, for example `ComfyUI/models/loras/`, not in a folder inside it, and **don't rename it**.
    - Press **R** in ComfyUI when the files are in. Put them on an SSD if you can.
    - "not found", but you do have the file? Then it's usually in a folder inside that folder, or it has another name.
-4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.5.0.json` and press **Run**: it makes a T2V with the default prompt,
-   1920x1088, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
+4. **Load** `The_frizzy1_minimax-h3-ultimate-max-12gb_v1.6.0.json` and press **Run**: it makes a T2V with the default prompt,
+   1280x736, 5 s, with sound. The video lands in `ComfyUI/output/video/H3_Ultimate_Max_00001_.mp4`.
+
+## New in v1.6.0
+
+- **Opens at Megapixels 0.9 (1280x736)**. The example prompt is the same rainy neon street as before, now with a spoken line and music. Set 2.0 for 1920x1088, as v1.5.0 opened.
+- **A second Run with another Seed doesn't run the text encoder again** (Loop off).
+- **Loop reads the prompts of clip 2 and later in one go**, not one before every clip. ComfyUI still reads those again on every Run.
+- New input **Reference video (<Video 1>)** for R2V. Slow: 307.4 s for a 3 s test clip against about 50 s without it.
+- **Sparse attention is Spark now.** It only does something when H3 itself makes a big picture (Upscale Off at about 0.9 Megapixels, or bigger).
+- Needs **ComfyUI 0.49+** and **ComfyUI-piFlow 1.4.4+**.
+
+**What was tested (23 Dec 2026).** On a 24 GB server card with ComfyUI 0.49.3, jobs sent with a script. These are that card's times. The RTX 3060 times are under the table.
+
+| Run | You get | Time |
+|---|---|---|
+| T2V as it opens, 5 s | 1280x736, 124 frames | 86.7 s, then 80.6 s with another seed |
+| the same, Better sound off | 1280x736 | 60.5 s |
+| the same, MiniMax turbo (8 steps) | 1280x736 | 104.6 s |
+| T2V, Upscale Off, 5 s (H3 makes 1280x736 itself) | 1280x736 | 170 s, with Spark 104 s (the picture changes) |
+| T2V, Megapixels 2.0, Upscale Off, 5 s | 1920x1088 | 537 s |
+| Loop, 2 clips of 3 s, Megapixels 0.4 | 864x480, 158 frames | 92.9 s, then 88.6 s with another seed |
+| Loop, 3 clips of 3 s, Megapixels 0.4 | 864x480, 226 frames | 145.2 s |
+| R2V with 2 pictures, 3 s, Megapixels 0.4 | 864x480, 73 frames | 50.2 s |
+| the same + Reference video | 864x480 | 307.4 s |
+
+Every mode except Ripple ran, and so did Loop with I2V, First + last and Extend. The three Upscale Off rows and the Reference video row are from earlier builds of v1.6.0; the rest is this file.
+
+**RTX 3060 12 GB.** (24 Dec 2026, ComfyUI 0.47.4, started without `--use-ck-attention`, piFlow 1.4.3, Steppe 1.4.1, jobs sent with a script, one run each): as it opens, 5 s at 1280x736, 221.3 s on the first run and 185.0 s with another seed. Loop, 2 clips of 3 s at Megapixels 0.4: 161.2 s, 167.1 s with another seed. Highest VRAM reading: 11.7 GB of 12 GB. ComfyUI 0.47 has no Spark, so the switched-off Sparse attention node was set to Sol for these runs; the file as it is needs 0.49.
+
+**Not tested:** the other modes on the RTX 3060, and the file was not opened in ComfyUI's own page. Ripple, RelayVSR 2x, pi-H3 2 steps, Pika Flex and Pika Flex Turbo did not run on the server. The server's VRAM reading (about 23.1 GB on every job) says nothing about 12 GB: ComfyUI 0.49 fills whatever card it gets.
 
 ## The best way to run it
 
-**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 2.0 (1920x1088).**
+**How it opens: Speed pi-H3 4 steps · Upscale Steppe 2x · Megapixels 0.9 (1280x736).**
 
-**Megapixels 0.9 is faster** (1280x736): 144 s on the first run, 118 s on the second, for 5 s. The way it opens (1920x1088, 5 s) took 566.4 s on 23 Dec 2026, with the models already loaded.
+On my RTX 3060 that size took 144 s on the first run and 118 s on the second, for 5 s (v1.3.0). **Megapixels 2.0 gives 1920x1088** and took 566.4 s for the same clip (v1.5.0, models already loaded). v1.6.0 itself has not run on the RTX 3060 yet: see [what was tested](#new-in-v160).
 
 **12 s faster:** start ComfyUI with `--use-ck-attention` (right click `run_nvidia_gpu.bat` → Edit in Notepad, add it to the end of the first line, save, restart). That is what it saved on my RTX 3060. My times are with it on.
 
@@ -62,7 +91,7 @@ If you want something else:
 |---|---|
 | the fastest good clip | Megapixels 0.9, Upscale: RelayVSR 2x (softer hair and signs) |
 | to test a prompt | Speed: pi-H3 2 steps + RelayVSR 2x (people in the background smear) |
-| a faster clip, 1280x736 | Megapixels 0.9 |
+| a Full HD clip, 1920x1088 | Megapixels 2.0 |
 | a big clip, 2560x1440 | Megapixels 3.5, Upscale: Steppe 2x |
 | H3 without an upscaler | Upscale: Off |
 | the look of normal Ultimate | Speed: MiniMax turbo + RelayVSR 2x |
@@ -73,10 +102,10 @@ If you want something else:
 | Setting | Default | What it does |
 |---|---|---|
 | Mode | T2V | which of the 9 modes runs (see below) |
-| Prompt | rainy-street prompt in MiniMax's format | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
+| Prompt | a woman in a yellow raincoat on a rainy neon street, in MiniMax's format (the scene of v1.5.0, now with a spoken line and music) | pi-H3 1.5 likes detailed prompts: shot, soundscape, music ([MiniMax's guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)) |
 | Length (s) | 5 | rounded up to H3's frame steps (5 s = 124 frames at 24 fps) |
 | Aspect ratio | 16:9 | the shape, unless a First frame sets it |
-| Megapixels | 2.0 | the size you get: 2.0 = 1920x1088, 0.9 = 1280x736, 0.4 = 864x480 |
+| Megapixels | 0.9 | the size you get: 0.9 = 1280x736, 2.0 = 1920x1088, 0.4 = 864x480 |
 | Model | Auto | which H3 file is loaded: Auto (the Mode picks), FL2VA or Ref2VA. Only that file is loaded |
 | Speed | pi-H3 4 steps | sets the LoRA or adapter, steps, schedule, sampler and decode by itself |
 | **Better sound** | on | normal H3 redoes the sound after the clip is made, without the speed LoRA or adapter, while it looks at the finished clip, so the words stay on the lips. The picture doesn't change. About half a minute extra per 5 s clip (27 to 29 s on my RTX 3060). Not used in Ripple (that keeps your clip's own sound) and not needed with Speed None (that already is normal H3) |
@@ -87,7 +116,7 @@ If you want something else:
 | **Loop** | off | makes a longer video out of several clips in one run, see [Loop](#loop-longer-videos) |
 | Length of one clip / of the whole video | | only used with Loop on. The workflow works out the number of clips |
 | Frame interpolation 2x | off | RIFE 4.25, 24 → 48 fps (beta) |
-| Sparse attention | off | ComfyUI's built-in Sol attention |
+| Sparse attention | off | ComfyUI's built-in Spark attention: faster, and the picture changes a little. Compare with the same Seed |
 | Model files | | pick your own files from the list. ComfyUI also warns about files you don't have: that's fine if your Mode, Speed and Upscale don't use them, just press Run |
 | Your LoRA 1 / 2 | strength 0 | your own LoRAs; strength 0 = off |
 
@@ -95,6 +124,41 @@ pi-H3 **on the Ref2VA model is beta** (Auto uses it for R2V, Multiframe and Cont
 adapters are made for FL2VA.
 
 **Which Model?** For a first or last frame I recommend FL2VA. Ref2VA runs in the other modes too: try both with the same seed.
+
+## Other versions of the H3 model
+
+The workflow opens with the two official pruned int8 files. Other H3 files load the same way:
+
+1. Put the `.safetensors` file in `ComfyUI/models/diffusion_models/` and press **R**.
+2. On the Max node, pick it under **FL2VA model** (T2V, I2V, last frame, Extend, Ripple) or **Ref2VA model** (R2V, Multiframe, ControlNet).
+3. Press Run. Nothing else changes.
+
+A file made from the Ref2VA model goes in **Ref2VA model**, one made from FL2VA in **FL2VA model**. A file that does both can go in both.
+
+**Smaller or bigger official files** ([Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main/diffusion_models), one each for FL2VA and Ref2VA):
+
+| File ending | Size | Note |
+|---|---|---|
+| `_pruned_int8_convrot` | 20.97 GB | what the workflow opens with |
+| `_pruned_w6a8` | 15.98 GB | smaller. On my RTX 3060 the FL2VA one took 143.8 s / 120.7 s, the same as int8 (144.1 s / 118.3 s) |
+| `_pruned_fp8_scaled` | 20.96 GB | Comfy-Org's page says to use it only if int8 doesn't run on your PC |
+| `_int8_convrot` (not pruned) | 34.04 GB | not tested by me |
+| `_pruned_bf16` | 40.23 GB | not tested by me |
+| `_bf16` | 66.28 GB | not tested by me |
+
+**Files from other people.** I list them so you know they exist. What they do better is what their makers say, I haven't tested it in Max unless it says so.
+
+| File | Size | What its maker says |
+|---|---|---|
+| [Kijai `minimax_h3_fl2va_pruned_w4a8_mixed`](https://huggingface.co/Kijai/MiniMax-H3-experimental) | 12.54 GB | the smallest FL2VA file that loads without extra nodes |
+| [Singularity V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3) (Ref2VA) | 20.97 GB | better motion, camera work and references. I use it in [H3 Singularity Swap](../h3-singularity-swap-12gb) |
+
+Good to know:
+
+- **Speed.** The pi-H3 adapters are made for the official FL2VA model. On a changed model they are untested: if the picture looks wrong, try **Speed: MiniMax turbo** or **None**.
+- **Files with a turbo LoRA already built in** (for example [MATLOWAI fused turbo](https://huggingface.co/MATLOWAI/minimax-h3-fused-turbo-int8-convrot), 20.98 GB) need their own number of steps. Max sets the steps from **Speed** and has no box for that, so those files fit a plain ComfyUI workflow better.
+- **GGUF files** ([unsloth](https://huggingface.co/unsloth/MiniMax-H3-GGUF), [Abiray](https://huggingface.co/Abiray/MiniMax-H3-Pruned-GGUF)) don't show up in the list: they need the ComfyUI-GGUF node pack and its own loader, and Max doesn't use that.
+- Every one of these is still MiniMax H3, so the [licence](#the-licence-read-this-first) is the same.
 
 ## Loop: longer videos
 
@@ -143,7 +207,8 @@ Turn on **Reference sound: put its own file on the video** and the saved video g
 5. **Video**: ControlNet reads the pose of the person in it; Extend continues it.
 6. **Guide frame 1, 2, 3**: Multiframe only. Pictures the video passes through, at the times set by **Guide 1-3 at (s)** on the node (1.5, 3 and 5 s to start with).
 7. **Reference sound**: a voice or sound for H3 to take after (R2V, Multiframe, ControlNet). Write `<Audio 1>` in the prompt, e.g. `<Picture 1> says "..." in the voice of <Audio 1>`. It is a reference, not a soundtrack: H3 makes new sound that sounds like it. Optional.
-8. **Ripple Clip**: Ripple only. Load a clip, pick the shot, **Download frame**, edit that frame in any image editor or model, put it back with the button beside it. It has its own size and length (0.25 MP, up to 107 frames to start with).
+8. **Reference video**: two boxes, switch on both. A clip whose motion or look H3 should take after (R2V, Multiframe, ControlNet). Write `<Video 1>` in the prompt. New in v1.6.0.
+9. **Ripple Clip**: Ripple only. Load a clip, pick the shot, **Download frame**, edit that frame in any image editor or model, put it back with the button beside it. It has its own size and length (0.25 MP, up to 107 frames to start with).
 
 **The modes** (Mode dropdown on the node)
 
@@ -153,7 +218,7 @@ Turn on **Reference sound: put its own file on the video** and the saved video g
 | I2V (first frame) | the video starts on your picture | First frame |
 | Last frame | the video ends on your picture | Last frame |
 | First + last frame | it goes from one picture to the other | First + Last frame |
-| R2V (references) | your person, object or place in a new scene | Reference 1 (+ 2, + sound) |
+| R2V (references) | your person, object or place in a new scene | Reference 1 (+ 2, + sound, + video) |
 | Multiframe | references plus pictures it passes through at set times | Guide frames (+ references) |
 | ControlNet (pose) | the moves of the person in your video, in your prompt's look | Video (+ references) |
 | Extend (continue a clip) | your clip, continued | Video |
@@ -178,7 +243,8 @@ Turn on **Reference sound: put its own file on the video** and the saved video g
 | The run stops with "Model in folder ... not found" | your Mode, Speed or Upscale needs a file you don't have yet: the error names it, [downloads.md](downloads.md) has the link |
 | The run stops at a "Needs ..." node | your Mode needs an input that is still bypassed: click it, Ctrl+B |
 | Your picture is ignored (I2V, R2V) | the prompt still describes something else, like the rain prompt it opens with: describe your picture in it |
-| An error from the pi-H3 adapter | update ComfyUI-piFlow to 1.4.3 or newer |
+| An error from the pi-H3 adapter or the sampler | update ComfyUI-piFlow to 1.4.4 or newer |
+| An error from BlockSparseAttention when you load or run | update ComfyUI to 0.49 or newer |
 | **NaN** or `custom` in a "length" box, or `Failed to convert an input value to INT: length, custom` | another node pack on your PC changes every box called "length". Get v1.4.1 or newer: there it can't stop the workflow anymore |
 | The sound is metallic | switch **Better sound** on (it is on when you open the workflow). With a Reference sound: turn on **Reference sound: put its own file on the video** |
 | Out of memory | Megapixels 0.9 or 0.4, close other apps (the browser too), 32 GB RAM |

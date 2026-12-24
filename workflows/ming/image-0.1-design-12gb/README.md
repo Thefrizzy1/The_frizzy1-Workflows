@@ -14,7 +14,7 @@
 | **Needs** | 12 GB VRAM · 32 GB system RAM (peaked at 9.8 GB) · ComfyUI **0.39+** |
 | **Tested on** | RTX 3060 12 GB · Ryzen 5 5600X · 32 GB DDR4 · ComfyUI 0.39.2 (Comfy Desktop) |
 | **Checked on** | ComfyUI 0.45.3: converts and validates (every node is core in 0.45.3), not run there |
-| **YouTube explainer** | [▶ Ming Image 0.1 in ComfyUI: Posters, Text + Real Transparency (12GB)](https://www.youtube.com/watch?v=DTleXeD74vs&list=PLG_da2oqTx7k) |
+| **YouTube explainer** | [▶ This Free AI Makes Real Transparent PNGs (Ming Image, 12GB)](https://www.youtube.com/watch?v=DTleXeD74vs&list=PLG_da2oqTx7k) |
 | **License** | Workflow: MIT · Ming Image 0.1 Design: MIT |
 
 ## Quick start

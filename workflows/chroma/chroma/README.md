@@ -1,5 +1,8 @@
 # The_frizzy1 — Chroma1-HD v1.0.0
 
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
+
 > Chroma1-HD text to image with a real CFG and a working negative prompt: three files, 26 steps, 1024x1024. Core ComfyUI nodes only.
 
 | | |
@@ -10,7 +13,7 @@
 | **Tested on** | RTX PRO 4000 Blackwell 24 GB · 64 GB RAM · ComfyUI 0.45.3 |
 | **CivitAI** | Not published |
 | **Hugging Face** | Not published |
-| **YouTube explainer** | Not published |
+| **YouTube explainer** | none yet |
 | **License** | Workflow: MIT · Chroma1-HD: [Apache-2.0](https://huggingface.co/lodestones/Chroma1-HD) |
 
 ## Preview

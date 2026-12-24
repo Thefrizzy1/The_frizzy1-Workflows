@@ -1,4 +1,7 @@
 # The_frizzy1 - Story Creator · 12 GB v1.4.2
+
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
 > A script → a whole story video: the same character in every scene, every scene moving, characters talking on screen,
 > a narrator, music. The "long AI story video" trend, run on your own PC. Qwen Image 2.1 Turbo makes the stills,
 > MiniMax H3 turns each one into a moving scene with sound, YuE2 makes the song. Core ComfyUI nodes only, tested on an

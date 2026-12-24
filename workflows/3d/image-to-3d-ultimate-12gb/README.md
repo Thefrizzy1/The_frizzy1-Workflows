@@ -1,4 +1,7 @@
 # The_frizzy1 — Image to 3D Ultimate · 12 GB v2.0.2
+
+☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
+
 > One image in, textured .glb out - Pixal3D or TRELLIS.2 from a dropdown. Core ComfyUI nodes only.
 
 | | |

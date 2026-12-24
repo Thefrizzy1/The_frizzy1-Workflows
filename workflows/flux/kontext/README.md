@@ -4,12 +4,12 @@
 
 ☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
-> Realistic, cinematic image generation **and editing** with Flux Dev / Schnell / Kontext on **4 GB VRAM**. Two-pass sampling + core EasyCache for speed.
+> Realistic, cinematic text-to-image generation with Flux Dev / Schnell / Kontext on **4 GB VRAM**. Two-pass sampling + core EasyCache for speed.
 
 | | |
 |---|---|
 | **Model family** | Flux (Dev · Schnell · Kontext) |
-| **Tasks** | Text → Image · Image editing |
+| **Tasks** | Text → Image |
 | **Workflow file** | `The_frizzy1_flux-kontext-gguf_v2.3.0.json` |
 | **Min VRAM** | 4 GB |
 | **CivitAI** | https://civitai.com/models/1311703 |
@@ -29,14 +29,13 @@
 <sub>Example outputs from this workflow.</sub>
 
 ## Overview
-Semi-realistic results in ~30 steps on a 4 GB laptop. Two samplers plus core EasyCache. **Kontext** adds
-image editing on top of generation. Three optional style LoRAs ship referenced in the graph.
-Note: the shipped graph has no image input (no ReferenceLatent), so as shipped it does text to image only.
+Semi-realistic results in ~30 steps on a 4 GB laptop. Two samplers plus core EasyCache. Three optional style LoRAs ship referenced in the graph.
+Note: the Kontext model can edit images, but the shipped graph has no image input (no ReferenceLatent), so as shipped it does text to image only.
 
 ## Model guide
 | Model | Best for |
 |---|---|
-| Kontext | Quality + image editing |
+| Kontext | Quality (image editing needs an image input, which this graph does not have) |
 | Dev | Quality generation |
 | Schnell | Speed, fewer steps |
 | PixelWave | Best realism |
