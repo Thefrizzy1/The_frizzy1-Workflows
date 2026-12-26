@@ -6,20 +6,22 @@
 Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 GB "Ultimate" workflows**
 (every mode in one file, core ComfyUI nodes only, tested on an RTX 3060), and **GGUF workflows down to 4 GB VRAM**.
 
-[![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
+[![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
 [![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
 </div>
 
-☕ If a workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
-
-▶ **New here?** Watch [How to Use My Free ComfyUI Workflows (12GB to 4GB)](https://www.youtube.com/watch?v=NcUGlHVQKuw).
+▶ **New here?** Watch [How to Use My Free ComfyUI Workflows (12GB to 4GB)](https://www.youtube.com/watch?v=NcUGlHVQKuw). More on **[my YouTube channel](https://www.youtube.com/@the_frizzy1)**.
 
 💸 **New: [AI subscriptions vs one RTX 3060](https://github.com/Thefrizzy1/ai-subscriptions-vs-rtx-3060)**: which paid AI tools these free workflows replaced, with every prompt, time, cost and link from the video.
+
+💬 **Stuck, or want to show what you made?** Ask in [Discussions](https://github.com/Thefrizzy1/The_frizzy1-Workflows/discussions).
+
+☕ **1 coffee = 1 happy creator.** If a workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
 
 ---
 
