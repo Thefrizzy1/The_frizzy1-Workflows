@@ -48,74 +48,29 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 
 ## Which workflow should I use?
 
+**Not sure? Start with [MiniMax H3 Ultimate Max](workflows/minimax/h3-ultimate-max-12gb).** Text, pictures or a clip in, video with sound out.
+These are my picks. Every workflow is in the [full list](#workflows). On a 4 GB card, go [here](#newest-vs-older).
+
 | I want to… | Use | Runs on |
 |---|---|---|
-| Make **video** from text or an image, best quality | [Wan 2.2 GGUF Low-VRAM](workflows/wan2.2/gguf-lowvram) | 4 GB+ |
-| **Animate a person** from a driving video (unlimited length) | [Wan 2.2 Animate](workflows/wan2.2/animate) | 4 GB+ |
-| The **fastest / lightest** video path | [Wan 2.1 GGUF Low-VRAM](workflows/wan2.1/gguf-lowvram) | 4 GB+ |
-| Video from **first frame → last frame** | [Wan 2.1 FLF2V](workflows/wan2.1/flf2v) | 4 GB+ |
-| One **single-file** Wan 2.2, simplest setup | [Wan 2.2 AIO Rapid](workflows/wan2.2/aio-rapid) | 4–12 GB |
-| **Generate images** from text, realistic & cinematic | [Flux Kontext GGUF](workflows/flux/kontext) | 4 GB+ |
-| The **newest Flux** image model | [Flux.2 Dev GGUF](workflows/flux/flux2-dev) | 6 GB+ |
-| **Photo-look text to image** with FLUX.1 Krea [dev] (20 steps, fp8 files, core nodes only, non-commercial model) | [FLUX.1 Krea [dev] · 12 GB](workflows/flux/flux1-krea-dev-12gb) | 12 GB target, not verified |
-| **Beginner-friendly** image generation + editing | [Qwen Image & Edit 2509](workflows/qwen/image-edit-2509) | 4 GB+ |
-| **Native 2K** images on a 12 GB card (Qwen Image 2.1) | [Qwen Image 2.1 · 12 GB](workflows/qwen/image-2.1-12gb) | 12 GB |
-| **Every Qwen Image 2.1 mode** (Turbo · edit · ControlNet pose / depth / edges) in one workflow | [Qwen Image 2.1 Ultimate · 12 GB](workflows/qwen/image-2.1-ultimate-12gb) | 12 GB |
-| **Swap a person** in a video for your own character (SCAIL-2, core nodes, App mode) | [SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb) | 12 GB |
-| **FLUX 3**: text to image or edit with up to 4 images, with BFL's prompt upsampler; a lighter one-photo edit file ran inside a 6 GiB budget | [FLUX 3 Klein · 12 GB](workflows/flux/flux3-klein-12gb) | 12 GB |
-| **MOSS-Image**: text to image with a Turbo mode (4 or 8 steps), layout with boxes, edit, or a new picture in your photo's shape | [MOSS-Image · 12 GB](workflows/moss/moss-image-12gb) | 12 GB |
-| **Upscale and restore** a soft or small picture or video in one step (SeedVR2, core nodes, sound kept) | [SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler) | 12 GB target, not verified |
-| **Quick edits** in 4 steps: say what the picture should look like (Fibo 2.0, non-commercial) | [Fibo 2.0 Edit + Text to Image · 12 GB](workflows/fibo/fibo2-edit-12gb) | 12 GB |
-| **MiniMax H3 Image**: 16 MP-class text to image, edit with 1 or 2 pictures, or change only a box / painted area (licence excludes EU, UK, KR, US) | [MiniMax H3 Image · 12 GB](workflows/minimax/h3-image-12gb) | 12 GB (all three ran on an RTX 3060) |
-| **Design images with text + real transparency** (Ming Image 0.1 Design) | [Ming Image 0.1 · 12 GB](workflows/ming/image-0.1-design-12gb) | 4 GB+* |
-| **Fast, tiny** image generation | [Z-Image Turbo GGUF](workflows/z-image/turbo) | 4 GB+ |
-| **Keep the outlines or pose of a picture** and redraw it from a prompt in 8 s (Z-Image Turbo + Fun ControlNet Union 2.1, Apache-2.0, core nodes) | [Z-Image Turbo ControlNet · 12 GB](workflows/z-image/turbo-controlnet-12gb) | 12 GB target, not verified |
-| **Edit a picture or combine up to three** with FireRed Image Edit 1.1 (Apache-2.0, 8 steps) | [FireRed Image Edit 1.1](workflows/firered/image-edit-1.1) | 12 GB target, not verified |
-| **Edit a picture with a written instruction** using Bernini-R (ByteDance, Apache-2.0, 6-step Turbo switch) | [Bernini-R Image Edit](workflows/bernini/bernini-r) | 12 GB target, not verified |
-| **Realistic people and readable text** with Qwen-Image 2512 (Apache-2.0), 4-step Turbo switch | [Qwen-Image 2512 · 12 GB](workflows/qwen/image-2512-12gb) | 12 GB target, not verified |
-| **Split a picture into transparent layers** (background + objects, PNG with alpha) with Qwen-Image-Layered (Apache-2.0) | [Qwen-Image-Layered](workflows/qwen/image-layered) | 12 GB target, not verified |
-| **Edit a picture with a written instruction**, keeping its shape, with Capybara v0.1 (MIT, Hunyuan Video 1.5 based) | [Capybara Image Edit](workflows/capybara/image-edit) | 12 GB target, not verified |
-| **Readable text in pictures, or an edit in 8 steps**, with LongCat-Image (6B, Apache-2.0) | [LongCat-Image · 12 GB](workflows/longcat/image-12gb) | 12 GB target, not verified |
-| **Text to image in 4 steps** up to 1440x1440 with Microsoft Lens Turbo, or 20 steps with a negative prompt (3.8B, MIT, research release) | [Lens + Lens Turbo · 12 GB](workflows/lens/lens-12gb) | 12 GB target, not verified |
-| **Kandinsky 5.0 Lite** (MIT): text to image, text to video, image to video | [Kandinsky 5.0 Lite](workflows/kandinsky/kandinsky-5) | 12 GB target, not verified |
-| **Short text-to-video clips** with Mochi 1 Preview (Genmo, Apache-2.0, 848x480 at 30 fps) | [Mochi 1 Preview · 12 GB](workflows/mochi/mochi-1-12gb) | 12 GB target, not verified |
-| **Anime and illustration** images in 4 to 23 s on a 24 GB card (Anima Base v1.0 + Turbo switch, non-commercial model) | [Anima](workflows/anima/anima) | 12 GB (ran on an RTX 3060) |
-| **Text to image** with SDXL base 1.0 (one 6.94 GB file, 25 steps) | [SDXL](workflows/sdxl/sdxl) | 12 GB (ran on an RTX 3060) |
-| **2048x2048 pictures with readable text, or a written edit** with HiDream-O1-Image (8B, MIT) | [HiDream-O1-Image · 12 GB](workflows/hidream/hidream-o1-12gb) | 12 GB target, not verified |
-| **Text to image with a working negative prompt**: Chroma1-HD (Apache-2.0, fp8, 26 steps) | [Chroma1-HD](workflows/chroma/chroma) | 12 GB target, not verified |
-| **A small NVIDIA model for pictures and for picture to video**: Cosmos Predict2 2B (3.9 GB model files, core nodes) | [Cosmos Predict2 2B · 12 GB](workflows/cosmos/predict2-12gb) | 12 GB target, not verified |
-| **Posters and text in pictures** with ERNIE-Image Turbo (8 steps, optional prompt enhancer, Apache-2.0) | [ERNIE-Image Turbo](workflows/ernie/ernie-image) | 12 GB target, not verified |
-| **Text to image** with Stable Diffusion 3.5 Large (one 14.93 GB fp8 file, 20 steps, short text in the picture) | [Stable Diffusion 3.5 Large](workflows/sd3.5/large) | 12 GB target, not verified |
-| **2K pictures (2048x2048) with readable text in 8 steps** with HunyuanImage 2.1 distilled (licence excludes EU, UK, KR) | [HunyuanImage 2.1 · 12 GB](workflows/hunyuan/image-2.1-12gb) | 12 GB target, not verified |
-| **Fast text to image** with Microsoft Mage-Flow (4B, MIT): about 8 s per picture on a 24 GB card, 11 s on an RTX 3060, clean text on signs | [Mage-Flow](workflows/mage/mage-flow) | 12 GB (ran on an RTX 3060) |
-| **Posters and lettering from a plain idea** with Ideogram 4 (9.3B, non-commercial): the workflow writes the JSON prompt the model needs itself | [Ideogram 4 · 12 GB](workflows/ideogram/ideogram-4-12gb) | 12 GB target, not verified |
-| A **talking video** from one picture and a speech clip, lips synced (InfiniteTalk on Wan 2.1, Apache-2.0, up to 9 s) | [InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk) | 12 GB target, not verified |
-| A **dance video** from one picture and a piece of music, on the beat (Wan Dancer 14B, Apache-2.0, 5 to 30 s) | [Wan Dancer Music to Dance](workflows/wan2.2/dancer) | 12 GB target, not verified |
-| A **talking or singing video** from one picture and a sound clip, face, hands and body moving (Wan 2.2 S2V 14B, Apache-2.0, 10 or 15 s) | [Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
-| Newer **LTX video** (audio-aware) | [LTX-2](workflows/ltx/ltx2) · [LTX-2.3 Ultimate · 12 GB](workflows/ltx/ltx2.3-ultimate) | 4–12 GB |
-| **Every MiniMax H3 mode** (T2V · I2V · R2V · multiframe · pose · extend) in one workflow, with sound, RelayVSR 2x upscale and RIFE | [MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb) | 12 GB |
-| **Every MiniMax H3 mode, fastest**: pi-H3 1.5 in 4 steps + the Steppe 2x upscaler, and Ripple to edit a clip. Three node packs | [MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb) | 12 GB (ran on an RTX 3060) |
-| **H3 video with sound in 2 or 4 steps** (pi-H3, now with Lakonik's pi-H3 1.5 adapters: detailed prompts): text, start and/or end frame, about a minute for 5 s at 864x480 on an RTX 3060 | [pi-H3 (2 or 4 steps) · 12 GB](workflows/minimax/pi-h3-12gb) | 12 GB (ran on an RTX 3060) |
-| **Every local H3 mode with sound, with Pika's Flex LoRAs** (6 steps, or Turbo in 4): text, pictures, references, multiframe, pose, extend; RelayVSR 2x | [Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb) | 12 GB (ran on an RTX 3060) |
-| **LTX 2.5** text / image / first+last / pose-driven video in one workflow | [LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
-| **Free AI VFX** on your own clips: remove a person, day to night, water, alpha matte, grey blocks to render (LTX-2.5 VFX LoRAs) | [LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
-| **Swap the person** in a video for your character (one still) | [Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3) | 12 GB |
-| **Genjutsu at home**: swap the person, whole clip, original sound | [H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb) | 12 GB |
-| **Realistic person-to-person swap** from one photo, one pass, App mode (Singularity V2) | [H3 Singularity Swap · 12 GB](workflows/minimax/h3-singularity-swap-12gb) | 12 GB |
-| **An AI influencer**: an invented character, the same face in any scene, a reference sheet, the keyframe for a video swap (step-by-step guide) | [AI Influencer · 12 GB](workflows/minimax/ai-influencer-12gb) | 12 GB |
-| **Relight a video** with a light sphere + a light preset, original sound, optional Full HD and long clips (Sirio Berati's open-source relight, local) | [H3 Relight · 12 GB](workflows/minimax/h3-relight-12gb) | 12 GB |
-| **A whole story video** from a script: same character, moving scenes, dialogue, narrator + music | [Story Creator · 12 GB](workflows/story/story-creator-12gb) | 12 GB |
-| **Animate a character** from a driving video, native nodes | [Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate) | 12 GB (GGUF path lower) |
-| **Krea 2** or **Kroma** images + style reference | [Krea 2 Ultimate · 12 GB](workflows/krea/krea-2-ultimate-12gb) | 4 GB+* |
-| One image → **textured 3D model** (.glb) | [Image to 3D Ultimate · 12 GB](workflows/3d/image-to-3d-ultimate-12gb) | 12 GB |
-| One image → **3D shape** (.glb, no texture) with Hunyuan3D 2.1, face count from a dropdown | [Hunyuan3D 2.1 · 12 GB](workflows/hunyuan/hunyuan3d-2.1-12gb) | 12 GB (RTX 3060) |
-| **Picture to video** with Hunyuan Video 1.5 (480p in 12 steps, optional 720p upscale) | [Hunyuan Video 1.5 I2V · 12 GB](workflows/hunyuan/video-1.5-i2v-12gb) | 12 GB target, not verified |
-| The **older Hunyuan** video path | [Hunyuan Video Low-VRAM](workflows/hunyuan/video) | 4 GB+ |
-| **Songs with vocals** from a style + your lyrics, or a cover of your song (YuE2) | [YuE2 Music · 12 GB](workflows/audio/yue2-music-12gb) | 4 GB+* |
-| **Songs with vocals** or instrumentals from a caption + your lyrics, up to 2 min 43 s tested (MiniMax Music 3) | [MiniMax Music 3 · 12 GB](workflows/audio/minimax-music3-12gb) | 12 GB (measured with v1.0.0 on an RTX 3060; v1.1.0 same files, not re-measured) |
-| **Songs with vocals** or instrumentals from a style + your lyrics, up to 4 min tested (ACE-Step 1.5 XL, MIT model) | [ACE-Step 1.5 XL Music](workflows/audio/ace-step-1.5) | 12 GB (XL turbo, tested on RTX 3060) |
-| **Music or sound effects** from a short idea, up to 380 s (Stable Audio 3 Medium Base, Qwen writes the prompt) | [Stable Audio 3 Medium Base](workflows/audio/stable-audio-3) | 12 GB target, not verified (10.7 GiB in a 10 GiB budget) |
-| Generate **audio** for a clip | [AI Audio Maker](workflows/audio/ai-audio-maker) | low |
+| 🎬 **Make video with sound**, every mode in one file, fastest | **[MiniMax H3 Ultimate Max](workflows/minimax/h3-ultimate-max-12gb)** | 12 GB (ran on an RTX 3060) |
+| The same **without custom nodes** | [MiniMax H3 Ultimate](workflows/minimax/h3-ultimate-12gb) | 12 GB |
+| **VFX on my own clips**: remove a person, day to night, water | [LTX 2.5 Ultimate](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
+| **Swap the person** in a video for my character | [H3 Character Swap](workflows/minimax/h3-character-swap-12gb) · [compare all of them](#character-swap-all-of-them) | 12 GB |
+| **Animate a character** from a driving video | [Wan Animate Ultimate](workflows/wan2.2/animate-ultimate) | 12 GB (GGUF path lower) |
+| **Relight** a video | [H3 Relight](workflows/minimax/h3-relight-12gb) | 12 GB |
+| **A whole story video** from a script | [Story Creator](workflows/story/story-creator-12gb) | 12 GB |
+| A **talking video** from one picture and a speech clip | [InfiniteTalk](workflows/wan2.1/infinitetalk) · [Wan 2.2 S2V](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
+| 🖼️ **Make or edit images**, every Qwen Image 2.1 mode in one file | **[Qwen Image 2.1 Ultimate](workflows/qwen/image-2.1-ultimate-12gb)** | 12 GB |
+| **FLUX 3**: text to image, or edit with up to 4 pictures | [FLUX 3 Klein](workflows/flux/flux3-klein-12gb) | 12 GB |
+| Images with a **style reference** | [Krea 2 Ultimate](workflows/krea/krea-2-ultimate-12gb) | 4 GB+* |
+| **Change only one area** of a picture (licence excludes EU, UK, KR, US) | [MiniMax H3 Image](workflows/minimax/h3-image-12gb) | 12 GB (ran on an RTX 3060) |
+| **Text in the design + real transparency** | [Ming Image 0.1](workflows/ming/image-0.1-design-12gb) | 4 GB+* |
+| **An AI influencer**: the same face in any scene | [AI Influencer](workflows/minimax/ai-influencer-12gb) | 12 GB |
+| **Upscale and restore** a picture or video | [SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler) | 12 GB target, not verified |
+| 🧊 One picture → **textured 3D model** | [Image to 3D Ultimate](workflows/3d/image-to-3d-ultimate-12gb) | 12 GB |
+| 🔊 **Songs with vocals** from a style and my lyrics | [ACE-Step 1.5 XL](workflows/audio/ace-step-1.5) · [MiniMax Music 3](workflows/audio/minimax-music3-12gb) · [YuE2](workflows/audio/yue2-music-12gb) (also covers) | 12 GB |
+| **Sound effects** or music from a short idea | [Stable Audio 3](workflows/audio/stable-audio-3) | 12 GB target, not verified |
 
 ---
 
