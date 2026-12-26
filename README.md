@@ -25,13 +25,6 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 
 ---
 
-> **Every model name in this repository was read directly out of the workflow `.json` files — not guessed.**
-> All 66 workflows pass scripts/check_repo.py (2026-12-23): every model file each `.json` loads is in its `models.json` / `downloads.md`,
-> the custom node packs saved in the `.json` are in its `models.json`, and all 419 download links answer
-> (`--links`; 23 of them need a Hugging Face login and an accepted licence) ([audit](docs/AUDIT.md)).
-
----
-
 ## Contents
 
 - [Which workflow should I use?](#which-workflow-should-i-use)
@@ -40,7 +33,6 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 - [On a 4 GB card](#on-a-4-gb-card)
 - [Installation](#installation)
 - [Documentation](#documentation)
-- [Repository layout](#repository-layout)
 - [Credits & license](#credits--license)
 
 ---
@@ -265,14 +257,19 @@ Pure Python, no pip installs. Full usage: [scripts/README.md](scripts/README.md)
 |---|---|
 | **[docs/DOWNLOADS.md](docs/DOWNLOADS.md)** | Master model database — every file, the exact name the loader expects, and where to get it. |
 | **[docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)** | Tasks, VRAM, video sizes / frame counts, GGUF vs int8, custom node packs per workflow. |
+| **[docs/BENCHMARKS.md](docs/BENCHMARKS.md)** | Times and memory use on an RTX 3060 12 GB, a 4 GB laptop and a 24 GB card. |
 | **[docs/WAN-LINEAGE.md](docs/WAN-LINEAGE.md)** | Wan 2.1 vs 2.2 vs Animate — differences and file traps. |
 | **[docs/NAMING.md](docs/NAMING.md)** | Naming standard + the CivitAI → semver version map. |
 | **[docs/AUDIT.md](docs/AUDIT.md)** | How everything was verified, and anything still open. |
 | **[models/README.md](models/README.md)** | Every model family (newest vs older), shared support files, **licenses**. |
 
----
+> **Every model name in this repository was read directly out of the workflow `.json` files — not guessed.**
+> All 66 workflows pass scripts/check_repo.py (2026-12-23): every model file each `.json` loads is in its `models.json` / `downloads.md`,
+> the custom node packs saved in the `.json` are in its `models.json`, and all 419 download links answer
+> (`--links`; 23 of them need a Hugging Face login and an accepted licence) ([audit](docs/AUDIT.md)).
 
-## Repository layout
+<details>
+<summary><b>Repository layout</b> (what is in each folder)</summary>
 
 Workflows are grouped by model family. Each workflow folder holds the same files.
 
@@ -327,6 +324,8 @@ The_frizzy1-Workflows/
 ├── templates/             reusable doc templates
 └── index.html             optional local dashboard (open in a browser)
 ```
+
+</details>
 
 ---
 
