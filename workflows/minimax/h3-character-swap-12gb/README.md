@@ -20,7 +20,7 @@
 ## Quick start
 1. Update ComfyUI (tested on 0.49.1) and install **ComfyUI-Steppe 1.4.1 or newer**: ComfyUI Manager, search "Steppe" (it is called Steppe Latent Upscaler). Restart ComfyUI.
 2. Download the files in [downloads.md](downloads.md).
-3. Load `The_frizzy1_h3-character-swap-12gb_v1.3.1.json` (it opens as one node; App mode shows the inputs and settings), load **your video** and a **character picture** (best: a sheet with a front view, a back view and the face).
+3. Load `The_frizzy1_h3-character-swap-12gb_v1.3.1.json` (it opens as one node; App mode shows the inputs and settings), load **your video** (24 fps, see [Troubleshooting](#troubleshooting)) and a **character picture** (best: a sheet with a front view, a back view and the face).
 4. **Who to replace**: one sentence, e.g. `big man in the black and gold patterned outfit`.
 5. **Model files**: all seven loaders are on the main node. If your files sit in a subfolder (like `MiniMax-H3/`), pick them there once. **Run**.
 
@@ -99,6 +99,9 @@ See [downloads.md](downloads.md) - every file was read from the workflow `.json`
 Start ComfyUI with `--use-sage-attention` (less VRAM). `--use-ck-attention` changes the image for the same seed.
 
 ## Troubleshooting
+- **`TrimAudioDuration: Start time must be less than end time`, or the sound runs out of sync:** your clip is not 24 fps. The workflow counts on 24
+  frames per second, so a 30 fps clip asks for sound past the end of the file. Convert the clip first, the length and the sound stay the same:
+  `ffmpeg -i input.mp4 -vf fps=24 -c:a copy input_24fps.mp4` ([issue 43](https://github.com/Thefrizzy1/The_frizzy1-Workflows/issues/43)).
 - **It swaps the wrong person / nobody:** make the "who to replace" sentence describe what that person wears.
 - **SteppeLoadUpscaler missing:** install ComfyUI-Steppe and restart ComfyUI.
 - **Very slow, RAM full:** turn Upscale 2x off (long clips need a lot of RAM at double size), then lower Megapixels; 0.4 MP is what fits 12 GB.
