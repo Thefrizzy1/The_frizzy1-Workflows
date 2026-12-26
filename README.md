@@ -37,8 +37,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 - [Which workflow should I use?](#which-workflow-should-i-use)
 - [Character swap: all of them](#character-swap-all-of-them)
 - [Workflows](#workflows) — [Video](#-video) · [Image](#-image) · [3D](#-3d) · [Audio](#-audio)
-- [Newest vs older](#newest-vs-older)
-- [Wan 2.1 vs 2.2 vs Animate](#wan-21-vs-22-vs-animate-read-this) — **read before mixing files**
+- [On a 4 GB card](#on-a-4-gb-card)
 - [Installation](#installation)
 - [Documentation](#documentation)
 - [Repository layout](#repository-layout)
@@ -49,7 +48,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 ## Which workflow should I use?
 
 **Not sure? Start with [MiniMax H3 Ultimate Max](workflows/minimax/h3-ultimate-max-12gb).** Text, pictures or a clip in, video with sound out.
-These are my picks. Every workflow is in the [full list](#workflows). On a 4 GB card, go [here](#newest-vs-older).
+These are my picks. Every workflow is in the [full list](#workflows). On a 4 GB card, go [here](#on-a-4-gb-card).
 
 | I want to… | Use | Runs on |
 |---|---|---|
@@ -209,38 +208,23 @@ They still work. Z-Image Turbo, Qwen Image & Edit 2509 and Flux Kontext run on 4
 
 ---
 
-## Benchmarks
-Every workflow's times on an RTX 3060 12 GB and a 4 GB RTX 3050 Ti laptop, the same graphs side by side: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+## On a 4 GB card
 
----
+These run on 4 GB. They are older GGUF workflows, so if you have 12 GB, use the newer one in the last column.
 
-## Newest vs older
+| I want to… | Use on 4 GB | With 12 GB, use |
+|---|---|---|
+| Make video from text or a picture | [Wan 2.2 GGUF Low-VRAM](workflows/wan2.2/gguf-lowvram) | [MiniMax H3 Ultimate Max](workflows/minimax/h3-ultimate-max-12gb) |
+| Make video, on the lightest models | [Wan 2.1 GGUF Low-VRAM](workflows/wan2.1/gguf-lowvram) (the 1.3B one) | [MiniMax H3 Ultimate Max](workflows/minimax/h3-ultimate-max-12gb) |
+| Make video with sound | [LTX-2 GGUF](workflows/ltx/ltx2) | [LTX 2.5 Ultimate](workflows/ltx/ltx-2.5-ultimate-12gb) |
+| Animate a person from a driving video | [Wan 2.2 Animate](workflows/wan2.2/animate) (Q4) | [Wan Animate Ultimate](workflows/wan2.2/animate-ultimate) |
+| Make images fast | [Z-Image Turbo GGUF](workflows/z-image/turbo) | [FLUX 3 Klein](workflows/flux/flux3-klein-12gb) |
+| Make and edit images | [Qwen Image & Edit 2509](workflows/qwen/image-edit-2509) | [Qwen Image 2.1 Ultimate](workflows/qwen/image-2.1-ultimate-12gb) |
 
-The older GGUF workflows still work and stay here for 4 GB cards. If you have 12 GB, start with the newest one:
-
-| Older | Newest |
-|---|---|
-| Wan 2.1 GGUF / FLF2V, Hunyuan Video, LTX-2 GGUF, LTX-2.3 Ultimate · 12 GB | [MiniMax H3 Ultimate](workflows/minimax/h3-ultimate-12gb) · [LTX 2.5 Ultimate](workflows/ltx/ltx-2.5-ultimate-12gb) |
-| Wan 2.2 Animate (5 custom node packs) | [Wan Animate Ultimate · 12 GB](workflows/wan2.2/animate-ultimate) · [Viggle-Animate (H3)](workflows/minimax/viggle-animate-h3) |
-| Flux Kontext, Qwen Image & Edit 2509, Qwen Image 2.1 · 12 GB | [Qwen Image 2.1 Ultimate](workflows/qwen/image-2.1-ultimate-12gb) |
-| Flux.2 Dev, Z-Image Turbo | [FLUX 3 Klein](workflows/flux/flux3-klein-12gb) · [Krea 2 Ultimate](workflows/krea/krea-2-ultimate-12gb) · [Ming Image 0.1](workflows/ming/image-0.1-design-12gb) |
-
-On **4 GB**: Wan 2.2 GGUF, Wan 2.2 Animate (Q4), Qwen Image & Edit 2509, Z-Image Turbo and LTX-2 GGUF are the
-picks. How the 12 GB workflows are built (bypassed loaders, the mode switch, "Needs …" checks), frame counts and
-sizes: [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
-
----
-
-## Wan 2.1 vs 2.2 vs Animate (read this)
-
-These are **three different model families** and their files are **not interchangeable** — the single most
-common cause of "it won't load" errors. The short version:
-
-- **Wan 2.1** — older, lightest. 1.3B/14B. One diffusion file. Often the best choice on 4 GB.
-- **Wan 2.2** — current mainline. 14B loads **two** files (high-noise + low-noise experts); 5B is a single file.
-- **Wan 2.2 Animate** — animates a character from a **reference image + driving video**. It does *not* generate from a prompt alone.
-
-Full comparison, VAE/encoder traps, and a decision guide: **[docs/WAN-LINEAGE.md](docs/WAN-LINEAGE.md)**.
+- **Out of memory?** Pick a smaller GGUF file (Q4 or Q3). The [cheat-sheet](docs/COMPATIBILITY.md#quantisation-cheat-sheet-gguf) explains the trade-offs.
+- **Wan files don't mix.** Wan 2.1, Wan 2.2 and Wan 2.2 Animate are three different model families, and mixing their files is
+  the most common cause of "it won't load". See [docs/WAN-LINEAGE.md](docs/WAN-LINEAGE.md).
+- **How long does it take?** Times on an RTX 3060 12 GB and a 4 GB RTX 3050 Ti laptop: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ---
 
@@ -272,9 +256,6 @@ Pure Python, no pip installs. Full usage: [scripts/README.md](scripts/README.md)
 3. **Download the models** from that workflow's `downloads.md` into the `ComfyUI/models/…` folders shown (subfolders
    inside them are fine). Keep the file names: the loaders look for exactly those names.
 4. **Load the `.json`** in ComfyUI and run.
-
-> **Low on VRAM?** Pick a smaller GGUF quant (Q4/Q3), and enable Sage Attention / Triton where supported.
-> The [quantisation cheat-sheet](docs/COMPATIBILITY.md#quantisation-cheat-sheet-gguf) explains the trade-offs.
 
 ---
 
