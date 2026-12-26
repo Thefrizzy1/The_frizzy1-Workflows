@@ -234,7 +234,7 @@ python scripts/frizzy.py
 That opens a menu. Or drive it directly:
 
 ```bash
-python scripts/frizzy.py doctor wan2.2/animate --comfy "C:/path/to/ComfyUI"
+python scripts/frizzy.py doctor minimax/h3-ultimate-max-12gb --comfy "C:/path/to/ComfyUI"
 ```
 
 Pure Python, no pip installs. Full usage: [scripts/README.md](scripts/README.md).

@@ -18,11 +18,11 @@ launch ComfyUI.
 
 ```bash
 python scripts/frizzy.py find                         # locate ComfyUI and remember it
-python scripts/frizzy.py status wan2.2/animate        # what's present, what's missing
-python scripts/frizzy.py get    wan2.2/animate        # download missing required models
-python scripts/frizzy.py get    wan2.2/animate --optional
-python scripts/frizzy.py nodes  wan2.2/animate        # git clone missing custom nodes
-python scripts/frizzy.py doctor wan2.2/animate        # do all of it, then offer to launch
+python scripts/frizzy.py status minimax/h3-ultimate-max-12gb  # what's present, what's missing
+python scripts/frizzy.py get    minimax/h3-ultimate-max-12gb  # download missing required models
+python scripts/frizzy.py get    minimax/h3-ultimate-max-12gb --optional
+python scripts/frizzy.py nodes  minimax/h3-ultimate-max-12gb  # git clone missing custom nodes
+python scripts/frizzy.py doctor minimax/h3-ultimate-max-12gb  # do all of it, then offer to launch
 ```
 
 Workflow names match the folders under `workflows/` — `wan2.1/gguf-lowvram`, `flux/kontext`, `qwen/image-edit-2509`, and so on.

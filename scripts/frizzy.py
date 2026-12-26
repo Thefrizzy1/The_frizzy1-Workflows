@@ -10,10 +10,10 @@ Quick start (just run it and follow the menu):
     python scripts/frizzy.py
 
 Or drive it directly:
-    python scripts/frizzy.py status wan2.2/animate
-    python scripts/frizzy.py get    wan2.2/animate --optional
-    python scripts/frizzy.py nodes  wan2.2/animate
-    python scripts/frizzy.py doctor wan2.2/animate      # check everything + offer to launch
+    python scripts/frizzy.py status minimax/h3-ultimate-max-12gb
+    python scripts/frizzy.py get    minimax/h3-ultimate-max-12gb --optional
+    python scripts/frizzy.py nodes  minimax/h3-ultimate-max-12gb
+    python scripts/frizzy.py doctor minimax/h3-ultimate-max-12gb  # check everything + offer to launch
     python scripts/frizzy.py find                       # locate ComfyUI and remember it
 
 ComfyUI location: auto-detected and cached in scripts/.comfypath.
@@ -390,7 +390,7 @@ def menu(comfy_cli):
 def main():
     ap = argparse.ArgumentParser(description="Find ComfyUI, install a The_frizzy1 workflow's models + nodes.")
     ap.add_argument("command", nargs="?", choices=["status", "get", "nodes", "doctor", "find", "menu"], default="menu")
-    ap.add_argument("workflow", nargs="?", help="e.g. wan2.2/animate")
+    ap.add_argument("workflow", nargs="?", help="e.g. minimax/h3-ultimate-max-12gb")
     ap.add_argument("--comfy", help="Path to your ComfyUI folder.")
     ap.add_argument("--optional", action="store_true", help="Also fetch optional files.")
     ap.add_argument("--dry-run", action="store_true", help="Show actions, change nothing.")
@@ -402,7 +402,7 @@ def main():
         p = find_comfy(a.comfy)
         print(ok_(f"ComfyUI: {p}") if p else bad_("Not found. Pass --comfy \"C:/path/to/ComfyUI\".")); return
     if not a.workflow:
-        sys.exit("Name a workflow, e.g.: python scripts/frizzy.py " + a.command + " wan2.2/animate")
+        sys.exit("Name a workflow, e.g.: python scripts/frizzy.py " + a.command + " minimax/h3-ultimate-max-12gb")
     comfy = need_comfy(a.comfy)
     if a.command == "status":
         status(a.workflow, comfy)
