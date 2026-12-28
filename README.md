@@ -9,7 +9,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-66-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-67-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -49,6 +49,7 @@ These are my picks. Every workflow is in the [full list](#workflows). On a 4 GB 
 | **VFX on my own clips**: remove a person, day to night, water | [LTX 2.5 Ultimate](workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB |
 | **Swap the person** in a video for my character | [H3 Character Swap](workflows/minimax/h3-character-swap-12gb) · [compare all of them](#character-swap-all-of-them) | 12 GB |
 | **Animate a character** from a driving video | [Wan Animate Ultimate](workflows/wan2.2/animate-ultimate) | 12 GB (GGUF path lower) |
+| **Plan the camera in 3D**: a gray Blender video in, the finished shot out | [H3 Gray Box to Render](workflows/minimax/h3-gray-box-12gb) | 12 GB (ran on an RTX 3060) |
 | **Relight** a video | [H3 Relight](workflows/minimax/h3-relight-12gb) | 12 GB |
 | **A whole story video** from a script | [Story Creator](workflows/story/story-creator-12gb) | 12 GB |
 | A **talking video** from one picture and a speech clip | [InfiniteTalk](workflows/wan2.1/infinitetalk) · [Wan 2.2 S2V](workflows/wan2.2/s2v-12gb) | 12 GB target, not verified |
@@ -102,6 +103,7 @@ templated `.json`. Model names are verified from the workflow file.
 |---|:---:|:---:|---|---|
 | **[MiniMax H3 Ultimate Max · 12 GB](workflows/minimax/h3-ultimate-max-12gb)** | v1.6.0 | 12 GB | **Reference video input** · **Loop: longer videos in one run** · **Reference sound's own file on the video** · every H3 mode (T2V · I2V · last · FLF · R2V · multiframe · ControlNet pose · extend · Ripple clip edit) with audio, Better sound switch · Speed: pi-H3 4 / 2 steps (default), MiniMax turbo, Pika Flex, Pika Flex Turbo · Steppe 2x (default) / RelayVSR 2x / Off · RIFE 2x (beta) · node packs: ComfyUI-piFlow, ComfyUI-Steppe, ComfyUI-WepeNerd · opens at 1920x1088 (566.4 s with the models loaded) · 1280x736 in 118.3 s warm on an RTX 3060 (89.8 s with Better sound off) | [▶](https://www.youtube.com/watch?v=hwU46k3hIuQ) |
 | **[MiniMax H3 Ultimate · 12 GB](workflows/minimax/h3-ultimate-12gb)** | v3.1.0 | 12 GB | T2V · I2V · last · FLF · R2V (pictures + sound reference) · multiframe · ControlNet pose · extend · audio · **same workflow as Ultimate Max, without node packs**: Loop, Better sound, Model dropdown, Reference sound's own file on the video · Speed: MiniMax turbo (8 steps), Pika Flex or Pika Flex Turbo · RelayVSR 2x upscale (default: 1280x736 in 377.5 s on an RTX 3060, 247.8 s with Better sound off; v2.7.1 did it in 112.9 s) · RIFE 2x (beta) · no custom nodes | [▶](https://www.youtube.com/watch?v=KJNksY9Ur3w&list=PLMztlpsP7Bgg) · [▶](https://www.youtube.com/watch?v=H2lZud6dbf4&list=PLMztlpsP7Bgg) |
+| **[H3 Gray Box to Render · 12 GB](workflows/minimax/h3-gray-box-12gb)** | v1.0.0 | 12 GB | gray 3D video + reference picture → finished shot with the same camera move (ControlNet Union 2.0) · start picture · half speed · own sound · **Sound Maker**: sound effect from a text · core nodes only | — |
 | **[LTX 2.5 Ultimate · 12 GB](workflows/ltx/ltx-2.5-ultimate-12gb)** | v3.2.1 | 12 GB | T2V · I2V · FLF · pose (IC-LoRA) · VFX LoRAs (remove, day to night, water, alpha, layout to render…) · cinemagraph · slow motion · RelayVSR x2 upscale · audio | [▶](https://www.youtube.com/watch?v=HeHY6N5hH_M&list=PLQ3PcJNbU2Ls) · [▶](https://www.youtube.com/watch?v=TlV72fg9skw&list=PLQ3PcJNbU2Ls) |
 | **[H3 Character Swap · 12 GB](workflows/minimax/h3-character-swap-12gb)** | v1.3.1 | 12 GB | character swap (V2V) · whole clip in loop passes · Steppe 2x · original sound | [▶](https://www.youtube.com/watch?v=zkhLZUGIIfE&list=PLMztlpsP7Bgg) |
 | **[SCAIL-2 Character Swap · 12 GB](workflows/scail/scail2-character-swap-12gb)** | v1.1.2 | 12 GB | character swap (V2V) · whole clip in 81-frame loop rounds · which person · original sound · App mode | [▶](https://www.youtube.com/watch?v=2Mo8q4GUtdw) |
@@ -264,7 +266,7 @@ Pure Python, no pip installs. Full usage: [scripts/README.md](scripts/README.md)
 | **[models/README.md](models/README.md)** | Every model family (newest vs older), shared support files, **licenses**. |
 
 > **Every model name in this repository was read directly out of the workflow `.json` files — not guessed.**
-> All 66 workflows pass scripts/check_repo.py (2026-12-23): every model file each `.json` loads is in its `models.json` / `downloads.md`,
+> All 67 workflows pass scripts/check_repo.py (2026-12-23): every model file each `.json` loads is in its `models.json` / `downloads.md`,
 > the custom node packs saved in the `.json` are in its `models.json`, and all 419 download links answer
 > (`--links`; 23 of them need a Hugging Face login and an accepted licence) ([audit](docs/AUDIT.md)).
 
@@ -279,7 +281,7 @@ The_frizzy1-Workflows/
 ├── docs/                  downloads · compatibility · wan-lineage · naming · audit
 ├── models/                model-family reference
 ├── workflows/
-│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · ai-influencer-12gb · h3-image-12gb · pika-h3-flex-i2v-12gb
+│   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · h3-gray-box-12gb · ai-influencer-12gb · h3-image-12gb · pika-h3-flex-i2v-12gb
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
 │   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid · dancer · s2v-12gb
 │   ├── wan2.1/            gguf-lowvram · flf2v · infinitetalk

@@ -1,0 +1,69 @@
+{
+  "workflow": "minimax/h3-gray-box-12gb",
+  "files": [
+    {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "21.0 GB"
+    },
+    {
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "15.7 GB"
+    },
+    {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "2.8 GB"
+    },
+    {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "0.6 GB"
+    },
+    {
+      "name": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "dest": "model_patches",
+      "required": true,
+      "note": "4.5 GB"
+    },
+    {
+      "name": "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo/resolve/main/minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "2.0 GB"
+    },
+    {
+      "name": "rife_v4.25.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/frame_interpolation/resolve/main/frame_interpolation/rife_v4.25.safetensors",
+      "dest": "frame_interpolation",
+      "required": true,
+      "note": "0.02 GB, only used for a normal 24 fps gray video"
+    },
+    {
+      "name": "stable_audio_3_small_sfx.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_small_sfx.safetensors",
+      "dest": "checkpoints",
+      "required": false,
+      "note": "2.3 GB, Sound Maker only"
+    },
+    {
+      "name": "t5gemma_b_b_ul2.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors",
+      "dest": "text_encoders",
+      "required": false,
+      "note": "1.2 GB, Sound Maker only"
+    }
+  ],
+  "nodes": []
+}

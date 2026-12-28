@@ -1,0 +1,742 @@
+{
+  "id": "ee41907e-7fb9-4f14-ab78-e3d46609ebe1",
+  "revision": 0,
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        480,
+        560
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use + downloads · v1.0.0",
+      "properties": {},
+      "widgets_values": [
+        "## Sound maker\n\n1. **Describe the sound**: what makes it, what it hits, and how close it is.\n2. **Length**: how many seconds you need.\n3. **Press Run.** Don't like it? Change the seed and run again.\n\nThe file lands in `ComfyUI/output/audio`. Load it in the gray box workflow or the Ultimate as **your own sound**.\n\n---\n\n**Downloads**\n\n`models/checkpoints`\n- [stable_audio_3_small_sfx.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_small_sfx.safetensors) (2.3 GB)\n\n`models/text_encoders`\n- [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors) (1.2 GB)\n\nThis model is made for sound effects. It comes with the Stability AI Community License."
+      ],
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "79728a42-97cf-50e9-8ad2-64fd46faf456",
+      "pos": [
+        540,
+        0
+      ],
+      "size": [
+        560,
+        560
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "Describe the sound",
+          "localized_name": "prompt",
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "label": "Length in seconds",
+          "localized_name": "seconds",
+          "name": "seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "seconds"
+          },
+          "link": null
+        },
+        {
+          "label": "Seed (another number = another try)",
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "label": "File: sound model",
+          "localized_name": "model_file",
+          "name": "model_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "model_file"
+          },
+          "link": null
+        },
+        {
+          "label": "File: text encoder",
+          "localized_name": "text_file",
+          "name": "text_file",
+          "type": "COMBO",
+          "widget": {
+            "name": "text_file"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "Your sound",
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "title": "Sound Maker",
+      "properties": {},
+      "widgets_values": [
+        "One big water splash: a running shoe lands hard in a deep puddle on asphalt, water drops falling back on the ground, close up, clean studio recording",
+        3.0,
+        42,
+        "stable_audio_3_small_sfx.safetensors",
+        "t5gemma_b_b_ul2.safetensors"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 3,
+      "type": "SaveAudioAdvanced",
+      "pos": [
+        1160,
+        0
+      ],
+      "size": [
+        420,
+        240
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "title": "Your sound file",
+      "properties": {},
+      "widgets_values": [
+        "audio/my_sound",
+        "flac"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "79728a42-97cf-50e9-8ad2-64fd46faf456",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 7,
+          "lastLinkId": 14,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Sound Maker",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -260,
+            0,
+            160,
+            160
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            1640,
+            0,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "e924cc51-63e3-5615-89d3-4fe2390e53da",
+            "name": "prompt",
+            "type": "STRING",
+            "linkIds": [
+              9
+            ],
+            "localized_name": "prompt",
+            "label": "Describe the sound",
+            "pos": [
+              0,
+              24
+            ]
+          },
+          {
+            "id": "5e2c855c-ff15-5206-a470-a1c3935bbee8",
+            "name": "seconds",
+            "type": "FLOAT",
+            "linkIds": [
+              10
+            ],
+            "localized_name": "seconds",
+            "label": "Length in seconds",
+            "pos": [
+              0,
+              44
+            ]
+          },
+          {
+            "id": "95cf0d63-6ee8-5112-99f9-685d65a2fc2e",
+            "name": "seed",
+            "type": "INT",
+            "linkIds": [
+              11
+            ],
+            "localized_name": "seed",
+            "label": "Seed (another number = another try)",
+            "pos": [
+              0,
+              64
+            ]
+          },
+          {
+            "id": "caa2f541-f267-5fd1-8aa6-840023465cf2",
+            "name": "model_file",
+            "type": "COMBO",
+            "linkIds": [
+              12
+            ],
+            "localized_name": "model_file",
+            "label": "File: sound model",
+            "pos": [
+              0,
+              84
+            ]
+          },
+          {
+            "id": "9dfd4bed-1bab-5e9c-b7b6-585fb7b58d95",
+            "name": "text_file",
+            "type": "COMBO",
+            "linkIds": [
+              13
+            ],
+            "localized_name": "text_file",
+            "label": "File: text encoder",
+            "pos": [
+              0,
+              104
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "672d2af4-29a2-58b8-b596-96d252f83a97",
+            "name": "AUDIO",
+            "type": "AUDIO",
+            "linkIds": [
+              14
+            ],
+            "localized_name": "AUDIO",
+            "label": "Your sound",
+            "pos": [
+              24,
+              24
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "CheckpointLoaderSimple",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              420,
+              120
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "ckpt_name",
+                "type": "COMBO",
+                "link": 12,
+                "widget": {
+                  "name": "ckpt_name"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "MODEL",
+                "type": "MODEL",
+                "links": [
+                  1
+                ]
+              },
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": []
+              },
+              {
+                "name": "VAE",
+                "type": "VAE",
+                "links": [
+                  8
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CheckpointLoaderSimple"
+            },
+            "widgets_values": [
+              "stable_audio_3_small_sfx.safetensors"
+            ]
+          },
+          {
+            "id": 2,
+            "type": "CLIPLoader",
+            "pos": [
+              0,
+              180
+            ],
+            "size": [
+              420,
+              120
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip_name",
+                "type": "COMBO",
+                "link": 13,
+                "widget": {
+                  "name": "clip_name"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CLIP",
+                "type": "CLIP",
+                "links": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPLoader"
+            },
+            "widgets_values": [
+              "t5gemma_b_b_ul2.safetensors",
+              "stable_audio",
+              "default"
+            ]
+          },
+          {
+            "id": 3,
+            "type": "CLIPTextEncode",
+            "pos": [
+              480,
+              0
+            ],
+            "size": [
+              400,
+              160
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 2
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": 9,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  4
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              "One big water splash: a running shoe lands hard in a deep puddle on asphalt, water drops falling back on the ground, close up, clean studio recording"
+            ],
+            "title": "The sound"
+          },
+          {
+            "id": 4,
+            "type": "CLIPTextEncode",
+            "pos": [
+              480,
+              220
+            ],
+            "size": [
+              400,
+              120
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "clip",
+                "type": "CLIP",
+                "link": 3
+              },
+              {
+                "name": "text",
+                "type": "STRING",
+                "link": null,
+                "widget": {
+                  "name": "text"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "CONDITIONING",
+                "type": "CONDITIONING",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "CLIPTextEncode"
+            },
+            "widgets_values": [
+              ""
+            ],
+            "title": "Nothing to avoid"
+          },
+          {
+            "id": 5,
+            "type": "EmptyLatentAudio",
+            "pos": [
+              480,
+              400
+            ],
+            "size": [
+              400,
+              100
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "seconds",
+                "type": "FLOAT",
+                "link": 10,
+                "widget": {
+                  "name": "seconds"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  6
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "EmptyLatentAudio"
+            },
+            "widgets_values": [
+              3.0,
+              1
+            ]
+          },
+          {
+            "id": 6,
+            "type": "KSampler",
+            "pos": [
+              940,
+              0
+            ],
+            "size": [
+              320,
+              280
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "model",
+                "type": "MODEL",
+                "link": 1
+              },
+              {
+                "name": "positive",
+                "type": "CONDITIONING",
+                "link": 4
+              },
+              {
+                "name": "negative",
+                "type": "CONDITIONING",
+                "link": 5
+              },
+              {
+                "name": "latent_image",
+                "type": "LATENT",
+                "link": 6
+              },
+              {
+                "name": "seed",
+                "type": "INT",
+                "link": 11,
+                "widget": {
+                  "name": "seed"
+                }
+              }
+            ],
+            "outputs": [
+              {
+                "name": "LATENT",
+                "type": "LATENT",
+                "links": [
+                  7
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "KSampler"
+            },
+            "widgets_values": [
+              42,
+              "fixed",
+              8,
+              1.0,
+              "lcm",
+              "simple",
+              1.0
+            ]
+          },
+          {
+            "id": 7,
+            "type": "VAEDecodeAudio",
+            "pos": [
+              1320,
+              0
+            ],
+            "size": [
+              240,
+              60
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "samples",
+                "type": "LATENT",
+                "link": 7
+              },
+              {
+                "name": "vae",
+                "type": "VAE",
+                "link": 8
+              }
+            ],
+            "outputs": [
+              {
+                "name": "AUDIO",
+                "type": "AUDIO",
+                "links": [
+                  14
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "VAEDecodeAudio"
+            },
+            "widgets_values": []
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 0,
+            "type": "MODEL"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 3,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "CLIP"
+          },
+          {
+            "id": 4,
+            "origin_id": 3,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 1,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 5,
+            "origin_id": 4,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 2,
+            "type": "CONDITIONING"
+          },
+          {
+            "id": 6,
+            "origin_id": 5,
+            "origin_slot": 0,
+            "target_id": 6,
+            "target_slot": 3,
+            "type": "LATENT"
+          },
+          {
+            "id": 7,
+            "origin_id": 6,
+            "origin_slot": 0,
+            "target_id": 7,
+            "target_slot": 0,
+            "type": "LATENT"
+          },
+          {
+            "id": 8,
+            "origin_id": 1,
+            "origin_slot": 2,
+            "target_id": 7,
+            "target_slot": 1,
+            "type": "VAE"
+          },
+          {
+            "id": 9,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 3,
+            "target_slot": 1,
+            "type": "STRING"
+          },
+          {
+            "id": 10,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 5,
+            "target_slot": 0,
+            "type": "FLOAT"
+          },
+          {
+            "id": 11,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 6,
+            "target_slot": 4,
+            "type": "INT"
+          },
+          {
+            "id": 12,
+            "origin_id": -10,
+            "origin_slot": 3,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 13,
+            "origin_id": -10,
+            "origin_slot": 4,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "COMBO"
+          },
+          {
+            "id": 14,
+            "origin_id": 7,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "AUDIO"
+          }
+        ],
+        "extra": {}
+      }
+    ]
+  },
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
