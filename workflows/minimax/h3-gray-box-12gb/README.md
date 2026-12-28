@@ -26,6 +26,8 @@
 python scripts/frizzy.py doctor minimax/h3-gray-box-12gb
 ```
 
+   Do you have more than one ComfyUI? Tell it which one: add `--comfy "D:/AI/ComfyUI"` with your own path.
+
    Do you want the Sound Maker too? Then also run `python scripts/frizzy.py get minimax/h3-gray-box-12gb --optional`.
 
 3. Copy the files from [`example/`](example) into `ComfyUI/input/`.
