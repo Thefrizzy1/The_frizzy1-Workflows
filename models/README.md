@@ -10,6 +10,7 @@ its recommended VRAM, and where to download it. Filenames and downloads are in e
 | Family | What it is | Tasks | Workflow(s) | Min VRAM | |
 |---|---|---|---|---|---|
 | **MiniMax H3** | Video + sound (T2V/I2V/references/pose/extend), Ref2VA + FL2VA models | T2V·I2V·R2V·FLF·pose·extend·audio | [minimax/h3-ultimate-max-12gb](../workflows/minimax/h3-ultimate-max-12gb) · [minimax/h3-ultimate-12gb](../workflows/minimax/h3-ultimate-12gb) | 12 GB | current |
+| **MAGI-2 (482B)** | Sand AI's video + sound MoE, QTIP 2-bit streamed from the SSD | T2V·I2V·R2V·audio·speech | [magi/magi-2-24gb](../workflows/magi/magi-2-24gb) | 24 GB + 64 GB RAM | current |
 | **Viggle-Animate (H3 finetune)** | Swap the person in a video for one still | V2V | [minimax/viggle-animate-h3](../workflows/minimax/viggle-animate-h3) | 12 GB | current |
 | **LTX 2.5 (22B)** | Video + sound, first/last frame, pose IC-LoRA, VFX LoRAs | T2V·I2V·FLF·pose·VFX·audio | [ltx/ltx-2.5-ultimate-12gb](../workflows/ltx/ltx-2.5-ultimate-12gb) | 12 GB | current |
 | **LTXV-2.3 (22B)** | LTX before 2.5, FFLF + ID LoRA | T2V·I2V·FFLF·audio | [ltx/ltx2.3-ultimate](../workflows/ltx/ltx2.3-ultimate) | 12 GB | older |
@@ -67,5 +68,6 @@ only — every model keeps its own license. Not legal advice: open the card befo
 | Gemma 3 text encoder (LTX-2 / 2.3) | Gemma Terms of Use |
 | **Qwen Image 2.1** (+ Viggle turbo LoRA) | **Qwen Research License** — research / non-commercial |
 | **Flux Kontext / Flux.2 Dev** | **FLUX [dev] Non-Commercial License** (Flux.2 Dev is gated) |
+| **MAGI-2** (+ QTIP quant, DMD2 LoRA, TurboVAED) | **[MAGI Model Community License](https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE)** (read 30 Dec 2026): non-commercial only. Ads, tips, memberships and sponsored content count as commercial use. No training other models on outputs |
 | **YuE2** | **CC-BY-NC-4.0** — non-commercial |
 | **MMAudio** | **CC-BY-NC-4.0** — non-commercial (Kijai's safetensors repack is tagged MIT; the original weights are NC) |
