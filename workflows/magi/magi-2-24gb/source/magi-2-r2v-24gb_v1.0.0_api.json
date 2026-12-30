@@ -1,0 +1,202 @@
+{
+ "1": {
+  "class_type": "MAGI2LoadModel",
+  "inputs": {
+   "model": "qtip_2bit_sharded",
+   "ram_gb": 0.0,
+   "vram_preset": "Auto (Detect GPU)",
+   "vram_cache_gb": 0.0,
+   "experts_per_batch": 64,
+   "token_chunk": 1024,
+   "prefetch": true,
+   "fast_grouped_mm": true,
+   "direct_io": true,
+   "model_path_override": "",
+   "progressive_experts_dir": "Auto",
+   "progressive_bpw": "Auto",
+   "keep_in_ram": false
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Load Model"
+  }
+ },
+ "2": {
+  "class_type": "MAGI2W4A8TextEncode",
+  "inputs": {
+   "text_encoder": "qwen3.5_27b_w4a8_int.safetensors",
+   "prompt": "ref_1, the raccoon in the red jacket and blue jeans, walks into a warm cozy kitchen, stops, looks straight at the camera and says in a cheerful voice: \"Who ate all my cookies?\" Soft kitchen ambience and a ticking clock.",
+   "references": [
+    "9",
+    0
+   ],
+   "tokenizer_dir": ""
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Text Encode"
+  }
+ },
+ "3": {
+  "class_type": "MAGI2EmptyLatent",
+  "inputs": {
+   "width": 896,
+   "height": 512,
+   "seconds": 5.0,
+   "fps": 12.5,
+   "batch_size": 1,
+   "vae_name": "auto"
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Empty Latent"
+  }
+ },
+ "4": {
+  "class_type": "MAGI2Sampler",
+  "inputs": {
+   "model": [
+    "11",
+    0
+   ],
+   "positive": [
+    "2",
+    0
+   ],
+   "latent_image": [
+    "3",
+    0
+   ],
+   "seed": 42,
+   "steps": 6,
+   "sampler_name": "euler",
+   "scheduler": "magi2_shifted",
+   "speed_mode": "Exact",
+   "live_metrics": false,
+   "top_k": 8,
+   "video_shift": 7.0,
+   "audio_shift": 3.0,
+   "attention_backend": "Default",
+   "spark_keep_percent": 30.0,
+   "preview_step": 0,
+   "save_resume_checkpoint": false,
+   "spark_warmup": "Flash H8",
+   "ref_latents": [
+    "10",
+    0
+   ],
+   "grow": "Off",
+   "show_simulations": false
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Sampler"
+  }
+ },
+ "5": {
+  "class_type": "MAGI2Decode",
+  "inputs": {
+   "samples": [
+    "4",
+    0
+   ],
+   "video_decoder": "turbo_vae",
+   "audio_decoder": "ear_vae",
+   "tile_size": -1,
+   "audio_stats_override": "",
+   "clip_index": 0
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Decode"
+  }
+ },
+ "6": {
+  "class_type": "CreateVideo",
+  "inputs": {
+   "images": [
+    "5",
+    0
+   ],
+   "fps": [
+    "5",
+    2
+   ],
+   "audio": [
+    "5",
+    1
+   ]
+  },
+  "_meta": {
+   "title": "CreateVideo"
+  }
+ },
+ "7": {
+  "class_type": "SaveVideo",
+  "inputs": {
+   "video": [
+    "6",
+    0
+   ],
+   "filename_prefix": "MAGI-2/r2v",
+   "format": "mp4",
+   "codec": "auto"
+  },
+  "_meta": {
+   "title": "SaveVideo"
+  }
+ },
+ "8": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "magi2_r2v_raccoon.png"
+  },
+  "_meta": {
+   "title": "LoadImage"
+  }
+ },
+ "9": {
+  "class_type": "MAGI2W4A8ReferenceMedia",
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "image_path": "",
+   "video_path": "",
+   "audio_path": "",
+   "include_video_audio": true
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Reference Media (ref_1)"
+  }
+ },
+ "10": {
+  "class_type": "MAGI2W4A8EncodeReferences",
+  "inputs": {
+   "references": [
+    "9",
+    0
+   ],
+   "vae": "Wan2.2_VAE.pth",
+   "audio_decoder": "ear_vae",
+   "audio_stats_override": ""
+  },
+  "_meta": {
+   "title": "MAGI-2 \u00b7 Encode References (R2V)"
+  }
+ },
+ "11": {
+  "class_type": "MAGI2W4A8LoadLoRA",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "lora": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+   "strength": 1.0,
+   "lora_path_override": "",
+   "skip_layers": "auto",
+   "first_step": 1,
+   "last_step": 0
+  },
+  "_meta": {
+   "title": "MAGI2W4A8LoadLoRA"
+  }
+ }
+}
