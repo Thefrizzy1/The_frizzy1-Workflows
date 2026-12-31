@@ -1,0 +1,48 @@
+{
+  "workflow": "wan2.2/i2v-12gb",
+  "files": [
+    {
+      "name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Wan 2.2 I2V A14B high-noise expert, Comfy-Org fp8 scaled. 14.3 GB."
+    },
+    {
+      "name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Wan 2.2 I2V A14B low-noise expert, Comfy-Org fp8 scaled. 14.3 GB."
+    },
+    {
+      "name": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "lightx2v 4-step Speed LoRA for the high-noise expert. Needed even with the Speed LoRA off (the loader is checked). 1.2 GB."
+    },
+    {
+      "name": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/loras/wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "lightx2v 4-step Speed LoRA for the low-noise expert. Needed even with the Speed LoRA off (the loader is checked). 1.2 GB."
+    },
+    {
+      "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Text encoder, the same file Wan 2.1 and Wan 2.2 use. 6.7 GB."
+    },
+    {
+      "name": "wan_2.1_vae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan_2.1_vae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "Wan 2.1 VAE (the 14B Wan 2.2 models use the 2.1 VAE). 0.25 GB."
+    }
+  ],
+  "nodes": []
+}
