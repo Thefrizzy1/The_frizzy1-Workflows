@@ -1,7 +1,5 @@
 # The_frizzy1 - MAGI-2 · 24 GB v1.0.0
 
-☕ If this workflow saved you time: **[Buy me a coffee](https://buymeacoffee.com/the_frizzy1)**
-
 > Sand AI's 482B MAGI-2 on one 24 GB card: video **with sound** from a text, a start picture or a picture of your character.
 > The model is 2-bit (QTIP) and streams from your SSD. Three small workflows, one node pack, tested on an RTX PRO 4000 24 GB with 62 GB RAM.
 
