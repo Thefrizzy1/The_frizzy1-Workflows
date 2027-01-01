@@ -9,7 +9,7 @@ Video, image, 3D and audio workflows for normal GPUs: the newest models as **12 
 [![YouTube](https://img.shields.io/badge/YouTube-@the__frizzy1-ff0033?style=flat-square)](https://www.youtube.com/@the_frizzy1)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-The--frizzy1-ffb000?style=flat-square)](https://huggingface.co/The-frizzy1)
 [![CivitAI](https://img.shields.io/badge/CivitAI-The__frizzy1-2b7cff?style=flat-square)](https://civitai.com/user/The_frizzy1)
-[![Workflows](https://img.shields.io/badge/workflows-67-6a5cff?style=flat-square)](#workflows)
+[![Workflows](https://img.shields.io/badge/workflows-68-6a5cff?style=flat-square)](#workflows)
 [![Min VRAM](https://img.shields.io/badge/min%20VRAM-4%20GB-3ecf8e?style=flat-square)](#workflows)
 [![License](https://img.shields.io/badge/license-MIT-black?style=flat-square)](LICENSE)
 
@@ -117,6 +117,7 @@ templated `.json`. Model names are verified from the workflow file.
 | **[Pika H3 Flex · 12 GB](workflows/minimax/pika-h3-flex-i2v-12gb)** | v3.0.1 | 12 GB | every H3 mode with audio (T2V · I2V · last · FLF · R2V · Multiframe · ControlNet · Extend) with the Pika Flex LoRAs (6 steps) or Pika Flex Turbo (4 steps) · Upscale Off / RelayVSR 2x / Full HD · Frame interpolation 2x · core nodes only | [▶](https://www.youtube.com/watch?v=eB1tKTlqeFE) |
 | **[SeedVR2 Upscaler](workflows/seedvr/seedvr2-upscaler)** | v1.0.0 | 12 GB (not verified) | upscale + restore a picture (7B) or a video (3B) · one step · original sound · Apache-2.0 | — |
 | **[InfiniteTalk Talking Video](workflows/wan2.1/infinitetalk)** | v1.0.0 | 12 GB (not verified) | picture + speech → talking video (lip sync) · single speaker · 3 parts, 9 s · Apache-2.0 | — |
+| **[Wan 2.2 T2V · 12 GB](workflows/wan2.2/t2v-12gb)** | v1.0.0 | 12 GB (not verified) | T2V · prompt → 5 s (81 frames, 832x480) · 4-step Speed LoRA on/off switch (about 1 min 45 s / 17 min on 24 GB) · fp8 · core nodes only · Apache-2.0 | — |
 | **[Wan 2.2 S2V · 12 GB](workflows/wan2.2/s2v-12gb)** | v1.0.0 | 12 GB (not verified) | picture + speech or song → video with that sound · one person · 2 parts (10 s) or 3 (15 s) · no speed LoRA · Apache-2.0 | — |
 | **[Wan Dancer Music to Dance](workflows/wan2.2/dancer)** | v1.0.0 | 12 GB (not verified) | picture + music → dance video · 5 dance styles · 5 s parts, up to 30 s · Apache-2.0 | — |
 | **[Hunyuan Video 1.5 I2V · 12 GB](workflows/hunyuan/video-1.5-i2v-12gb)** | v1.0.0 | 12 GB | I2V (480p step-distilled, 12 steps) · optional 720p upscale | — |
@@ -283,7 +284,7 @@ The_frizzy1-Workflows/
 ├── workflows/
 │   ├── minimax/           h3-ultimate-12gb · h3-ultimate-max-12gb · pi-h3-12gb · viggle-animate-h3 · h3-character-swap-12gb · h3-singularity-swap-12gb · h3-relight-12gb · h3-gray-box-12gb · ai-influencer-12gb · h3-image-12gb · pika-h3-flex-i2v-12gb
 │   ├── ltx/               ltx-2.5-ultimate-12gb · ltx2.3-ultimate · ltx2
-│   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid · dancer · s2v-12gb
+│   ├── wan2.2/            animate-ultimate · animate · gguf-lowvram · aio-rapid · dancer · s2v-12gb · t2v-12gb
 │   ├── wan2.1/            gguf-lowvram · flf2v · infinitetalk
 │   ├── hunyuan/           video-1.5-i2v-12gb · video · hunyuan3d-2.1-12gb · image-2.1-12gb
 │   ├── qwen/              image-2.1-ultimate-12gb · image-2.1-12gb · image-edit-2509 · image-2512-12gb · image-layered
