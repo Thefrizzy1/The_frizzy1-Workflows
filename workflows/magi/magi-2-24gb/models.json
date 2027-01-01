@@ -1,0 +1,418 @@
+{
+  "workflow": "magi/magi-2-24gb",
+  "files": [
+    {
+      "name": "magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/loras/magi2_dmd2_v3_4-6step_WIP_g0042.safetensors",
+      "dest": "loras",
+      "required": true,
+      "note": "0.11 GB, 6-step LoRA (DMD2 v3)"
+    },
+    {
+      "name": "qwen3.5_27b_w4a8_int.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qwen3.5_27b_w4a8_int.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "18.25 GB"
+    },
+    {
+      "name": "Wan2.2_VAE.pth",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/resolve/main/Wan2.2_VAE.pth",
+      "dest": "vae",
+      "required": true,
+      "note": "2.82 GB"
+    },
+    {
+      "name": "audio_latent_stats.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/audio_latent_stats.safetensors",
+      "dest": "diffusion_models",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "chat_template.jinja",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/chat_template.jinja",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/config.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "generation_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/generation_config.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "merges.txt",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/merges.txt",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "preprocessor_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/preprocessor_config.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "tokenizer.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/tokenizer.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "0.01 GB, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/tokenizer_config.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "video_preprocessor_config.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/video_preprocessor_config.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "vocab.json",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-27B/resolve/main/vocab.json",
+      "dest": "text_encoders/Qwen3.5-27B",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/earlab/EAR_VAE/resolve/main/config.json",
+      "dest": "vae/ear_vae",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "ear_vae_v2.json",
+      "url": "https://huggingface.co/earlab/EAR_VAE/resolve/main/config/ear_vae_v2.json",
+      "dest": "vae/ear_vae/config",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "model_config.json",
+      "url": "https://huggingface.co/earlab/EAR_VAE/resolve/main/config/model_config.json",
+      "dest": "vae/ear_vae/config",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "ear_vae_44k.pyt",
+      "url": "https://huggingface.co/earlab/EAR_VAE/resolve/main/pretrained_weight/ear_vae_44k.pyt",
+      "dest": "vae/ear_vae/pretrained_weight",
+      "required": false,
+      "note": "0.59 GB, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-TurboVAED/resolve/main/config.json",
+      "dest": "vae/turbo_vae",
+      "required": false,
+      "note": "small file, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "model.safetensors",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-TurboVAED/resolve/main/model.safetensors",
+      "dest": "vae/turbo_vae",
+      "required": false,
+      "note": "0.43 GB, needed: part of a folder the nodes read (get it with --optional)"
+    },
+    {
+      "name": "model-00001-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00001-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "2.75 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00002-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00002-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00003-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00003-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00004-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00004-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00005-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00005-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00006-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00006-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00007-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00007-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00008-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00008-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00009-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00009-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00010-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00010-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00011-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00011-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00012-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00012-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00013-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00013-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00014-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00014-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00015-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00015-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00016-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00016-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00017-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00017-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00018-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00018-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00019-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00019-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00020-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00020-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00021-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00021-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00022-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00022-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00023-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00023-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00024-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00024-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00025-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00025-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00026-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00026-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00027-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00027-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00028-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00028-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00029-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00029-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00030-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00030-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00031-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00031-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "4.01 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00032-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00032-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00033-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00033-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00034-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00034-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00035-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00035-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00036-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00036-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "3.72 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00037-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00037-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "4.08 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model-00038-of-00038.safetensors",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model-00038-of-00038.safetensors",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "0.00 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "url": "https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/resolve/main/qtip_2bit_sharded/model.safetensors.index.json",
+      "dest": "diffusion_models/qtip_2bit_sharded",
+      "required": false,
+      "note": "0.00 GB, MAGI-2 QTIP 2-bit, 1 of 39 files of the qtip_2bit_sharded folder (get it with --optional)"
+    }
+  ],
+  "nodes": [
+    {
+      "name": "MAGI-2-ComfyUI",
+      "git": "https://github.com/alisson-anjos/MAGI-2-ComfyUI",
+      "min_version": "0.2.6"
+    }
+  ]
+}
