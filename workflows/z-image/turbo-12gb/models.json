@@ -1,0 +1,34 @@
+{
+  "workflow": "z-image/turbo-12gb",
+  "files": [
+    {
+      "name": "z_image_turbo_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/diffusion_models/z_image_turbo_int8_convrot.safetensors",
+      "dest": "diffusion_models",
+      "required": true,
+      "note": "Z-Image-Turbo diffusion model, int8 (Comfy-Org repackage). 6.20 GB."
+    },
+    {
+      "name": "qwen_3_4b_fp8_mixed.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+      "dest": "text_encoders",
+      "required": true,
+      "note": "Qwen3 4B text encoder, fp8 mixed. 5.63 GB."
+    },
+    {
+      "name": "ae.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo/resolve/main/split_files/vae/ae.safetensors",
+      "dest": "vae",
+      "required": true,
+      "note": "VAE (ae). 0.34 GB."
+    },
+    {
+      "name": "RealESRGAN_x4plus.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Real-ESRGAN/resolve/main/RealESRGAN_x4plus.safetensors",
+      "dest": "upscale_models",
+      "required": true,
+      "note": "RealESRGAN x4plus, for the 2K upscale pass; needed even when it is off. 0.07 GB."
+    }
+  ],
+  "nodes": []
+}
